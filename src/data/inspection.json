@@ -1,0 +1,30 @@
+{
+  "inspection": {
+    "id": "INSP-02481",
+    "circuit": "Circuit 5L41",
+    "voltage": "500 kV",
+    "structure": "T-104",
+    "region": "Fraser Valley",
+    "image": "IMG_02481.JPG",
+    "model": "Model v2.4",
+    "gps": { "lat": "49.1052° N", "lng": "122.7198° W" }
+  },
+  "detections": [
+    {
+      "id": "01",
+      "defect": "Cracked insulator",
+      "confidence": 96,
+      "priority": "High",
+      "structure": "T-104",
+      "bbox": { "x": 38, "y": 24, "width": 16, "height": 22 }
+    },
+    {
+      "id": "02",
+      "defect": "Surface corrosion",
+      "confidence": 89,
+      "priority": "Medium",
+      "structure": "T-104",
+      "bbox": { "x": 58, "y": 56, "width": 20, "height": 18 }
+    }
+  ]
+}
