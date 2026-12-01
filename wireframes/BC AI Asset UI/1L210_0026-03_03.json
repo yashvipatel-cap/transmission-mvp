@@ -1,0 +1,222 @@
+{
+  "version": "4.1.1",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "label": "Wishbone",
+      "score": 0.9580597877502441,
+      "points": [
+        [
+          1611.50927734375,
+          2267.462646484375
+        ],
+        [
+          1614.9033203125,
+          911.7603149414062
+        ],
+        [
+          541.3441772460938,
+          909.0725708007812
+        ],
+        [
+          537.9501342773438,
+          2264.77490234375
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.714892506155866
+    },
+    {
+      "label": "String",
+      "score": 0.9505484104156494,
+      "points": [
+        [
+          781.0780029296875,
+          1146.8526611328125
+        ],
+        [
+          780.156005859375,
+          988.5516357421875
+        ],
+        [
+          709.69384765625,
+          988.9620361328125
+        ],
+        [
+          710.6158447265625,
+          1147.2630615234375
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.706564718396006
+    },
+    {
+      "label": "String",
+      "score": 0.9393843412399292,
+      "points": [
+        [
+          1569.177001953125,
+          1451.7392578125
+        ],
+        [
+          1563.23583984375,
+          1294.216552734375
+        ],
+        [
+          1491.701416015625,
+          1296.91455078125
+        ],
+        [
+          1497.642578125,
+          1454.437255859375
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.67469062204261
+    },
+    {
+      "label": "String",
+      "score": 0.9348055720329285,
+      "points": [
+        [
+          639.5026245117188,
+          1485.43701171875
+        ],
+        [
+          677.3496704101562,
+          1335.446044921875
+        ],
+        [
+          610.3034057617188,
+          1318.5283203125
+        ],
+        [
+          572.4563598632812,
+          1468.519287109375
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.959558284237779
+    },
+    {
+      "label": "Pole",
+      "score": 0.6989051103591919,
+      "points": [
+        [
+          1061.322021484375,
+          2263.3056640625
+        ],
+        [
+          1152.25732421875,
+          1090.631103515625
+        ],
+        [
+          1069.71337890625,
+          1084.230224609375
+        ],
+        [
+          978.778076171875,
+          2256.90478515625
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.789779322129647
+    },
+    {
+      "label": "Crossarm",
+      "score": 0.667373776435852,
+      "points": [
+        [
+          1562.4266357421875,
+          1243.597900390625
+        ],
+        [
+          1579.4920654296875,
+          1182.845458984375
+        ],
+        [
+          710.3690185546875,
+          938.7084350585938
+        ],
+        [
+          693.3035888671875,
+          999.4608764648438
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.9862331091490155
+    },
+    {
+      "label": "Crossarm",
+      "score": 0.5368533730506897,
+      "points": [
+        [
+          1552.6126708984375,
+          1268.9019775390625
+        ],
+        [
+          1548.5523681640625,
+          1212.7293701171875
+        ],
+        [
+          537.0723876953125,
+          1285.8416748046875
+        ],
+        [
+          541.1326904296875,
+          1342.0142822265625
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.640231862969348
+    }
+  ],
+  "imagePath": "1L210_0026-03_03.jpg",
+  "imageData": null,
+  "imageHeight": 2274,
+  "imageWidth": 3000,
+  "description": ""
+}

@@ -1,0 +1,192 @@
+{
+  "version": "4.1.1",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "label": "H-Frame",
+      "score": 0.955040454864502,
+      "points": [
+        [
+          3011.49072265625,
+          2268.810791015625
+        ],
+        [
+          3010.49853515625,
+          1160.76513671875
+        ],
+        [
+          1405.220703125,
+          1162.20263671875
+        ],
+        [
+          1406.212890625,
+          2270.248291015625
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.711493541436872
+    },
+    {
+      "label": "String",
+      "score": 0.94480299949646,
+      "points": [
+        [
+          2384.92578125,
+          1481.114501953125
+        ],
+        [
+          2387.115234375,
+          1373.538818359375
+        ],
+        [
+          2311.4052734375,
+          1371.998046875
+        ],
+        [
+          2309.2158203125,
+          1479.57373046875
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.732738847692347
+    },
+    {
+      "label": "String",
+      "score": 0.931598424911499,
+      "points": [
+        [
+          1542.1864013671875,
+          1450.1864013671875
+        ],
+        [
+          1537.4119873046875,
+          1330.4400634765625
+        ],
+        [
+          1459.5635986328125,
+          1333.5438232421875
+        ],
+        [
+          1464.3380126953125,
+          1453.2901611328125
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.672539022615647
+    },
+    {
+      "label": "Crossarm",
+      "score": 0.8131700158119202,
+      "points": [
+        [
+          3006.12060546875,
+          1409.679443359375
+        ],
+        [
+          3011.275390625,
+          1262.428466796875
+        ],
+        [
+          1474.3519287109375,
+          1208.628173828125
+        ],
+        [
+          1469.1973876953125,
+          1355.879150390625
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.747381488652934
+    },
+    {
+      "label": "Pole",
+      "score": 0.7995694875717163,
+      "points": [
+        [
+          1997.5206298828125,
+          2263.241943359375
+        ],
+        [
+          1983.7449951171875,
+          1273.032470703125
+        ],
+        [
+          1883.2003173828125,
+          1274.43115234375
+        ],
+        [
+          1896.9759521484375,
+          2264.640625
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.698478038770366
+    },
+    {
+      "label": "Pole",
+      "score": 0.7468929290771484,
+      "points": [
+        [
+          2830.88330078125,
+          2259.2109375
+        ],
+        [
+          2823.5234375,
+          1278.0439453125
+        ],
+        [
+          2730.75390625,
+          1278.73974609375
+        ],
+        [
+          2738.11376953125,
+          2259.90673828125
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.704887988906776
+    }
+  ],
+  "imagePath": "1L210_0026-04_04.jpg",
+  "imageData": null,
+  "imageHeight": 2274,
+  "imageWidth": 3000,
+  "description": ""
+}

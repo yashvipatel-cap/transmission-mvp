@@ -1,0 +1,72 @@
+{
+  "version": "4.1.1",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "label": "Pole",
+      "score": 0.7449945211410522,
+      "points": [
+        [
+          923.497314453125,
+          1600.1114501953125
+        ],
+        [
+          805.4068603515625,
+          5.34619140625
+        ],
+        [
+          699.2764892578125,
+          13.205078125
+        ],
+        [
+          817.366943359375,
+          1607.9703369140625
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.638475078672809
+    },
+    {
+      "label": "Pole",
+      "score": 0.70859295129776,
+      "points": [
+        [
+          1665.434326171875,
+          1477.7203369140625
+        ],
+        [
+          1565.127197265625,
+          6.48974609375
+        ],
+        [
+          1470.58203125,
+          12.935791015625
+        ],
+        [
+          1570.88916015625,
+          1484.1663818359375
+        ]
+      ],
+      "group_id": null,
+      "description": null,
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.644315260658272
+    }
+  ],
+  "imagePath": "1L210_0026-04_03.jpg",
+  "imageData": null,
+  "imageHeight": 2274,
+  "imageWidth": 3000,
+  "description": ""
+}
