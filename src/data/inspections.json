@@ -1,0 +1,491 @@
+{
+  "stats": {
+    "awaitingReview": 24,
+    "highPriority": 8,
+    "reviewedToday": 16,
+    "approvedToday": 12,
+    "disapprovedToday": 4,
+    "totalRecords": 148,
+    "reviewedTotal": 124
+  },
+  "records": [
+    {
+      "id": "INSP-02481",
+      "captured": "2026-11-17T08:24",
+      "structure": "T-104",
+      "circuit": "5L41",
+      "region": "Fraser Valley",
+      "assetType": "Insulator assembly",
+      "defects": [
+        "Cracked insulator",
+        "Surface corrosion"
+      ],
+      "defectCount": 2,
+      "priority": "High",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 49.8354,
+        "lng": -121.4862
+      }
+    },
+    {
+      "id": "INSP-02480",
+      "captured": "2026-11-17T08:18",
+      "structure": "T-103",
+      "circuit": "5L41",
+      "region": "Fraser Valley",
+      "assetType": "Crossarm assembly",
+      "defects": [
+        "Corrosion"
+      ],
+      "defectCount": 1,
+      "priority": "High",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 49.8688,
+        "lng": -121.416
+      }
+    },
+    {
+      "id": "INSP-02479",
+      "captured": "2026-11-17T07:56",
+      "structure": "T-089",
+      "circuit": "2L29",
+      "region": "Vancouver Island",
+      "assetType": "Conductor",
+      "defects": [
+        "Broken strand"
+      ],
+      "defectCount": 1,
+      "priority": "Medium",
+      "status": "Awaiting review",
+      "voltage": "230 kV",
+      "gps": {
+        "lat": 49.8123,
+        "lng": -126.1158
+      }
+    },
+    {
+      "id": "INSP-02478",
+      "captured": "2026-11-16T15:42",
+      "structure": "T-088",
+      "circuit": "2L29",
+      "region": "Vancouver Island",
+      "assetType": "Insulator assembly",
+      "defects": [
+        "Surface damage",
+        "Corrosion",
+        "Chipped disc"
+      ],
+      "defectCount": 3,
+      "priority": "Medium",
+      "status": "Awaiting review",
+      "voltage": "230 kV",
+      "gps": {
+        "lat": 49.7258,
+        "lng": -126.0457
+      }
+    },
+    {
+      "id": "INSP-02477",
+      "captured": "2026-11-16T15:11",
+      "structure": "T-042",
+      "circuit": "5L12",
+      "region": "Northern Interior",
+      "assetType": "Tower body",
+      "defects": [
+        "Corrosion"
+      ],
+      "defectCount": 1,
+      "priority": "Low",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 51.0693,
+        "lng": -121.5155
+      }
+    },
+    {
+      "id": "INSP-02476",
+      "captured": "2026-11-16T14:53",
+      "structure": "T-041",
+      "circuit": "5L12",
+      "region": "Northern Interior",
+      "assetType": "Insulator assembly",
+      "defects": [
+        "Chipped disc"
+      ],
+      "defectCount": 1,
+      "priority": "Low",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 51.1028,
+        "lng": -121.6053
+      }
+    },
+    {
+      "id": "INSP-02475",
+      "captured": "2026-11-16T18:12",
+      "structure": "T-026",
+      "circuit": "5L41",
+      "region": "Fraser Valley",
+      "assetType": "Tower body",
+      "defects": [
+        "Surface damage"
+      ],
+      "defectCount": 1,
+      "priority": "Medium",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 49.9163,
+        "lng": -121.3852
+      }
+    },
+    {
+      "id": "INSP-02474",
+      "captured": "2026-11-16T14:30",
+      "structure": "T-027",
+      "circuit": "5L12",
+      "region": "Northern Interior",
+      "assetType": "Crossarm assembly",
+      "defects": [
+        "Broken strand",
+        "Cracked insulator"
+      ],
+      "defectCount": 2,
+      "priority": "High",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 51.0498,
+        "lng": -121.625
+      }
+    },
+    {
+      "id": "INSP-02473",
+      "captured": "2026-11-16T10:48",
+      "structure": "T-028",
+      "circuit": "2L29",
+      "region": "Vancouver Island",
+      "assetType": "Crossarm assembly",
+      "defects": [
+        "Broken strand",
+        "Broken strand",
+        "Cracked insulator"
+      ],
+      "defectCount": 3,
+      "priority": "High",
+      "status": "Awaiting review",
+      "voltage": "230 kV",
+      "gps": {
+        "lat": 49.7733,
+        "lng": -126.0148
+      }
+    },
+    {
+      "id": "INSP-02472",
+      "captured": "2026-11-16T07:06",
+      "structure": "T-029",
+      "circuit": "2L29",
+      "region": "Vancouver Island",
+      "assetType": "Crossarm assembly",
+      "defects": [
+        "Chipped disc",
+        "Cracked insulator"
+      ],
+      "defectCount": 2,
+      "priority": "High",
+      "status": "Awaiting review",
+      "voltage": "230 kV",
+      "gps": {
+        "lat": 49.8068,
+        "lng": -126.1046
+      }
+    },
+    {
+      "id": "INSP-02471",
+      "captured": "2026-11-16T03:24",
+      "structure": "T-030",
+      "circuit": "2L29",
+      "region": "Vancouver Island",
+      "assetType": "Crossarm assembly",
+      "defects": [
+        "Surface corrosion"
+      ],
+      "defectCount": 1,
+      "priority": "Medium",
+      "status": "Awaiting review",
+      "voltage": "230 kV",
+      "gps": {
+        "lat": 49.7203,
+        "lng": -126.0345
+      }
+    },
+    {
+      "id": "INSP-02470",
+      "captured": "2026-11-15T23:42",
+      "structure": "T-031",
+      "circuit": "2L29",
+      "region": "Vancouver Island",
+      "assetType": "Conductor",
+      "defects": [
+        "Corrosion"
+      ],
+      "defectCount": 1,
+      "priority": "Medium",
+      "status": "Awaiting review",
+      "voltage": "230 kV",
+      "gps": {
+        "lat": 49.7538,
+        "lng": -126.1243
+      }
+    },
+    {
+      "id": "INSP-02469",
+      "captured": "2026-11-15T20:00",
+      "structure": "T-032",
+      "circuit": "5L12",
+      "region": "Northern Interior",
+      "assetType": "Crossarm assembly",
+      "defects": [
+        "Surface damage",
+        "Chipped disc"
+      ],
+      "defectCount": 2,
+      "priority": "Medium",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 51.0973,
+        "lng": -121.5941
+      }
+    },
+    {
+      "id": "INSP-02468",
+      "captured": "2026-11-15T16:18",
+      "structure": "T-033",
+      "circuit": "2L29",
+      "region": "Vancouver Island",
+      "assetType": "Crossarm assembly",
+      "defects": [
+        "Surface damage",
+        "Corrosion",
+        "Surface corrosion"
+      ],
+      "defectCount": 3,
+      "priority": "Medium",
+      "status": "Awaiting review",
+      "voltage": "230 kV",
+      "gps": {
+        "lat": 49.8207,
+        "lng": -125.984
+      }
+    },
+    {
+      "id": "INSP-02467",
+      "captured": "2026-11-15T12:36",
+      "structure": "T-034",
+      "circuit": "5L41",
+      "region": "Fraser Valley",
+      "assetType": "Conductor",
+      "defects": [
+        "Surface damage",
+        "Surface corrosion",
+        "Surface corrosion"
+      ],
+      "defectCount": 3,
+      "priority": "Medium",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 49.8242,
+        "lng": -121.4638
+      }
+    },
+    {
+      "id": "INSP-02466",
+      "captured": "2026-11-15T08:54",
+      "structure": "T-035",
+      "circuit": "5L12",
+      "region": "Northern Interior",
+      "assetType": "Tower body",
+      "defects": [
+        "Surface corrosion",
+        "Surface corrosion"
+      ],
+      "defectCount": 2,
+      "priority": "Medium",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 51.0777,
+        "lng": -121.5436
+      }
+    },
+    {
+      "id": "INSP-02465",
+      "captured": "2026-11-15T05:12",
+      "structure": "T-036",
+      "circuit": "2L29",
+      "region": "Vancouver Island",
+      "assetType": "Conductor",
+      "defects": [
+        "Corrosion"
+      ],
+      "defectCount": 1,
+      "priority": "Medium",
+      "status": "Awaiting review",
+      "voltage": "230 kV",
+      "gps": {
+        "lat": 49.8012,
+        "lng": -126.0934
+      }
+    },
+    {
+      "id": "INSP-02464",
+      "captured": "2026-11-15T01:30",
+      "structure": "T-037",
+      "circuit": "5L12",
+      "region": "Northern Interior",
+      "assetType": "Insulator assembly",
+      "defects": [
+        "Surface damage"
+      ],
+      "defectCount": 1,
+      "priority": "Medium",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 51.1447,
+        "lng": -121.5633
+      }
+    },
+    {
+      "id": "INSP-02463",
+      "captured": "2026-11-14T21:48",
+      "structure": "T-038",
+      "circuit": "5L12",
+      "region": "Northern Interior",
+      "assetType": "Crossarm assembly",
+      "defects": [
+        "Chipped disc",
+        "Chipped disc"
+      ],
+      "defectCount": 2,
+      "priority": "Low",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 51.0582,
+        "lng": -121.6531
+      }
+    },
+    {
+      "id": "INSP-02462",
+      "captured": "2026-11-14T18:06",
+      "structure": "T-039",
+      "circuit": "2L29",
+      "region": "Vancouver Island",
+      "assetType": "Insulator assembly",
+      "defects": [
+        "Cracked insulator",
+        "Cracked insulator",
+        "Surface damage"
+      ],
+      "defectCount": 3,
+      "priority": "High",
+      "status": "Awaiting review",
+      "voltage": "230 kV",
+      "gps": {
+        "lat": 49.7817,
+        "lng": -126.0429
+      }
+    },
+    {
+      "id": "INSP-02461",
+      "captured": "2026-11-14T14:24",
+      "structure": "T-040",
+      "circuit": "5L41",
+      "region": "Fraser Valley",
+      "assetType": "Crossarm assembly",
+      "defects": [
+        "Cracked insulator",
+        "Surface corrosion",
+        "Surface damage"
+      ],
+      "defectCount": 3,
+      "priority": "High",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 49.9052,
+        "lng": -121.3627
+      }
+    },
+    {
+      "id": "INSP-02460",
+      "captured": "2026-11-14T10:42",
+      "structure": "T-041",
+      "circuit": "5L12",
+      "region": "Northern Interior",
+      "assetType": "Insulator assembly",
+      "defects": [
+        "Broken strand",
+        "Broken strand"
+      ],
+      "defectCount": 2,
+      "priority": "Medium",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 51.0387,
+        "lng": -121.6026
+      }
+    },
+    {
+      "id": "INSP-02459",
+      "captured": "2026-11-14T07:00",
+      "structure": "T-042",
+      "circuit": "5L12",
+      "region": "Northern Interior",
+      "assetType": "Insulator assembly",
+      "defects": [
+        "Surface damage",
+        "Chipped disc"
+      ],
+      "defectCount": 2,
+      "priority": "Medium",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 51.0722,
+        "lng": -121.5324
+      }
+    },
+    {
+      "id": "INSP-02458",
+      "captured": "2026-11-14T03:18",
+      "structure": "T-043",
+      "circuit": "5L12",
+      "region": "Northern Interior",
+      "assetType": "Insulator assembly",
+      "defects": [
+        "Cracked insulator",
+        "Surface damage",
+        "Corrosion"
+      ],
+      "defectCount": 3,
+      "priority": "High",
+      "status": "Awaiting review",
+      "voltage": "500 kV",
+      "gps": {
+        "lat": 51.1057,
+        "lng": -121.6222
+      }
+    }
+  ]
+}

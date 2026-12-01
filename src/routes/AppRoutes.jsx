@@ -1,14 +1,17 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
-import InspectionReviewPage from '../pages/InspectionReview/InspectionReviewPage';
-import data from '../data/inspection.json';
+import InspectionQueuePage from '../pages/InspectionQueuePage';
+import InspectionReviewPage from '../pages/InspectionReviewPage';
+import ReportsPage from '../pages/ReportsPage';
 
 export default function AppRoutes() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
+        <Route path="/inspections" element={<InspectionQueuePage />} />
         <Route path="/inspections/:inspectionId" element={<InspectionReviewPage />} />
-        <Route path="*" element={<Navigate to={`/inspections/${data.inspection.id}`} replace />} />
+        <Route path="/reports" element={<ReportsPage />} />
+        <Route path="*" element={<Navigate to="/inspections" replace />} />
       </Route>
     </Routes>
   );

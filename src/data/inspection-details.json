@@ -1,0 +1,1602 @@
+{
+  "INSP-02481": {
+    "id": "INSP-02481",
+    "status": "Awaiting review",
+    "priority": "High",
+    "model": "Model v2.4",
+    "survey": "FV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02481.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-17 08:24",
+    "asset": "T-104 · Insulator assembly",
+    "circuit": "5L41 · 500 kV",
+    "region": "Fraser Valley",
+    "structure": "T-104",
+    "gps": {
+      "lat": 49.8354,
+      "lng": -121.4862
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Cracked insulator",
+        "confidence": 96,
+        "priority": "High",
+        "structure": "T-104",
+        "bbox": {
+          "x": 44,
+          "y": 15,
+          "width": 24,
+          "height": 6
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Surface corrosion",
+        "confidence": 89,
+        "priority": "Medium",
+        "structure": "T-104",
+        "bbox": {
+          "x": 63,
+          "y": 80,
+          "width": 10,
+          "height": 15
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "V10755",
+        "name": "Ainslie Creek wildfire",
+        "status": "Out of control",
+        "sizeHa": 69706,
+        "lat": 49.95,
+        "lng": -121.42,
+        "distanceKm": 14
+      },
+      {
+        "id": "V10742",
+        "name": "Brunswick Creek wildfire",
+        "status": "Being held",
+        "sizeHa": 9544,
+        "lat": 49.58,
+        "lng": -121.68,
+        "distanceKm": 32
+      }
+    ]
+  },
+  "INSP-02480": {
+    "id": "INSP-02480",
+    "status": "Awaiting review",
+    "priority": "High",
+    "model": "Model v2.4",
+    "survey": "FV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02480.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-17 08:18",
+    "asset": "T-103 · Crossarm assembly",
+    "circuit": "5L41 · 500 kV",
+    "region": "Fraser Valley",
+    "structure": "T-103",
+    "gps": {
+      "lat": 49.8688,
+      "lng": -121.416
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Corrosion",
+        "confidence": 85,
+        "priority": "Medium",
+        "structure": "T-103",
+        "bbox": {
+          "x": 44,
+          "y": 15,
+          "width": 24,
+          "height": 6
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "V10755",
+        "name": "Ainslie Creek wildfire",
+        "status": "Out of control",
+        "sizeHa": 69706,
+        "lat": 49.95,
+        "lng": -121.42,
+        "distanceKm": 9
+      },
+      {
+        "id": "V10742",
+        "name": "Brunswick Creek wildfire",
+        "status": "Being held",
+        "sizeHa": 9544,
+        "lat": 49.58,
+        "lng": -121.68,
+        "distanceKm": 37
+      }
+    ]
+  },
+  "INSP-02479": {
+    "id": "INSP-02479",
+    "status": "Awaiting review",
+    "priority": "Medium",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02479.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-17 07:56",
+    "asset": "T-089 · Conductor",
+    "circuit": "2L29 · 230 kV",
+    "region": "Vancouver Island",
+    "structure": "T-089",
+    "gps": {
+      "lat": 49.8123,
+      "lng": -126.1158
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Broken strand",
+        "confidence": 92,
+        "priority": "Medium",
+        "structure": "T-089",
+        "bbox": {
+          "x": 33,
+          "y": 33,
+          "width": 35,
+          "height": 6
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "V20971",
+        "name": "Heber River wildfire",
+        "status": "Being held",
+        "sizeHa": 860,
+        "lat": 49.85,
+        "lng": -125.75,
+        "distanceKm": 27
+      }
+    ]
+  },
+  "INSP-02478": {
+    "id": "INSP-02478",
+    "status": "Awaiting review",
+    "priority": "Medium",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02478.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-16 15:42",
+    "asset": "T-088 · Insulator assembly",
+    "circuit": "2L29 · 230 kV",
+    "region": "Vancouver Island",
+    "structure": "T-088",
+    "gps": {
+      "lat": 49.7258,
+      "lng": -126.0457
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Surface damage",
+        "confidence": 79,
+        "priority": "Medium",
+        "structure": "T-088",
+        "bbox": {
+          "x": 28,
+          "y": 52,
+          "width": 44,
+          "height": 6
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Corrosion",
+        "confidence": 90,
+        "priority": "Medium",
+        "structure": "T-088",
+        "bbox": {
+          "x": 62,
+          "y": 22,
+          "width": 11,
+          "height": 11
+        }
+      },
+      {
+        "id": "03",
+        "defect": "Chipped disc",
+        "confidence": 81,
+        "priority": "Low",
+        "structure": "T-088",
+        "bbox": {
+          "x": 50,
+          "y": 58,
+          "width": 12,
+          "height": 9
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "V20971",
+        "name": "Heber River wildfire",
+        "status": "Being held",
+        "sizeHa": 860,
+        "lat": 49.85,
+        "lng": -125.75,
+        "distanceKm": 25
+      },
+      {
+        "id": "V20983",
+        "name": "Upana River wildfire",
+        "status": "Under control",
+        "sizeHa": 210,
+        "lat": 49.95,
+        "lng": -126.2,
+        "distanceKm": 27
+      }
+    ]
+  },
+  "INSP-02477": {
+    "id": "INSP-02477",
+    "status": "Awaiting review",
+    "priority": "Low",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02477.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-16 15:11",
+    "asset": "T-042 · Tower body",
+    "circuit": "5L12 · 500 kV",
+    "region": "Northern Interior",
+    "structure": "T-042",
+    "gps": {
+      "lat": 51.0693,
+      "lng": -121.5155
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Corrosion",
+        "confidence": 86,
+        "priority": "Medium",
+        "structure": "T-042",
+        "bbox": {
+          "x": 62,
+          "y": 22,
+          "width": 11,
+          "height": 11
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "C40983",
+        "name": "Pear Lake wildfire",
+        "status": "Out of control",
+        "sizeHa": 165909,
+        "lat": 51.45,
+        "lng": -121.45,
+        "distanceKm": 43
+      },
+      {
+        "id": "K70748",
+        "name": "French Bar Creek wildfire",
+        "status": "Out of control",
+        "sizeHa": 61051,
+        "lat": 51.18,
+        "lng": -122.15,
+        "distanceKm": 46
+      }
+    ]
+  },
+  "INSP-02476": {
+    "id": "INSP-02476",
+    "status": "Awaiting review",
+    "priority": "Low",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02476.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-16 14:53",
+    "asset": "T-041 · Insulator assembly",
+    "circuit": "5L12 · 500 kV",
+    "region": "Northern Interior",
+    "structure": "T-041",
+    "gps": {
+      "lat": 51.1028,
+      "lng": -121.6053
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Chipped disc",
+        "confidence": 93,
+        "priority": "Low",
+        "structure": "T-041",
+        "bbox": {
+          "x": 50,
+          "y": 58,
+          "width": 12,
+          "height": 9
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "K71082",
+        "name": "Bonanza Creek wildfire",
+        "status": "Being held",
+        "sizeHa": 34992,
+        "lat": 51.02,
+        "lng": -121.85,
+        "distanceKm": 19
+      },
+      {
+        "id": "K70748",
+        "name": "French Bar Creek wildfire",
+        "status": "Out of control",
+        "sizeHa": 61051,
+        "lat": 51.18,
+        "lng": -122.15,
+        "distanceKm": 39
+      },
+      {
+        "id": "C40983",
+        "name": "Pear Lake wildfire",
+        "status": "Out of control",
+        "sizeHa": 165909,
+        "lat": 51.45,
+        "lng": -121.45,
+        "distanceKm": 40
+      }
+    ]
+  },
+  "INSP-02475": {
+    "id": "INSP-02475",
+    "status": "Awaiting review",
+    "priority": "Medium",
+    "model": "Model v2.4",
+    "survey": "FV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02475.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-16 18:12",
+    "asset": "T-026 · Tower body",
+    "circuit": "5L41 · 500 kV",
+    "region": "Fraser Valley",
+    "structure": "T-026",
+    "gps": {
+      "lat": 49.9163,
+      "lng": -121.3852
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Surface damage",
+        "confidence": 80,
+        "priority": "Medium",
+        "structure": "T-026",
+        "bbox": {
+          "x": 37,
+          "y": 70,
+          "width": 58,
+          "height": 8
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "V10755",
+        "name": "Ainslie Creek wildfire",
+        "status": "Out of control",
+        "sizeHa": 69706,
+        "lat": 49.95,
+        "lng": -121.42,
+        "distanceKm": 4
+      }
+    ]
+  },
+  "INSP-02474": {
+    "id": "INSP-02474",
+    "status": "Awaiting review",
+    "priority": "High",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02474.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-16 14:30",
+    "asset": "T-027 · Crossarm assembly",
+    "circuit": "5L12 · 500 kV",
+    "region": "Northern Interior",
+    "structure": "T-027",
+    "gps": {
+      "lat": 51.0498,
+      "lng": -121.625
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Broken strand",
+        "confidence": 87,
+        "priority": "Medium",
+        "structure": "T-027",
+        "bbox": {
+          "x": 63,
+          "y": 80,
+          "width": 10,
+          "height": 15
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Cracked insulator",
+        "confidence": 78,
+        "priority": "High",
+        "structure": "T-027",
+        "bbox": {
+          "x": 44,
+          "y": 15,
+          "width": 24,
+          "height": 6
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "K70748",
+        "name": "French Bar Creek wildfire",
+        "status": "Out of control",
+        "sizeHa": 61051,
+        "lat": 51.18,
+        "lng": -122.15,
+        "distanceKm": 39
+      },
+      {
+        "id": "C40983",
+        "name": "Pear Lake wildfire",
+        "status": "Out of control",
+        "sizeHa": 165909,
+        "lat": 51.45,
+        "lng": -121.45,
+        "distanceKm": 46
+      }
+    ]
+  },
+  "INSP-02473": {
+    "id": "INSP-02473",
+    "status": "Awaiting review",
+    "priority": "High",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02473.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-16 10:48",
+    "asset": "T-028 · Crossarm assembly",
+    "circuit": "2L29 · 230 kV",
+    "region": "Vancouver Island",
+    "structure": "T-028",
+    "gps": {
+      "lat": 49.7733,
+      "lng": -126.0148
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Broken strand",
+        "confidence": 94,
+        "priority": "Medium",
+        "structure": "T-028",
+        "bbox": {
+          "x": 44,
+          "y": 15,
+          "width": 24,
+          "height": 6
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Broken strand",
+        "confidence": 85,
+        "priority": "Medium",
+        "structure": "T-028",
+        "bbox": {
+          "x": 33,
+          "y": 33,
+          "width": 35,
+          "height": 6
+        }
+      },
+      {
+        "id": "03",
+        "defect": "Cracked insulator",
+        "confidence": 96,
+        "priority": "High",
+        "structure": "T-028",
+        "bbox": {
+          "x": 28,
+          "y": 52,
+          "width": 44,
+          "height": 6
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "V20971",
+        "name": "Heber River wildfire",
+        "status": "Being held",
+        "sizeHa": 860,
+        "lat": 49.85,
+        "lng": -125.75,
+        "distanceKm": 21
+      }
+    ]
+  },
+  "INSP-02472": {
+    "id": "INSP-02472",
+    "status": "Awaiting review",
+    "priority": "High",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02472.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-16 07:06",
+    "asset": "T-029 · Crossarm assembly",
+    "circuit": "2L29 · 230 kV",
+    "region": "Vancouver Island",
+    "structure": "T-029",
+    "gps": {
+      "lat": 49.8068,
+      "lng": -126.1046
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Chipped disc",
+        "confidence": 81,
+        "priority": "Low",
+        "structure": "T-029",
+        "bbox": {
+          "x": 33,
+          "y": 33,
+          "width": 35,
+          "height": 6
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Cracked insulator",
+        "confidence": 92,
+        "priority": "High",
+        "structure": "T-029",
+        "bbox": {
+          "x": 28,
+          "y": 52,
+          "width": 44,
+          "height": 6
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "V20983",
+        "name": "Upana River wildfire",
+        "status": "Under control",
+        "sizeHa": 210,
+        "lat": 49.95,
+        "lng": -126.2,
+        "distanceKm": 17
+      },
+      {
+        "id": "V20971",
+        "name": "Heber River wildfire",
+        "status": "Being held",
+        "sizeHa": 860,
+        "lat": 49.85,
+        "lng": -125.75,
+        "distanceKm": 26
+      }
+    ]
+  },
+  "INSP-02471": {
+    "id": "INSP-02471",
+    "status": "Awaiting review",
+    "priority": "Medium",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02471.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-16 03:24",
+    "asset": "T-030 · Crossarm assembly",
+    "circuit": "2L29 · 230 kV",
+    "region": "Vancouver Island",
+    "structure": "T-030",
+    "gps": {
+      "lat": 49.7203,
+      "lng": -126.0345
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Surface corrosion",
+        "confidence": 88,
+        "priority": "Medium",
+        "structure": "T-030",
+        "bbox": {
+          "x": 28,
+          "y": 52,
+          "width": 44,
+          "height": 6
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "V20971",
+        "name": "Heber River wildfire",
+        "status": "Being held",
+        "sizeHa": 860,
+        "lat": 49.85,
+        "lng": -125.75,
+        "distanceKm": 25
+      }
+    ]
+  },
+  "INSP-02470": {
+    "id": "INSP-02470",
+    "status": "Awaiting review",
+    "priority": "Medium",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02470.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-15 23:42",
+    "asset": "T-031 · Conductor",
+    "circuit": "2L29 · 230 kV",
+    "region": "Vancouver Island",
+    "structure": "T-031",
+    "gps": {
+      "lat": 49.7538,
+      "lng": -126.1243
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Corrosion",
+        "confidence": 95,
+        "priority": "Medium",
+        "structure": "T-031",
+        "bbox": {
+          "x": 62,
+          "y": 22,
+          "width": 11,
+          "height": 11
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "V20983",
+        "name": "Upana River wildfire",
+        "status": "Under control",
+        "sizeHa": 210,
+        "lat": 49.95,
+        "lng": -126.2,
+        "distanceKm": 22
+      },
+      {
+        "id": "V20971",
+        "name": "Heber River wildfire",
+        "status": "Being held",
+        "sizeHa": 860,
+        "lat": 49.85,
+        "lng": -125.75,
+        "distanceKm": 29
+      }
+    ]
+  },
+  "INSP-02469": {
+    "id": "INSP-02469",
+    "status": "Awaiting review",
+    "priority": "Medium",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02469.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-15 20:00",
+    "asset": "T-032 · Crossarm assembly",
+    "circuit": "5L12 · 500 kV",
+    "region": "Northern Interior",
+    "structure": "T-032",
+    "gps": {
+      "lat": 51.0973,
+      "lng": -121.5941
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Surface damage",
+        "confidence": 82,
+        "priority": "Medium",
+        "structure": "T-032",
+        "bbox": {
+          "x": 50,
+          "y": 58,
+          "width": 12,
+          "height": 9
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Chipped disc",
+        "confidence": 93,
+        "priority": "Low",
+        "structure": "T-032",
+        "bbox": {
+          "x": 37,
+          "y": 70,
+          "width": 58,
+          "height": 8
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "C40983",
+        "name": "Pear Lake wildfire",
+        "status": "Out of control",
+        "sizeHa": 165909,
+        "lat": 51.45,
+        "lng": -121.45,
+        "distanceKm": 40
+      }
+    ]
+  },
+  "INSP-02468": {
+    "id": "INSP-02468",
+    "status": "Awaiting review",
+    "priority": "Medium",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02468.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-15 16:18",
+    "asset": "T-033 · Crossarm assembly",
+    "circuit": "2L29 · 230 kV",
+    "region": "Vancouver Island",
+    "structure": "T-033",
+    "gps": {
+      "lat": 49.8207,
+      "lng": -125.984
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Surface damage",
+        "confidence": 89,
+        "priority": "Medium",
+        "structure": "T-033",
+        "bbox": {
+          "x": 37,
+          "y": 70,
+          "width": 58,
+          "height": 8
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Corrosion",
+        "confidence": 80,
+        "priority": "Medium",
+        "structure": "T-033",
+        "bbox": {
+          "x": 63,
+          "y": 80,
+          "width": 10,
+          "height": 15
+        }
+      },
+      {
+        "id": "03",
+        "defect": "Surface corrosion",
+        "confidence": 91,
+        "priority": "Medium",
+        "structure": "T-033",
+        "bbox": {
+          "x": 44,
+          "y": 15,
+          "width": 24,
+          "height": 6
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "V20971",
+        "name": "Heber River wildfire",
+        "status": "Being held",
+        "sizeHa": 860,
+        "lat": 49.85,
+        "lng": -125.75,
+        "distanceKm": 17
+      },
+      {
+        "id": "V20983",
+        "name": "Upana River wildfire",
+        "status": "Under control",
+        "sizeHa": 210,
+        "lat": 49.95,
+        "lng": -126.2,
+        "distanceKm": 21
+      }
+    ]
+  },
+  "INSP-02467": {
+    "id": "INSP-02467",
+    "status": "Awaiting review",
+    "priority": "Medium",
+    "model": "Model v2.4",
+    "survey": "FV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02467.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-15 12:36",
+    "asset": "T-034 · Conductor",
+    "circuit": "5L41 · 500 kV",
+    "region": "Fraser Valley",
+    "structure": "T-034",
+    "gps": {
+      "lat": 49.8242,
+      "lng": -121.4638
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Surface damage",
+        "confidence": 96,
+        "priority": "Medium",
+        "structure": "T-034",
+        "bbox": {
+          "x": 63,
+          "y": 80,
+          "width": 10,
+          "height": 15
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Surface corrosion",
+        "confidence": 87,
+        "priority": "Medium",
+        "structure": "T-034",
+        "bbox": {
+          "x": 44,
+          "y": 15,
+          "width": 24,
+          "height": 6
+        }
+      },
+      {
+        "id": "03",
+        "defect": "Surface corrosion",
+        "confidence": 78,
+        "priority": "Medium",
+        "structure": "T-034",
+        "bbox": {
+          "x": 33,
+          "y": 33,
+          "width": 35,
+          "height": 6
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "V10755",
+        "name": "Ainslie Creek wildfire",
+        "status": "Out of control",
+        "sizeHa": 69706,
+        "lat": 49.95,
+        "lng": -121.42,
+        "distanceKm": 14
+      },
+      {
+        "id": "V10742",
+        "name": "Brunswick Creek wildfire",
+        "status": "Being held",
+        "sizeHa": 9544,
+        "lat": 49.58,
+        "lng": -121.68,
+        "distanceKm": 31
+      }
+    ]
+  },
+  "INSP-02466": {
+    "id": "INSP-02466",
+    "status": "Awaiting review",
+    "priority": "Medium",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02466.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-15 08:54",
+    "asset": "T-035 · Tower body",
+    "circuit": "5L12 · 500 kV",
+    "region": "Northern Interior",
+    "structure": "T-035",
+    "gps": {
+      "lat": 51.0777,
+      "lng": -121.5436
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Surface corrosion",
+        "confidence": 83,
+        "priority": "Medium",
+        "structure": "T-035",
+        "bbox": {
+          "x": 44,
+          "y": 15,
+          "width": 24,
+          "height": 6
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Surface corrosion",
+        "confidence": 94,
+        "priority": "Medium",
+        "structure": "T-035",
+        "bbox": {
+          "x": 33,
+          "y": 33,
+          "width": 35,
+          "height": 6
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "C40983",
+        "name": "Pear Lake wildfire",
+        "status": "Out of control",
+        "sizeHa": 165909,
+        "lat": 51.45,
+        "lng": -121.45,
+        "distanceKm": 42
+      }
+    ]
+  },
+  "INSP-02465": {
+    "id": "INSP-02465",
+    "status": "Awaiting review",
+    "priority": "Medium",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02465.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-15 05:12",
+    "asset": "T-036 · Conductor",
+    "circuit": "2L29 · 230 kV",
+    "region": "Vancouver Island",
+    "structure": "T-036",
+    "gps": {
+      "lat": 49.8012,
+      "lng": -126.0934
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Corrosion",
+        "confidence": 90,
+        "priority": "Medium",
+        "structure": "T-036",
+        "bbox": {
+          "x": 33,
+          "y": 33,
+          "width": 35,
+          "height": 6
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "V20971",
+        "name": "Heber River wildfire",
+        "status": "Being held",
+        "sizeHa": 860,
+        "lat": 49.85,
+        "lng": -125.75,
+        "distanceKm": 25
+      }
+    ]
+  },
+  "INSP-02464": {
+    "id": "INSP-02464",
+    "status": "Awaiting review",
+    "priority": "Medium",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02464.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-15 01:30",
+    "asset": "T-037 · Insulator assembly",
+    "circuit": "5L12 · 500 kV",
+    "region": "Northern Interior",
+    "structure": "T-037",
+    "gps": {
+      "lat": 51.1447,
+      "lng": -121.5633
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Surface damage",
+        "confidence": 97,
+        "priority": "Medium",
+        "structure": "T-037",
+        "bbox": {
+          "x": 28,
+          "y": 52,
+          "width": 44,
+          "height": 6
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "K71082",
+        "name": "Bonanza Creek wildfire",
+        "status": "Being held",
+        "sizeHa": 34992,
+        "lat": 51.02,
+        "lng": -121.85,
+        "distanceKm": 24
+      },
+      {
+        "id": "C40983",
+        "name": "Pear Lake wildfire",
+        "status": "Out of control",
+        "sizeHa": 165909,
+        "lat": 51.45,
+        "lng": -121.45,
+        "distanceKm": 35
+      },
+      {
+        "id": "K70748",
+        "name": "French Bar Creek wildfire",
+        "status": "Out of control",
+        "sizeHa": 61051,
+        "lat": 51.18,
+        "lng": -122.15,
+        "distanceKm": 41
+      }
+    ]
+  },
+  "INSP-02463": {
+    "id": "INSP-02463",
+    "status": "Awaiting review",
+    "priority": "Low",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02463.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-14 21:48",
+    "asset": "T-038 · Crossarm assembly",
+    "circuit": "5L12 · 500 kV",
+    "region": "Northern Interior",
+    "structure": "T-038",
+    "gps": {
+      "lat": 51.0582,
+      "lng": -121.6531
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Chipped disc",
+        "confidence": 84,
+        "priority": "Low",
+        "structure": "T-038",
+        "bbox": {
+          "x": 62,
+          "y": 22,
+          "width": 11,
+          "height": 11
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Chipped disc",
+        "confidence": 95,
+        "priority": "Low",
+        "structure": "T-038",
+        "bbox": {
+          "x": 50,
+          "y": 58,
+          "width": 12,
+          "height": 9
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "C40983",
+        "name": "Pear Lake wildfire",
+        "status": "Out of control",
+        "sizeHa": 165909,
+        "lat": 51.45,
+        "lng": -121.45,
+        "distanceKm": 46
+      }
+    ]
+  },
+  "INSP-02462": {
+    "id": "INSP-02462",
+    "status": "Awaiting review",
+    "priority": "High",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02462.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-14 18:06",
+    "asset": "T-039 · Insulator assembly",
+    "circuit": "2L29 · 230 kV",
+    "region": "Vancouver Island",
+    "structure": "T-039",
+    "gps": {
+      "lat": 49.7817,
+      "lng": -126.0429
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Cracked insulator",
+        "confidence": 91,
+        "priority": "High",
+        "structure": "T-039",
+        "bbox": {
+          "x": 50,
+          "y": 58,
+          "width": 12,
+          "height": 9
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Cracked insulator",
+        "confidence": 82,
+        "priority": "High",
+        "structure": "T-039",
+        "bbox": {
+          "x": 37,
+          "y": 70,
+          "width": 58,
+          "height": 8
+        }
+      },
+      {
+        "id": "03",
+        "defect": "Surface damage",
+        "confidence": 93,
+        "priority": "Medium",
+        "structure": "T-039",
+        "bbox": {
+          "x": 63,
+          "y": 80,
+          "width": 10,
+          "height": 15
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "V20971",
+        "name": "Heber River wildfire",
+        "status": "Being held",
+        "sizeHa": 860,
+        "lat": 49.85,
+        "lng": -125.75,
+        "distanceKm": 22
+      },
+      {
+        "id": "V20983",
+        "name": "Upana River wildfire",
+        "status": "Under control",
+        "sizeHa": 210,
+        "lat": 49.95,
+        "lng": -126.2,
+        "distanceKm": 22
+      }
+    ]
+  },
+  "INSP-02461": {
+    "id": "INSP-02461",
+    "status": "Awaiting review",
+    "priority": "High",
+    "model": "Model v2.4",
+    "survey": "FV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02461.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-14 14:24",
+    "asset": "T-040 · Crossarm assembly",
+    "circuit": "5L41 · 500 kV",
+    "region": "Fraser Valley",
+    "structure": "T-040",
+    "gps": {
+      "lat": 49.9052,
+      "lng": -121.3627
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Cracked insulator",
+        "confidence": 78,
+        "priority": "High",
+        "structure": "T-040",
+        "bbox": {
+          "x": 37,
+          "y": 70,
+          "width": 58,
+          "height": 8
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Surface corrosion",
+        "confidence": 89,
+        "priority": "Medium",
+        "structure": "T-040",
+        "bbox": {
+          "x": 63,
+          "y": 80,
+          "width": 10,
+          "height": 15
+        }
+      },
+      {
+        "id": "03",
+        "defect": "Surface damage",
+        "confidence": 80,
+        "priority": "Medium",
+        "structure": "T-040",
+        "bbox": {
+          "x": 44,
+          "y": 15,
+          "width": 24,
+          "height": 6
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "V10755",
+        "name": "Ainslie Creek wildfire",
+        "status": "Out of control",
+        "sizeHa": 69706,
+        "lat": 49.95,
+        "lng": -121.42,
+        "distanceKm": 6
+      },
+      {
+        "id": "V10742",
+        "name": "Brunswick Creek wildfire",
+        "status": "Being held",
+        "sizeHa": 9544,
+        "lat": 49.58,
+        "lng": -121.68,
+        "distanceKm": 43
+      }
+    ]
+  },
+  "INSP-02460": {
+    "id": "INSP-02460",
+    "status": "Awaiting review",
+    "priority": "Medium",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02460.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-14 10:42",
+    "asset": "T-041 · Insulator assembly",
+    "circuit": "5L12 · 500 kV",
+    "region": "Northern Interior",
+    "structure": "T-041",
+    "gps": {
+      "lat": 51.0387,
+      "lng": -121.6026
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Broken strand",
+        "confidence": 85,
+        "priority": "Medium",
+        "structure": "T-041",
+        "bbox": {
+          "x": 63,
+          "y": 80,
+          "width": 10,
+          "height": 15
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Broken strand",
+        "confidence": 96,
+        "priority": "Medium",
+        "structure": "T-041",
+        "bbox": {
+          "x": 44,
+          "y": 15,
+          "width": 24,
+          "height": 6
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "C40983",
+        "name": "Pear Lake wildfire",
+        "status": "Out of control",
+        "sizeHa": 165909,
+        "lat": 51.45,
+        "lng": -121.45,
+        "distanceKm": 47
+      }
+    ]
+  },
+  "INSP-02459": {
+    "id": "INSP-02459",
+    "status": "Awaiting review",
+    "priority": "Medium",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02459.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-14 07:00",
+    "asset": "T-042 · Insulator assembly",
+    "circuit": "5L12 · 500 kV",
+    "region": "Northern Interior",
+    "structure": "T-042",
+    "gps": {
+      "lat": 51.0722,
+      "lng": -121.5324
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Surface damage",
+        "confidence": 92,
+        "priority": "Medium",
+        "structure": "T-042",
+        "bbox": {
+          "x": 44,
+          "y": 15,
+          "width": 24,
+          "height": 6
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Chipped disc",
+        "confidence": 83,
+        "priority": "Low",
+        "structure": "T-042",
+        "bbox": {
+          "x": 33,
+          "y": 33,
+          "width": 35,
+          "height": 6
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "C40983",
+        "name": "Pear Lake wildfire",
+        "status": "Out of control",
+        "sizeHa": 165909,
+        "lat": 51.45,
+        "lng": -121.45,
+        "distanceKm": 42
+      },
+      {
+        "id": "K70748",
+        "name": "French Bar Creek wildfire",
+        "status": "Out of control",
+        "sizeHa": 61051,
+        "lat": 51.18,
+        "lng": -122.15,
+        "distanceKm": 45
+      }
+    ]
+  },
+  "INSP-02458": {
+    "id": "INSP-02458",
+    "status": "Awaiting review",
+    "priority": "High",
+    "model": "Model v2.4",
+    "survey": "SV-2026-11 · Drone imagery",
+    "image": {
+      "file": "IMG_02458.JPG",
+      "width": 6000,
+      "height": 4000,
+      "index": "1 of 3 images for this record"
+    },
+    "captured": "2026-11-14 03:18",
+    "asset": "T-043 · Insulator assembly",
+    "circuit": "5L12 · 500 kV",
+    "region": "Northern Interior",
+    "structure": "T-043",
+    "gps": {
+      "lat": 51.1057,
+      "lng": -121.6222
+    },
+    "findings": [
+      {
+        "id": "01",
+        "defect": "Cracked insulator",
+        "confidence": 79,
+        "priority": "High",
+        "structure": "T-043",
+        "bbox": {
+          "x": 33,
+          "y": 33,
+          "width": 35,
+          "height": 6
+        }
+      },
+      {
+        "id": "02",
+        "defect": "Surface damage",
+        "confidence": 90,
+        "priority": "Medium",
+        "structure": "T-043",
+        "bbox": {
+          "x": 28,
+          "y": 52,
+          "width": 44,
+          "height": 6
+        }
+      },
+      {
+        "id": "03",
+        "defect": "Corrosion",
+        "confidence": 81,
+        "priority": "Medium",
+        "structure": "T-043",
+        "bbox": {
+          "x": 62,
+          "y": 22,
+          "width": 11,
+          "height": 11
+        }
+      }
+    ],
+    "wildfires": [
+      {
+        "id": "K71082",
+        "name": "Bonanza Creek wildfire",
+        "status": "Being held",
+        "sizeHa": 34992,
+        "lat": 51.02,
+        "lng": -121.85,
+        "distanceKm": 19
+      },
+      {
+        "id": "K70748",
+        "name": "French Bar Creek wildfire",
+        "status": "Out of control",
+        "sizeHa": 61051,
+        "lat": 51.18,
+        "lng": -122.15,
+        "distanceKm": 38
+      },
+      {
+        "id": "C40983",
+        "name": "Pear Lake wildfire",
+        "status": "Out of control",
+        "sizeHa": 165909,
+        "lat": 51.45,
+        "lng": -121.45,
+        "distanceKm": 40
+      }
+    ]
+  }
+}

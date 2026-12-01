@@ -1,0 +1,33 @@
+{
+  "lastRefreshed": "17 Nov 2026, 09:42",
+  "reportTitle": "Transmission inspection overview",
+  "powerBiEmbedUrl": "",
+  "period": "19 Oct – 17 Nov 2026 · All regions · All circuits",
+  "metrics": {
+    "totalInspections": 148,
+    "awaitingReview": 24,
+    "awaitingHighPriority": 8,
+    "reviewCompletion": 84,
+    "reviewedCount": "124 of 148 reviewed",
+    "approvedFindings": 108,
+    "disapprovedInspections": 16
+  },
+  "inspectionsByWeek": [
+    { "week": "26 Oct", "count": 36 },
+    { "week": "02 Nov", "count": 42 },
+    { "week": "09 Nov", "count": 38 },
+    { "week": "16 Nov", "count": 32 }
+  ],
+  "defectsByType": [
+    { "type": "Corrosion", "count": 96 },
+    { "type": "Cracked insulator", "count": 62 },
+    { "type": "Surface damage", "count": 28 },
+    { "type": "Other", "count": 16 }
+  ],
+  "defectsTotal": 202,
+  "regionalSummary": [
+    { "region": "Fraser Valley", "inspections": 68, "awaiting": 12, "approved": 48, "disapproved": 8 },
+    { "region": "Vancouver Island", "inspections": 46, "awaiting": 7, "approved": 34, "disapproved": 5 },
+    { "region": "Northern Interior", "inspections": 34, "awaiting": 5, "approved": 26, "disapproved": 3 }
+  ]
+}
