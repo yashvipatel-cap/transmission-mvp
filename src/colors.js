@@ -17,3 +17,12 @@ export const brand = {
 
 // Neutral tints of Sand used for map/image placeholders
 export const tint = { light: '#F4F2EF', mid: '#E9E5E0' };
+
+// CAV condition levels: A = no defect (best) .. E = immediate fix (worst)
+export const cav = {
+  A: '#48A739',
+  B: '#BCD19B',
+  C: '#FCD299',
+  D: '#E8927C',
+  E: '#FA4616',
+};

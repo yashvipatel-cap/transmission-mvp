@@ -168,7 +168,7 @@ export default function InspectionQueuePage() {
                   </TableCell>
                   <TableCell>{r.region}</TableCell>
                   <TableCell>
-                    <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{r.defectCount} defect{r.defectCount > 1 ? 's' : ''}</Typography>
+                    <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{r.defectCount} detections</Typography>
                     <Typography variant="body2" color="text.secondary">{r.defects.join(' · ')}</Typography>
                   </TableCell>
                   <TableCell>

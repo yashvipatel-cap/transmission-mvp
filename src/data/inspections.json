@@ -12,329 +12,381 @@
     {
       "id": "INSP-02481",
       "captured": "2026-11-17T08:24",
-      "structure": "T-104",
-      "circuit": "5L41",
+      "structure": "0026-03",
+      "circuit": "1L210",
       "region": "Fraser Valley",
       "assetType": "Insulator assembly",
       "defects": [
-        "Cracked insulator",
-        "Surface corrosion"
+        "Wishbone insulator",
+        "Insulator string"
       ],
       "defectCount": 2,
       "priority": "High",
       "status": "Awaiting review",
-      "voltage": "500 kV",
+      "voltage": "230 kV",
       "gps": {
         "lat": 49.8354,
         "lng": -121.4862
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Arctic Arrow"
     },
     {
       "id": "INSP-02480",
       "captured": "2026-11-17T08:18",
-      "structure": "T-103",
-      "circuit": "5L41",
+      "structure": "0027-02",
+      "circuit": "5L071",
       "region": "Fraser Valley",
       "assetType": "Crossarm assembly",
       "defects": [
-        "Corrosion"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 1,
-      "priority": "High",
+      "defectCount": 9,
+      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
         "lat": 49.8688,
         "lng": -121.416
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Englobe"
     },
     {
       "id": "INSP-02479",
       "captured": "2026-11-17T07:56",
-      "structure": "T-089",
-      "circuit": "2L29",
+      "structure": "0034-03",
+      "circuit": "1L210",
       "region": "Vancouver Island",
       "assetType": "Conductor",
       "defects": [
-        "Broken strand"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 1,
-      "priority": "Medium",
+      "defectCount": 6,
+      "priority": "High",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.8123,
         "lng": -126.1158
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Arctic Arrow"
     },
     {
       "id": "INSP-02478",
       "captured": "2026-11-16T15:42",
-      "structure": "T-088",
-      "circuit": "2L29",
+      "structure": "0041-04",
+      "circuit": "1L210",
       "region": "Vancouver Island",
       "assetType": "Insulator assembly",
       "defects": [
-        "Surface damage",
-        "Corrosion",
-        "Chipped disc"
+        "Wishbone insulator",
+        "Insulator string"
       ],
       "defectCount": 3,
-      "priority": "Medium",
+      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.7258,
         "lng": -126.0457
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Englobe"
     },
     {
       "id": "INSP-02477",
       "captured": "2026-11-16T15:11",
-      "structure": "T-042",
-      "circuit": "5L12",
+      "structure": "0048-05",
+      "circuit": "5L045",
       "region": "Northern Interior",
       "assetType": "Tower body",
       "defects": [
-        "Corrosion"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 1,
-      "priority": "Low",
+      "defectCount": 9,
+      "priority": "High",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.0693,
         "lng": -121.5155
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Arctic Arrow"
     },
     {
       "id": "INSP-02476",
       "captured": "2026-11-16T14:53",
-      "structure": "T-041",
-      "circuit": "5L12",
+      "structure": "0055-06",
+      "circuit": "5L045",
       "region": "Northern Interior",
       "assetType": "Insulator assembly",
       "defects": [
-        "Chipped disc"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 1,
+      "defectCount": 6,
       "priority": "Low",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.1028,
         "lng": -121.6053
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Englobe"
     },
     {
       "id": "INSP-02475",
       "captured": "2026-11-16T18:12",
-      "structure": "T-026",
-      "circuit": "5L41",
+      "structure": "0062-07",
+      "circuit": "5L071",
       "region": "Fraser Valley",
       "assetType": "Tower body",
       "defects": [
-        "Surface damage"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 1,
+      "defectCount": 3,
       "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
         "lat": 49.9163,
         "lng": -121.3852
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Arctic Arrow"
     },
     {
       "id": "INSP-02474",
       "captured": "2026-11-16T14:30",
-      "structure": "T-027",
-      "circuit": "5L12",
+      "structure": "0069-08",
+      "circuit": "5L045",
       "region": "Northern Interior",
       "assetType": "Crossarm assembly",
       "defects": [
-        "Broken strand",
-        "Cracked insulator"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 2,
-      "priority": "High",
+      "defectCount": 9,
+      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.0498,
         "lng": -121.625
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Englobe"
     },
     {
       "id": "INSP-02473",
       "captured": "2026-11-16T10:48",
-      "structure": "T-028",
-      "circuit": "2L29",
+      "structure": "0076-01",
+      "circuit": "1L210",
       "region": "Vancouver Island",
       "assetType": "Crossarm assembly",
       "defects": [
-        "Broken strand",
-        "Broken strand",
-        "Cracked insulator"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 3,
-      "priority": "High",
+      "defectCount": 6,
+      "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.7733,
         "lng": -126.0148
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Arctic Arrow"
     },
     {
       "id": "INSP-02472",
       "captured": "2026-11-16T07:06",
-      "structure": "T-029",
-      "circuit": "2L29",
+      "structure": "0083-02",
+      "circuit": "1L210",
       "region": "Vancouver Island",
       "assetType": "Crossarm assembly",
       "defects": [
-        "Chipped disc",
-        "Cracked insulator"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 2,
-      "priority": "High",
+      "defectCount": 3,
+      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.8068,
         "lng": -126.1046
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Englobe"
     },
     {
       "id": "INSP-02471",
       "captured": "2026-11-16T03:24",
-      "structure": "T-030",
-      "circuit": "2L29",
+      "structure": "0090-03",
+      "circuit": "1L210",
       "region": "Vancouver Island",
       "assetType": "Crossarm assembly",
       "defects": [
-        "Surface corrosion"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 1,
+      "defectCount": 9,
       "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.7203,
         "lng": -126.0345
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Arctic Arrow"
     },
     {
       "id": "INSP-02470",
       "captured": "2026-11-15T23:42",
-      "structure": "T-031",
-      "circuit": "2L29",
+      "structure": "0097-04",
+      "circuit": "1L210",
       "region": "Vancouver Island",
       "assetType": "Conductor",
       "defects": [
-        "Corrosion"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 1,
-      "priority": "Medium",
+      "defectCount": 7,
+      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.7538,
         "lng": -126.1243
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Englobe"
     },
     {
       "id": "INSP-02469",
       "captured": "2026-11-15T20:00",
-      "structure": "T-032",
-      "circuit": "5L12",
+      "structure": "0024-05",
+      "circuit": "5L045",
       "region": "Northern Interior",
       "assetType": "Crossarm assembly",
       "defects": [
-        "Surface damage",
-        "Chipped disc"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 2,
+      "defectCount": 4,
       "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.0973,
         "lng": -121.5941
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Arctic Arrow"
     },
     {
       "id": "INSP-02468",
       "captured": "2026-11-15T16:18",
-      "structure": "T-033",
-      "circuit": "2L29",
+      "structure": "0031-06",
+      "circuit": "1L210",
       "region": "Vancouver Island",
       "assetType": "Crossarm assembly",
       "defects": [
-        "Surface damage",
-        "Corrosion",
-        "Surface corrosion"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 3,
-      "priority": "Medium",
+      "defectCount": 1,
+      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.8207,
         "lng": -125.984
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Englobe"
     },
     {
       "id": "INSP-02467",
       "captured": "2026-11-15T12:36",
-      "structure": "T-034",
-      "circuit": "5L41",
+      "structure": "0038-07",
+      "circuit": "5L071",
       "region": "Fraser Valley",
       "assetType": "Conductor",
       "defects": [
-        "Surface damage",
-        "Surface corrosion",
-        "Surface corrosion"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 3,
+      "defectCount": 7,
       "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
         "lat": 49.8242,
         "lng": -121.4638
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Arctic Arrow"
     },
     {
       "id": "INSP-02466",
       "captured": "2026-11-15T08:54",
-      "structure": "T-035",
-      "circuit": "5L12",
+      "structure": "0045-08",
+      "circuit": "5L045",
       "region": "Northern Interior",
       "assetType": "Tower body",
       "defects": [
-        "Surface corrosion",
-        "Surface corrosion"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 2,
-      "priority": "Medium",
+      "defectCount": 4,
+      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.0777,
         "lng": -121.5436
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Englobe"
     },
     {
       "id": "INSP-02465",
       "captured": "2026-11-15T05:12",
-      "structure": "T-036",
-      "circuit": "2L29",
+      "structure": "0052-01",
+      "circuit": "1L210",
       "region": "Vancouver Island",
       "assetType": "Conductor",
       "defects": [
-        "Corrosion"
+        "Wishbone insulator",
+        "Insulator string"
       ],
       "defectCount": 1,
       "priority": "Medium",
@@ -343,119 +395,136 @@
       "gps": {
         "lat": 49.8012,
         "lng": -126.0934
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Arctic Arrow"
     },
     {
       "id": "INSP-02464",
       "captured": "2026-11-15T01:30",
-      "structure": "T-037",
-      "circuit": "5L12",
+      "structure": "0059-02",
+      "circuit": "5L045",
       "region": "Northern Interior",
       "assetType": "Insulator assembly",
       "defects": [
-        "Surface damage"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 1,
-      "priority": "Medium",
+      "defectCount": 7,
+      "priority": "High",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.1447,
         "lng": -121.5633
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Englobe"
     },
     {
       "id": "INSP-02463",
       "captured": "2026-11-14T21:48",
-      "structure": "T-038",
-      "circuit": "5L12",
+      "structure": "0066-03",
+      "circuit": "5L045",
       "region": "Northern Interior",
       "assetType": "Crossarm assembly",
       "defects": [
-        "Chipped disc",
-        "Chipped disc"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 2,
-      "priority": "Low",
+      "defectCount": 4,
+      "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.0582,
         "lng": -121.6531
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Arctic Arrow"
     },
     {
       "id": "INSP-02462",
       "captured": "2026-11-14T18:06",
-      "structure": "T-039",
-      "circuit": "2L29",
+      "structure": "0073-04",
+      "circuit": "1L210",
       "region": "Vancouver Island",
       "assetType": "Insulator assembly",
       "defects": [
-        "Cracked insulator",
-        "Cracked insulator",
-        "Surface damage"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 3,
+      "defectCount": 1,
       "priority": "High",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.7817,
         "lng": -126.0429
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Englobe"
     },
     {
       "id": "INSP-02461",
       "captured": "2026-11-14T14:24",
-      "structure": "T-040",
-      "circuit": "5L41",
+      "structure": "0080-05",
+      "circuit": "5L071",
       "region": "Fraser Valley",
       "assetType": "Crossarm assembly",
       "defects": [
-        "Cracked insulator",
-        "Surface corrosion",
-        "Surface damage"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 3,
-      "priority": "High",
+      "defectCount": 7,
+      "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
         "lat": 49.9052,
         "lng": -121.3627
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Arctic Arrow"
     },
     {
       "id": "INSP-02460",
       "captured": "2026-11-14T10:42",
-      "structure": "T-041",
-      "circuit": "5L12",
+      "structure": "0087-06",
+      "circuit": "5L045",
       "region": "Northern Interior",
       "assetType": "Insulator assembly",
       "defects": [
-        "Broken strand",
-        "Broken strand"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 2,
-      "priority": "Medium",
+      "defectCount": 5,
+      "priority": "High",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.0387,
         "lng": -121.6026
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Englobe"
     },
     {
       "id": "INSP-02459",
       "captured": "2026-11-14T07:00",
-      "structure": "T-042",
-      "circuit": "5L12",
+      "structure": "0094-07",
+      "circuit": "5L045",
       "region": "Northern Interior",
       "assetType": "Insulator assembly",
       "defects": [
-        "Surface damage",
-        "Chipped disc"
+        "Wishbone insulator",
+        "Insulator string"
       ],
       "defectCount": 2,
       "priority": "Medium",
@@ -464,28 +533,33 @@
       "gps": {
         "lat": 51.0722,
         "lng": -121.5324
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Arctic Arrow"
     },
     {
       "id": "INSP-02458",
       "captured": "2026-11-14T03:18",
-      "structure": "T-043",
-      "circuit": "5L12",
+      "structure": "0021-08",
+      "circuit": "5L045",
       "region": "Northern Interior",
       "assetType": "Insulator assembly",
       "defects": [
-        "Cracked insulator",
-        "Surface damage",
-        "Corrosion"
+        "Wishbone insulator",
+        "Insulator string"
       ],
-      "defectCount": 3,
+      "defectCount": 8,
       "priority": "High",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.1057,
         "lng": -121.6222
-      }
+      },
+      "unit": "MCT",
+      "inspectionType": "Corrosion-Fndn",
+      "source": "Englobe"
     }
   ]
 }

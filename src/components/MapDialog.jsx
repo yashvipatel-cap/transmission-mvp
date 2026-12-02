@@ -39,10 +39,13 @@ function pillIcon(d, i) {
       background:${shades[i % shades.length]};color:#fff;font-weight:700;font-size:12px;
       padding:5px 12px;border-radius:999px;white-space:nowrap;
       font-family:Arial,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);
-      transform:translate(-50%,-50%);">${d.id} · ${d.confidence}%</div>`,
+      transform:translate(-50%,-50%);">${d.id} · ${Math.round(d.score * 100)}%</div>`,
     iconSize: [0, 0],
   });
 }
+
+const labelName = (l) =>
+  ({ Wishbone: 'Wishbone insulator', String: 'Insulator string', Pole: 'Pole', Crossarm: 'Crossarm' })[l] || l;
 
 const structureIcon = L.divIcon({
   className: '',
@@ -51,9 +54,9 @@ const structureIcon = L.divIcon({
   iconSize: [0, 0],
 });
 
-export default function MapDialog({ open, onClose, inspection }) {
+export default function MapDialog({ open, onClose, inspection, detections = [] }) {
   if (!inspection) return null;
-  const { gps, findings, wildfires = [] } = inspection;
+  const { gps, wildfires = [] } = inspection;
   const dLat = 0.0004;
   const bounds = L.latLngBounds(
     [[gps.lat, gps.lng], ...wildfires.map((f) => [f.lat, f.lng])]
@@ -111,14 +114,14 @@ export default function MapDialog({ open, onClose, inspection }) {
                 <Popup>
                   <b>{inspection.structure}</b><br />
                   Circuit {inspection.circuit}<br />
-                  {inspection.image.file}
+                  {inspection.images?.[0]?.file}
                 </Popup>
               </Marker>
-              {findings.map((d, i) => (
+              {detections.map((d, i) => (
                 <Marker key={d.id} position={[gps.lat + dLat * (i + 1), gps.lng + dLat * (i % 2 === 0 ? -1 : 1)]} icon={pillIcon(d, i)}>
                   <Popup>
-                    <b>{d.defect}</b><br />
-                    AI confidence {d.confidence}% · {d.priority} priority
+                    <b>{labelName(d.label)}</b><br />
+                    AI confidence {Math.round(d.score * 100)}% · component detection
                   </Popup>
                 </Marker>
               ))}
@@ -128,7 +131,7 @@ export default function MapDialog({ open, onClose, inspection }) {
             {Math.abs(gps.lat).toFixed(4)}° N, {Math.abs(gps.lng).toFixed(4)}° W
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Both defects use the image GPS location at structure {inspection.structure}.
+            All detections use the image GPS location at structure {inspection.structure}.
           </Typography>
           {wildfires.length > 0 && (
             <Box sx={{ display: 'flex', gap: 2.5, mt: 1.5, flexWrap: 'wrap' }}>
@@ -143,31 +146,31 @@ export default function MapDialog({ open, onClose, inspection }) {
         </Box>
 
         <Box sx={{ flex: '0 0 330px', maxWidth: '100%' }}>
-          <Typography sx={{ fontWeight: 700, fontSize: '1.05rem' }}>Defect points ({findings.length})</Typography>
+          <Typography sx={{ fontWeight: 700, fontSize: '1.05rem' }}>Detections ({detections.length})</Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>AI score = model confidence</Typography>
-          {findings.map((d, i) => (
+          {detections.map((d, i) => (
             <Box key={d.id} sx={{ border: `1px solid ${tint.mid}`, borderRadius: 1.5, p: 2, mb: 2 }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                 <Box sx={{ bgcolor: shades[i % shades.length], color: '#fff', fontSize: 13, fontWeight: 700, px: 1, py: 0.4, borderRadius: 0.75 }}>
                   {d.id}
                 </Box>
-                <Typography sx={{ fontWeight: 700 }}>{d.defect}</Typography>
+                <Typography sx={{ fontWeight: 700 }}>{labelName(d.label)}</Typography>
               </Box>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', mt: 1.5 }}>
                 <Typography variant="body2" color="text.secondary">AI confidence</Typography>
-                <Typography sx={{ fontSize: 26 }}>{d.confidence}%</Typography>
+                <Typography sx={{ fontSize: 26 }}>{Math.round(d.score * 100)}%</Typography>
               </Box>
               <LinearProgress
                 variant="determinate"
-                value={d.confidence}
+                value={Math.round(d.score * 100)}
                 sx={{ height: 4, borderRadius: 2, bgcolor: tint.mid, '& .MuiLinearProgress-bar': { bgcolor: shades[i % shades.length] } }}
               />
               <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
-                <b>{d.priority} priority</b> · {d.structure}
+                Component detection · <b style={{ color: d.cav === 'E' || d.cav === 'D' ? '#FA4616' : '#046A38' }}>CAV {d.cav}</b> · {inspection.structure}
               </Typography>
             </Box>
           ))}
-          <Typography variant="body2" color="text.secondary">AI findings require inspector validation.</Typography>
+          <Typography variant="body2" color="text.secondary">AI detections require inspector validation.</Typography>
 
           {wildfires.length > 0 && (
             <>
@@ -192,7 +195,7 @@ export default function MapDialog({ open, onClose, inspection }) {
       <Divider sx={{ borderColor: tint.mid }} />
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', px: 3, py: 2 }}>
         <Typography variant="body2" color="text.secondary">
-          {inspection.image.file} · {inspection.model} · Example data
+          {inspection.images?.length} images · {inspection.model} · Example data
         </Typography>
         <Button variant="contained" onClick={onClose}>Done</Button>
       </Box>

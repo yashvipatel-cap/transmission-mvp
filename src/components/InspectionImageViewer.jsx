@@ -4,27 +4,30 @@ import Button from '@mui/material/Button';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import { brand } from '../colors';
-import poleImage from '../assets/inspection-image.jpg';
 
-const IMG_W = 716;
-const IMG_H = 1500;
-const shades = [brand.spruce, brand.sea, brand.arbutus, brand.hemlock];
+const photoCtx = require.context('../assets/photos', false, /\.jpg$/);
+const photoUrl = (file) => photoCtx(`./${file}`);
+
+const shades = [brand.spruce, brand.sea, brand.arbutus, brand.hemlock, '#8A6116', '#6B4FA1'];
 
 // Transform model: the image is rendered inside a layer scaled from its
-// "fit" size. scale is relative to fit (scale 1 = fit). tx/ty are in px.
-export default function InspectionImageViewer({ findings, selectedId, onSelect }) {
+// "fit" size. scale 1 = fit. tx/ty are in px.
+export default function InspectionImageViewer({ image, detections, selectedId, onSelect, drawMode, addedBoxes = [], onDrawBox }) {
   const containerRef = useRef(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [view, setView] = useState({ scale: 1, tx: 0, ty: 0 });
+  const [draft, setDraft] = useState(null); // in-progress drawn box, container px
   const drag = useRef(null);
+  const drawing = useRef(null);
 
-  // Track container size for fit calculations
+  const IMG_W = image.width;
+  const IMG_H = image.height;
+  const src = photoUrl(image.file);
+
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => {
-      setSize({ w: el.clientWidth, h: el.clientHeight });
-    });
+    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
     ro.observe(el);
     setSize({ w: el.clientWidth, h: el.clientHeight });
     return () => ro.disconnect();
@@ -42,14 +45,13 @@ export default function InspectionImageViewer({ findings, selectedId, onSelect }
       const cy = h <= size.h ? (size.h - h) / 2 : Math.min(0, Math.max(size.h - h, ty));
       return { scale: s, tx: cx, ty: cy };
     },
-    [fitScale, size]
+    [fitScale, size, IMG_W, IMG_H]
   );
 
   const zoomAtCenter = useCallback(
     (next) => {
       setView((v) => {
         const s = Math.min(8, Math.max(1, next));
-        // Zoom around the container centre
         const cx = size.w / 2;
         const cy = size.h / 2;
         const tx = cx - ((cx - v.tx) / v.scale) * s;
@@ -60,11 +62,13 @@ export default function InspectionImageViewer({ findings, selectedId, onSelect }
     [size, clamp]
   );
 
-  const zoomToBox = useCallback(
-    (bbox) => {
+  const zoomToDetection = useCallback(
+    (det) => {
       const s = 3.2;
-      const bx = ((bbox.x + bbox.width / 2) / 100) * IMG_W * fitScale * s;
-      const by = ((bbox.y + bbox.height / 2) / 100) * IMG_H * fitScale * s;
+      const cx = det.points.reduce((a, p) => a + p[0], 0) / det.points.length;
+      const cy = det.points.reduce((a, p) => a + p[1], 0) / det.points.length;
+      const bx = cx * fitScale * s;
+      const by = cy * fitScale * s;
       setView(clamp(s, size.w / 2 - bx, size.h / 2 - by));
     },
     [fitScale, size, clamp]
@@ -79,36 +83,67 @@ export default function InspectionImageViewer({ findings, selectedId, onSelect }
     else el.requestFullscreen?.();
   }, []);
 
-  // Re-fit on container resize
-  useEffect(() => { if (size.w) setView((v) => clamp(v.scale, v.tx, v.ty)); }, [size, clamp]);
+  // Re-clamp on resize or image change
+  useEffect(() => { setView(clamp(1, 0, 0)); }, [image.file, size.w, size.h]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Focus the image when a detection is selected from the findings panel
+  useEffect(() => {
+    if (!selectedId || !size.w) return;
+    const det = detections.find((f) => f.id === selectedId);
+    if (det) zoomToDetection(det);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedId]);
+
+  const relPos = (e) => {
+    const r = containerRef.current.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
 
   const onMouseDown = (e) => {
+    if (drawMode) {
+      const p = relPos(e);
+      drawing.current = p;
+      setDraft({ x1: p.x, y1: p.y, x2: p.x, y2: p.y });
+      return;
+    }
     if (view.scale <= 1) return;
     drag.current = { x: e.clientX - view.tx, y: e.clientY - view.ty };
   };
   const onMouseMove = (e) => {
+    if (drawing.current) {
+      const p = relPos(e);
+      setDraft((d) => ({ ...d, x2: p.x, y2: p.y }));
+      return;
+    }
     if (!drag.current) return;
     setView((v) => clamp(v.scale, e.clientX - drag.current.x, e.clientY - drag.current.y));
   };
-  const endDrag = () => { drag.current = null; };
-
+  const endDrag = () => {
+    if (drawing.current && draft) {
+      const k = fitScale * view.scale;
+      const rect = {
+        x1: Math.max(0, (Math.min(draft.x1, draft.x2) - view.tx) / k),
+        y1: Math.max(0, (Math.min(draft.y1, draft.y2) - view.ty) / k),
+        x2: Math.min(IMG_W, (Math.max(draft.x1, draft.x2) - view.tx) / k),
+        y2: Math.min(IMG_H, (Math.max(draft.y1, draft.y2) - view.ty) / k),
+      };
+      if (rect.x2 - rect.x1 > 20 && rect.y2 - rect.y1 > 20) onDrawBox?.(rect);
+      setDraft(null);
+      drawing.current = null;
+      return;
+    }
+    drawing.current = null;
+    drag.current = null;
+  };
   const onWheel = (e) => {
     e.preventDefault();
     zoomAtCenter(view.scale * (e.deltaY < 0 ? 1.15 : 0.87));
   };
 
-  const handleSelect = (d) => {
-    onSelect(d.id);
-    zoomToBox(d.bbox);
+  const handleSelect = (det) => {
+    onSelect(det.id);
+    zoomToDetection(det);
   };
-
-  // Focus the image when a finding is selected from the findings panel
-  useEffect(() => {
-    if (!selectedId || !size.w) return;
-    const d = findings.find((f) => f.id === selectedId);
-    if (d) zoomToBox(d.bbox);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedId]);
 
   const pct = Math.round(view.scale * 100);
 
@@ -140,7 +175,7 @@ export default function InspectionImageViewer({ findings, selectedId, onSelect }
           height: 440,
           position: 'relative',
           overflow: 'hidden',
-          cursor: view.scale > 1 ? 'grab' : 'default',
+          cursor: drawMode ? 'crosshair' : view.scale > 1 ? 'grab' : 'default',
           userSelect: 'none',
           '&:fullscreen': { height: '100%' },
         }}
@@ -158,53 +193,84 @@ export default function InspectionImageViewer({ findings, selectedId, onSelect }
         >
           <Box
             component="img"
-            src={poleImage}
-            alt={`Inspection ${IMG_W}x${IMG_H}`}
+            src={src}
+            alt={image.file}
             draggable={false}
-            sx={{ width: '100%', height: '100%', display: 'block', objectFit: 'fill' }}
+            sx={{ width: '100%', height: '100%', display: 'block' }}
           />
-          {findings.map((d, i) => {
-            const c = shades[i % shades.length];
-            const sel = d.id === selectedId;
-            return (
-              <Box
-                key={d.id}
-                onClick={(e) => { e.stopPropagation(); handleSelect(d); }}
-                sx={{
-                  position: 'absolute',
-                  left: `${d.bbox.x}%`,
-                  top: `${d.bbox.y}%`,
-                  width: `${d.bbox.width}%`,
-                  height: `${d.bbox.height}%`,
-                  border: `${sel ? 3 : 2}px solid ${sel ? brand.arbutus : c}`,
-                  borderRadius: '6px',
-                  cursor: 'pointer',
-                  '&:hover': { bgcolor: 'rgba(5,161,198,0.08)' },
-                }}
-              >
-                <Box
-                  sx={{
-                    position: 'absolute',
-                    top: `calc(-1 * clamp(14px, ${26 / view.scale}px, 26px))`,
-                    left: -3,
-                    minWidth: 26,
-                    px: 0.5,
-                    height: `clamp(14px, ${22 / view.scale}px, 22px)`,
-                    fontSize: `clamp(9px, ${13 / view.scale}px, 13px)`,
-                    lineHeight: `clamp(14px, ${22 / view.scale}px, 22px)`,
-                    fontWeight: 700,
-                    textAlign: 'center',
-                    color: '#fff',
-                    bgcolor: sel ? brand.arbutus : c,
-                    borderRadius: '4px',
-                  }}
-                >
-                  {d.id}
-                </Box>
-              </Box>
-            );
-          })}
+          <Box
+            component="svg"
+            viewBox={`0 0 ${IMG_W} ${IMG_H}`}
+            sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+          >
+            {detections.map((det, i) => {
+              const c = shades[i % shades.length];
+              const sel = det.id === selectedId;
+              const stroke = sel ? brand.arbutus : c;
+              const pts = det.points.map((p) => p.join(',')).join(' ');
+              const cx = det.points.reduce((a, p) => a + p[0], 0) / det.points.length;
+              const cy = det.points.reduce((a, p) => a + p[1], 0) / det.points.length;
+              return (
+                <g key={det.id} onClick={(e) => { e.stopPropagation(); if (!drawMode) handleSelect(det); }} style={{ cursor: drawMode ? 'crosshair' : 'pointer' }}>
+                  <polygon
+                    points={pts}
+                    fill={sel ? 'rgba(250,70,22,0.12)' : 'rgba(5,161,198,0.10)'}
+                    stroke={stroke}
+                    strokeWidth={sel ? 10 : 6}
+                    strokeLinejoin="round"
+                  />
+                  <circle cx={cx} cy={cy} r={34} fill={sel ? brand.arbutus : c} />
+                  <text x={cx} y={cy + 12} textAnchor="middle" fill="#fff" fontSize={34} fontWeight={700} fontFamily="Arial">
+                    {det.id}
+                  </text>
+                </g>
+              );
+            })}
+            {addedBoxes.map((b) => {
+              const { x1, y1, x2, y2 } = b.rect;
+              const cx = (x1 + x2) / 2;
+              const cy = (y1 + y2) / 2;
+              const sel = b.id === selectedId;
+              const c = brand.grass;
+              return (
+                <g key={b.id} onClick={(e) => { e.stopPropagation(); if (!drawMode) onSelect(b.id); }} style={{ cursor: 'pointer' }}>
+                  <polygon
+                    points={`${x1},${y1} ${x2},${y1} ${x2},${y2} ${x1},${y2}`}
+                    fill={sel ? 'rgba(72,167,57,0.15)' : 'rgba(72,167,57,0.08)'}
+                    stroke={sel ? brand.arbutus : c}
+                    strokeWidth={sel ? 9 : 6}
+                    strokeDasharray="26 14"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx={cx} cy={cy} r={40} fill={sel ? brand.arbutus : c} />
+                  <text x={cx} y={cy + 11} textAnchor="middle" fill="#fff" fontSize={30} fontWeight={700} fontFamily="Arial">
+                    {b.shortId}
+                  </text>
+                </g>
+              );
+            })}
+          </Box>
         </Box>
+        {drawMode && (
+          <Box sx={{ position: 'absolute', top: 10, left: '50%', transform: 'translateX(-50%)', bgcolor: 'rgba(0,0,0,0.65)', color: '#fff', px: 1.5, py: 0.5, borderRadius: 1, fontSize: 12, pointerEvents: 'none', zIndex: 2 }}>
+            Drag on the image to box the missed component
+          </Box>
+        )}
+        {draft && (
+          <Box
+            sx={{
+              position: 'absolute',
+              left: Math.min(draft.x1, draft.x2),
+              top: Math.min(draft.y1, draft.y2),
+              width: Math.abs(draft.x2 - draft.x1),
+              height: Math.abs(draft.y2 - draft.y1),
+              border: `2px dashed ${brand.grass}`,
+              bgcolor: 'rgba(72,167,57,0.12)',
+              pointerEvents: 'none',
+              zIndex: 2,
+            }}
+          />
+        )}
       </Box>
     </>
   );
