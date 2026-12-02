@@ -18,13 +18,15 @@ import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import { brand, cav, tint } from '../colors';
+import { cav, cavText, tint } from '../colors';
+import PageHeader from '../components/PageHeader';
+import StatCard from '../components/StatCard';
+import Surface from '../components/Surface';
 import queueData from '../data/inspections.json';
 import detailsData from '../data/inspection-details.json';
 
 const { stats } = queueData;
 const ROWS_PER_PAGE = 6;
-const CAV_TEXT = { B: '#3E3935', C: '#3E3935' };
 const CAV_RANK = { A: 0, B: 1, C: 2, D: 3, E: 4 };
 const labelName = (l) =>
   ({ Wishbone: 'Wishbone insulator', String: 'Insulator string', Pole: 'Pole', Crossarm: 'Crossarm' })[l] || l;
@@ -43,20 +45,8 @@ function CavChip({ level }) {
     <Chip
       label={`CAV ${level}`}
       size="small"
-      sx={{ bgcolor: cav[level], color: CAV_TEXT[level] || '#fff', fontWeight: 700, borderRadius: 1 }}
+      sx={{ bgcolor: cav[level], color: cavText[level], fontWeight: 700, borderRadius: 1 }}
     />
-  );
-}
-
-function StatCard({ label, value, sub }) {
-  return (
-    <Box sx={{ flex: 1, bgcolor: '#fff', border: `1px solid ${tint.mid}`, borderRadius: 2, p: 2.5 }}>
-      <Typography variant="body2" color="text.secondary">{label}</Typography>
-      <Typography sx={{ fontFamily: '"Arial Black", Arial, sans-serif', fontSize: '2rem', lineHeight: 1.2, my: 0.5 }}>
-        {value}
-      </Typography>
-      <Typography variant="body2" color="text.secondary">{sub}</Typography>
-    </Box>
   );
 }
 
@@ -113,29 +103,19 @@ export default function InspectionQueuePage() {
 
   return (
     <Box sx={{ px: 5, py: 4, maxWidth: 1400 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Typography variant="body2" color="text.secondary">
-          Transmission assets&nbsp;&nbsp;/&nbsp;&nbsp;Inspections
-        </Typography>
-        <Typography sx={{ fontSize: 11, letterSpacing: '0.14em', color: brand.stone }}>
-          WIREFRAME · EXAMPLE DATA
-        </Typography>
-      </Box>
+      <PageHeader
+        trail={<>Transmission assets&nbsp;&nbsp;/&nbsp;&nbsp;Inspections</>}
+        title="Inspection queue"
+        subtitle="Review AI-detected defects across your transmission assets."
+        action={
+          <Select size="small" value="me" sx={{ minWidth: 160 }} inputProps={{ 'aria-label': 'Assignee' }}>
+            <MenuItem value="me">Assigned to me</MenuItem>
+            <MenuItem value="all">All inspectors</MenuItem>
+          </Select>
+        }
+      />
 
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mt: 2 }}>
-        <Box>
-          <Typography variant="h1" sx={{ fontSize: '2rem' }}>Inspection queue</Typography>
-          <Typography color="text.secondary" sx={{ mt: 0.5 }}>
-            Review AI-detected defects across your transmission assets.
-          </Typography>
-        </Box>
-        <Select size="small" value="me" sx={{ bgcolor: '#fff', minWidth: 150 }}>
-          <MenuItem value="me">Assigned to me</MenuItem>
-          <MenuItem value="all">All inspectors</MenuItem>
-        </Select>
-      </Box>
-
-      <Box sx={{ display: 'flex', gap: 2, mt: 3 }}>
+      <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
         <StatCard label="Awaiting review" value={stats.awaitingReview} sub="AI findings ready for inspection" />
         <StatCard label="High-priority records" value={String(stats.highPriority).padStart(2, '0')} sub="CAV D–E · review these first" />
         <StatCard label="Reviewed today" value={stats.reviewedToday} sub={`${stats.approvedToday} approved · ${stats.disapprovedToday} disapproved`} />
@@ -148,7 +128,7 @@ export default function InspectionQueuePage() {
         <Tab label={`Reviewed (${stats.reviewedTotal})`} />
       </Tabs>
 
-      <Box sx={{ display: 'flex', gap: 2, mt: 2.5, alignItems: 'center' }}>
+      <Box sx={{ display: 'flex', gap: 2, mt: 2.5, alignItems: 'center', flexWrap: 'wrap' }}>
         <ToggleButtonGroup
           size="small"
           exclusive
@@ -164,36 +144,36 @@ export default function InspectionQueuePage() {
           placeholder="Search record, structure, or circuit…"
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-          sx={{ flex: 1.4, bgcolor: '#fff' }}
+          sx={{ flex: '1.4 1 240px' }}
         />
-        <Select size="small" value={circuit} onChange={(e) => { setCircuit(e.target.value); setPage(1); }} sx={{ flex: 1, bgcolor: '#fff' }}>
+        <Select size="small" value={circuit} onChange={(e) => { setCircuit(e.target.value); setPage(1); }} sx={{ flex: '1 1 150px' }}>
           <MenuItem value="All">Circuit: All</MenuItem>
           {circuits.map((c) => <MenuItem key={c} value={c}>{`Circuit: ${c}`}</MenuItem>)}
         </Select>
-        <Select size="small" value={source} onChange={(e) => { setSource(e.target.value); setPage(1); }} sx={{ flex: 1, bgcolor: '#fff' }}>
+        <Select size="small" value={source} onChange={(e) => { setSource(e.target.value); setPage(1); }} sx={{ flex: '1 1 150px' }}>
           <MenuItem value="All">Source: All</MenuItem>
           {sources.map((s) => <MenuItem key={s} value={s}>{`Source: ${s}`}</MenuItem>)}
         </Select>
-        <Select size="small" value="30" sx={{ flex: 1, bgcolor: '#fff' }}>
+        <Select size="small" value="30" sx={{ flex: '1 1 150px' }}>
           <MenuItem value="30">Captured: Last 30 days</MenuItem>
           <MenuItem value="7">Captured: Last 7 days</MenuItem>
         </Select>
-        <Button variant="outlined" onClick={reset} sx={{ bgcolor: '#fff' }}>Reset filters</Button>
+        <Button variant="outlined" onClick={reset}>Reset filters</Button>
       </Box>
 
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 3, mb: 1.5 }}>
-        <Typography sx={{ fontWeight: 700 }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 3, mb: 2 }}>
+        <Typography variant="h3" component="h2">
           {rows.length} {view === 'assets' ? 'records' : 'photos'} awaiting review
         </Typography>
         <Typography variant="body2" color="text.secondary">Sorted by: Worst CAV ⌄</Typography>
       </Box>
 
-      <Box sx={{ bgcolor: '#fff', border: `1px solid ${tint.mid}`, borderRadius: 2, overflow: 'hidden' }}>
+      <Surface sx={{ overflow: 'auto' }}>
         <Table size="small">
           <TableHead>
-            <TableRow sx={{ bgcolor: '#F1F4F7' }}>
+            <TableRow>
               {HEAD.map((h) => (
-                <TableCell key={h} sx={{ fontWeight: 700, color: 'text.secondary', fontSize: 13, borderBottom: 'none', whiteSpace: 'nowrap' }}>{h}</TableCell>
+                <TableCell key={h} sx={{ whiteSpace: 'nowrap' }}>{h}</TableCell>
               ))}
             </TableRow>
           </TableHead>
@@ -202,7 +182,7 @@ export default function InspectionQueuePage() {
               pageRows.map((r) => (
                 <TableRow key={r.id} hover onClick={() => navigate(`/inspections/${r.id}`)} sx={{ cursor: 'pointer', '& td': { py: 1.5 } }}>
                   <TableCell>
-                    <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{r.structure} / {r.circuit}</Typography>
+                    <Typography sx={{ fontWeight: 700, fontSize: 14, color: 'primary.main' }}>{r.structure} / {r.circuit}</Typography>
                     <Typography variant="body2" color="text.secondary">{r.id} · {r.defectCount} detections</Typography>
                   </TableCell>
                   <TableCell>{r.unit}</TableCell>
@@ -246,7 +226,7 @@ export default function InspectionQueuePage() {
               ))}
           </TableBody>
         </Table>
-      </Box>
+      </Surface>
 
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 2 }}>
         <Typography variant="body2" color="text.secondary">

@@ -6,9 +6,8 @@ import LinearProgress from '@mui/material/LinearProgress';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import CloseIcon from '@mui/icons-material/Close';
-import { MapContainer, TileLayer, Marker, Popup, Tooltip, Circle } from 'react-leaflet';
 import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
+import LeafletMap, { esc } from './LeafletMap';
 import { brand, tint } from '../colors';
 
 const shades = [brand.spruce, brand.sea, brand.arbutus];
@@ -62,6 +61,32 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
     [[gps.lat, gps.lng], ...wildfires.map((f) => [f.lat, f.lng])]
   ).pad(0.12);
 
+  const setupMap = (map) => {
+    wildfires.forEach((f) => {
+      L.circle([f.lat, f.lng], {
+        radius: Math.sqrt((f.sizeHa * 10000) / Math.PI),
+        color: FIRE_STATUS[f.status], weight: 1.5, fillColor: FIRE_STATUS[f.status], fillOpacity: 0.15, dashArray: '5 4',
+      }).addTo(map);
+    });
+    wildfires.forEach((f) => {
+      L.marker([f.lat, f.lng], { icon: fireIcon(f.status), title: f.name, alt: f.name })
+        .bindTooltip(`<b>${esc(f.name)}</b>`, { direction: 'top', offset: [0, -28] })
+        .bindPopup(`<b>${esc(f.name)}</b><br>${esc(f.status)} · ${esc(f.sizeHa)} ha<br>${esc(f.distanceKm)} km from ${esc(inspection.structure)}`)
+        .addTo(map);
+    });
+    L.marker([gps.lat, gps.lng], { icon: structureIcon, title: `Structure ${inspection.structure}`, alt: `Structure ${inspection.structure}` })
+      .bindTooltip(`<b>${esc(inspection.structure)}</b>`, { permanent: true, direction: 'right', offset: [8, 0] })
+      .bindPopup(`<b>${esc(inspection.structure)}</b><br>Circuit ${esc(inspection.circuit)}<br>${esc(inspection.images?.[0]?.file || '')}`)
+      .addTo(map);
+    detections.forEach((d, i) => {
+      L.marker([gps.lat + dLat * (i + 1), gps.lng + dLat * (i % 2 === 0 ? -1 : 1)], {
+        icon: pillIcon(d, i), title: `${labelName(d.label)}, ${Math.round(d.score * 100)}%`, alt: labelName(d.label),
+      })
+        .bindPopup(`<b>${esc(labelName(d.label))}</b><br>AI confidence ${Math.round(d.score * 100)}% · component detection`)
+        .addTo(map);
+    });
+  };
+
   return (
     <Dialog open={open} onClose={onClose} maxWidth={false} PaperProps={{ sx: { width: 1080, maxWidth: '92vw', borderRadius: 2 } }}>
       <Box sx={{ px: 3, pt: 2.5, pb: 1.5 }}>
@@ -82,50 +107,12 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
       <Box sx={{ display: 'flex', gap: 3, px: 3, py: 2.5, flexDirection: { xs: 'column', md: 'row' } }}>
         <Box sx={{ flex: '1 1 620px', minWidth: 0 }}>
           <Box sx={{ height: 420, borderRadius: 1.5, overflow: 'hidden', border: `1px solid ${tint.mid}` }}>
-            <MapContainer key={inspection.id} bounds={bounds} style={{ height: '100%', width: '100%' }}>
-              <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              />
-              {wildfires.map((f) => (
-                <Circle
-                  key={`c-${f.id}`}
-                  center={[f.lat, f.lng]}
-                  radius={Math.sqrt((f.sizeHa * 10000) / Math.PI)}
-                  pathOptions={{ color: FIRE_STATUS[f.status], weight: 1.5, fillColor: FIRE_STATUS[f.status], fillOpacity: 0.15, dashArray: '5 4' }}
-                />
-              ))}
-              {wildfires.map((f) => (
-                <Marker key={f.id} position={[f.lat, f.lng]} icon={fireIcon(f.status)}>
-                  <Tooltip direction="top" offset={[0, -28]}>
-                    <b>{f.name}</b>
-                  </Tooltip>
-                  <Popup>
-                    <b>{f.name}</b><br />
-                    {f.status} · {f.sizeHa} ha<br />
-                    {f.distanceKm} km from {inspection.structure}
-                  </Popup>
-                </Marker>
-              ))}
-              <Marker position={[gps.lat, gps.lng]} icon={structureIcon}>
-                <Tooltip permanent direction="right" offset={[8, 0]}>
-                  <b>{inspection.structure}</b>
-                </Tooltip>
-                <Popup>
-                  <b>{inspection.structure}</b><br />
-                  Circuit {inspection.circuit}<br />
-                  {inspection.images?.[0]?.file}
-                </Popup>
-              </Marker>
-              {detections.map((d, i) => (
-                <Marker key={d.id} position={[gps.lat + dLat * (i + 1), gps.lng + dLat * (i % 2 === 0 ? -1 : 1)]} icon={pillIcon(d, i)}>
-                  <Popup>
-                    <b>{labelName(d.label)}</b><br />
-                    AI confidence {Math.round(d.score * 100)}% · component detection
-                  </Popup>
-                </Marker>
-              ))}
-            </MapContainer>
+            <LeafletMap
+              label="Image location map"
+              bounds={bounds}
+              setup={setupMap}
+              resetKey={`${inspection.id}|${open}|${detections.length}`}
+            />
           </Box>
           <Typography sx={{ fontWeight: 700, mt: 2 }}>
             {Math.abs(gps.lat).toFixed(4)}° N, {Math.abs(gps.lng).toFixed(4)}° W

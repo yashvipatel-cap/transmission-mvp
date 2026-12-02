@@ -13,12 +13,13 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import { MapContainer, TileLayer, Marker, Tooltip, Circle } from 'react-leaflet';
 import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
+import LeafletMap, { esc } from '../components/LeafletMap';
 import MapDialog, { FIRE_STATUS } from '../components/MapDialog';
 import InspectionImageViewer from '../components/InspectionImageViewer';
-import { brand, cav, tint } from '../colors';
+import { brand, cav, cavText, tint, wash } from '../colors';
+import PageHeader from '../components/PageHeader';
+import Surface from '../components/Surface';
 import detailsData from '../data/inspection-details.json';
 import queueData from '../data/inspections.json';
 
@@ -42,11 +43,11 @@ const FEEDBACK_OPTIONS = [
 
 function Card({ title, sub, children, sx }) {
   return (
-    <Box sx={{ bgcolor: '#fff', border: `1px solid ${tint.mid}`, borderRadius: 2, p: 2.5, ...sx }}>
-      {title && <Typography sx={{ fontWeight: 700, fontSize: '1.05rem' }}>{title}</Typography>}
-      {sub && <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25 }}>{sub}</Typography>}
+    <Surface sx={{ p: 2.5, ...sx }}>
+      {title && <Typography variant="h2" component="h2">{title}</Typography>}
+      {sub && <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{sub}</Typography>}
       {children}
-    </Box>
+    </Surface>
   );
 }
 
@@ -115,36 +116,30 @@ export default function InspectionReviewPage() {
 
   return (
     <Box sx={{ px: 5, py: 4, maxWidth: 1360 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Typography variant="body2" color="text.secondary">Transmission assets&nbsp;&nbsp;/&nbsp;&nbsp;Inspections</Typography>
-        <Typography sx={{ fontSize: 11, letterSpacing: '0.14em', color: brand.stone }}>WIREFRAME · EXAMPLE DATA</Typography>
-      </Box>
+      <PageHeader
+        trail={<>Transmission assets&nbsp;&nbsp;/&nbsp;&nbsp;Inspections</>}
+        title={`Inspection ${inspection.id}`}
+        subtitle={<>Circuit {inspection.circuit.split(' ')[0]} &nbsp;/&nbsp; Structure {inspection.structure} &nbsp;/&nbsp; {inspection.region}</>}
+        action={
+          <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+            <Button size="small" variant="outlined" startIcon={<ChevronLeftIcon />} disabled={index === 0} onClick={() => goTo(index - 1)}>
+              Previous
+            </Button>
+            <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{index + 1} of {order.length}</Typography>
+            <Button size="small" variant="outlined" endIcon={<ChevronRightIcon />} disabled={index === order.length - 1} onClick={() => goTo(index + 1)}>
+              Next
+            </Button>
+          </Box>
+        }
+      />
 
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mt: 2 }}>
-        <Box>
-          <Typography variant="h1" sx={{ fontSize: '1.9rem' }}>Inspection {inspection.id}</Typography>
-          <Typography color="text.secondary" sx={{ mt: 0.5 }}>
-            Circuit {inspection.circuit.split(' ')[0]} &nbsp;/&nbsp; Structure {inspection.structure} &nbsp;/&nbsp; {inspection.region}
-          </Typography>
-        </Box>
-        <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
-          <Link component="button" underline="hover" color="text.primary" onClick={() => index > 0 && goTo(index - 1)} sx={{ fontWeight: 700, fontSize: 14 }}>
-            ‹ Previous
-          </Link>
-          <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{index + 1} of {order.length}</Typography>
-          <Link component="button" underline="hover" color="text.primary" onClick={() => index < order.length - 1 && goTo(index + 1)} sx={{ fontWeight: 700, fontSize: 14 }}>
-            Next ›
-          </Link>
-        </Box>
-      </Box>
-
-      <Link component={RouterLink} to="/inspections" underline="hover" color="text.primary" sx={{ display: 'inline-block', mt: 1.5, fontSize: 14 }}>
+      <Link component={RouterLink} to="/inspections" sx={{ display: 'inline-block', fontSize: 14, color: 'primary.main' }}>
         ‹ Back to queue
       </Link>
 
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#EDF1F4', borderRadius: 1.5, px: 2.5, py: 1.5, mt: 2 }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: wash.spruce, borderRadius: 2, px: 2.5, py: 1.5, mt: 2, flexWrap: 'wrap', gap: 1 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
-          <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{inspection.status}</Typography>
+          <Chip label={inspection.status} size="small" sx={{ bgcolor: brand.spruce, color: '#fff' }} />
           <Typography variant="body2" color="text.secondary">{summary}</Typography>
         </Box>
         <Typography variant="body2" color="text.secondary">
@@ -169,13 +164,17 @@ export default function InspectionReviewPage() {
               onDrawBox={handleDrawBox}
             />
             <Box sx={{ display: 'flex', gap: 1, mt: 2, alignItems: 'center' }}>
-              <IconButton size="small" onClick={() => changeImage(imageIdx - 1)} disabled={imageIdx === 0} sx={{ border: `1px solid ${tint.mid}` }}>
+              <IconButton size="small" onClick={() => changeImage(imageIdx - 1)} disabled={imageIdx === 0} sx={{ border: `1px solid ${brand.sand}`, bgcolor: '#fff' }} aria-label="Previous image">
                 <ChevronLeftIcon fontSize="small" />
               </IconButton>
               <Box sx={{ display: 'flex', gap: 1, overflowX: 'auto', pb: 0.5, flex: 1 }}>
                 {images.map((im, i) => (
                   <Box
                     key={im.file}
+                    component="button"
+                    type="button"
+                    aria-label={`Show image ${i + 1} of ${images.length}`}
+                    aria-pressed={i === imageIdx}
                     onClick={() => changeImage(i)}
                     sx={{
                       flexShrink: 0,
@@ -184,6 +183,10 @@ export default function InspectionReviewPage() {
                       borderRadius: 1,
                       overflow: 'hidden',
                       cursor: 'pointer',
+                      p: 0,
+                      bgcolor: 'transparent',
+                      opacity: i === imageIdx ? 1 : 0.75,
+                      '&:hover': { opacity: 1 },
                       border: `2px solid ${i === imageIdx ? brand.sea : 'transparent'}`,
                       boxShadow: i === imageIdx ? `0 0 0 1px ${brand.sea}` : `0 0 0 1px ${tint.mid}`,
                     }}
@@ -192,7 +195,7 @@ export default function InspectionReviewPage() {
                   </Box>
                 ))}
               </Box>
-              <IconButton size="small" onClick={() => changeImage(imageIdx + 1)} disabled={imageIdx === images.length - 1} sx={{ border: `1px solid ${tint.mid}` }}>
+              <IconButton size="small" onClick={() => changeImage(imageIdx + 1)} disabled={imageIdx === images.length - 1} sx={{ border: `1px solid ${brand.sand}`, bgcolor: '#fff' }} aria-label="Next image">
                 <ChevronRightIcon fontSize="small" />
               </IconButton>
             </Box>
@@ -200,7 +203,7 @@ export default function InspectionReviewPage() {
               <Typography variant="body2" color="text.secondary">
                 Select a detection box to inspect it, or a thumbnail to switch images. Use Fit image to zoom back out.
               </Typography>
-              <Button size="small" onClick={() => setOverlays((v) => !v)} sx={{ bgcolor: '#EDF1F4', flexShrink: 0, ml: 2 }}>
+              <Button size="small" variant="outlined" onClick={() => setOverlays((v) => !v)} sx={{ flexShrink: 0, ml: 2 }}>
                 AI overlays: {overlays ? 'On' : 'Off'}
               </Button>
             </Box>
@@ -212,40 +215,32 @@ export default function InspectionReviewPage() {
                 onClick={() => setMapOpen(true)}
                 sx={{ mt: 2, height: 180, borderRadius: 1.5, position: 'relative', cursor: 'pointer', overflow: 'hidden', border: `1px solid ${tint.mid}` }}
               >
-                <MapContainer
-                  key={inspection.id}
+                <LeafletMap
+                  label="Image location preview map"
+                  resetKey={inspection.id}
                   bounds={L.latLngBounds(
                     [[inspection.gps.lat, inspection.gps.lng], ...(inspection.wildfires || []).map((f) => [f.lat, f.lng])]
                   ).pad(0.15)}
-                  style={{ height: '100%', width: '100%' }}
-                  zoomControl={false}
-                  attributionControl={false}
-                  dragging={false}
-                  scrollWheelZoom={false}
-                  doubleClickZoom={false}
-                  touchZoom={false}
-                  boxZoom={false}
-                  keyboard={false}
-                >
-                  <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-                  {(inspection.wildfires || []).map((f) => (
-                    <Circle
-                      key={f.id}
-                      center={[f.lat, f.lng]}
-                      radius={Math.sqrt((f.sizeHa * 10000) / Math.PI)}
-                      pathOptions={{ color: FIRE_STATUS[f.status], weight: 1.5, fillColor: FIRE_STATUS[f.status], fillOpacity: 0.2 }}
-                    />
-                  ))}
-                  <Marker position={[inspection.gps.lat, inspection.gps.lng]} icon={miniStructureIcon}>
-                    <Tooltip permanent direction="right" offset={[8, 0]}>
-                      <b>{inspection.structure}</b>
-                    </Tooltip>
-                  </Marker>
-                </MapContainer>
+                  options={{
+                    zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false,
+                    doubleClickZoom: false, touchZoom: false, boxZoom: false, keyboard: false,
+                  }}
+                  setup={(map) => {
+                    (inspection.wildfires || []).forEach((f) => {
+                      L.circle([f.lat, f.lng], {
+                        radius: Math.sqrt((f.sizeHa * 10000) / Math.PI),
+                        color: FIRE_STATUS[f.status], weight: 1.5, fillColor: FIRE_STATUS[f.status], fillOpacity: 0.2,
+                      }).addTo(map);
+                    });
+                    L.marker([inspection.gps.lat, inspection.gps.lng], { icon: miniStructureIcon, interactive: false })
+                      .bindTooltip(`<b>${esc(inspection.structure)}</b>`, { permanent: true, direction: 'right', offset: [8, 0] })
+                      .addTo(map);
+                  }}
+                />
               </Box>
               <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
                 {Math.abs(inspection.gps.lat).toFixed(4)}° N, {Math.abs(inspection.gps.lng).toFixed(4)}° W &nbsp;·&nbsp;
-                <Link component="button" underline="hover" onClick={() => setMapOpen(true)} sx={{ fontWeight: 700 }}>
+                <Link component="button" onClick={() => setMapOpen(true)} sx={{ fontWeight: 700 }}>
                   Open map <OpenInNewIcon sx={{ fontSize: 12, verticalAlign: 'middle' }} />
                 </Link>
               </Typography>
@@ -273,13 +268,13 @@ export default function InspectionReviewPage() {
                   </Box>
                 ))}
                 {inspection.accessNote && (
-                  <Typography sx={{ fontSize: 14, fontWeight: 700, color: brand.sea }}>{inspection.accessNote}</Typography>
+                  <Typography sx={{ fontSize: 14, fontWeight: 700, color: brand.spruce }}>{inspection.accessNote}</Typography>
                 )}
               </Box>
             </Card>
           </Box>
 
-          <Link component={RouterLink} to="/inspections" underline="hover" color="text.primary" sx={{ fontSize: 14 }}>
+          <Link component={RouterLink} to="/inspections" sx={{ fontSize: 14, color: 'primary.main' }}>
             ‹ Back to queue
           </Link>
         </Box>
@@ -295,7 +290,8 @@ export default function InspectionReviewPage() {
                     sx={{
                       border: `1px solid ${det.id === selectedId ? brand.sea : tint.mid}`,
                       boxShadow: det.id === selectedId ? `0 0 0 1px ${brand.sea}` : 'none',
-                      borderRadius: 1.5, p: 1.75,
+                      borderRadius: 1.5, p: 1.75, bgcolor: det.id === selectedId ? wash.tide : '#fff',
+                      transition: 'background-color .15s, border-color .15s',
                     }}
                   >
                     <Box onClick={() => setSelectedId(det.id)} sx={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -306,7 +302,7 @@ export default function InspectionReviewPage() {
                           <Chip
                             label={`CAV ${det.cav}`}
                             size="small"
-                            sx={{ height: 20, fontWeight: 700, fontSize: 11, bgcolor: cav[det.cav], color: ['C', 'B'].includes(det.cav) ? '#3E3935' : '#fff', borderRadius: 1 }}
+                            sx={{ height: 22, fontWeight: 700, fontSize: 12, bgcolor: cav[det.cav], color: cavText[det.cav] }}
                           />
                         </Box>
                         <Typography variant="body2" color="text.secondary">
@@ -323,7 +319,7 @@ export default function InspectionReviewPage() {
                           variant={st.decision === opt ? 'contained' : 'outlined'}
                           color={opt === 'Approve' ? 'primary' : 'inherit'}
                           onClick={() => setFindingDecision(detKey(det), opt)}
-                          sx={{ flex: 1, py: 0.25, fontSize: 12 }}
+                          sx={{ flex: 1, py: 0.5, fontSize: 13 }}
                         >
                           {opt}
                         </Button>
@@ -348,7 +344,7 @@ export default function InspectionReviewPage() {
                 );
               })}
               {addedOnImage.map((a) => (
-                <Box key={a.id} sx={{ border: `1px dashed ${brand.grass}`, borderRadius: 1.5, p: 1.75, bgcolor: '#F4FAF2' }}>
+                <Box key={a.id} sx={{ border: `1px dashed ${brand.grass}`, borderRadius: 1.5, p: 1.75, bgcolor: `${brand.moss}33` }}>
                   <Box onClick={() => setSelectedId(a.id)} sx={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 1.5 }}>
                     <Box sx={{ bgcolor: brand.grass, color: '#fff', fontSize: 12, fontWeight: 700, px: 0.8, py: 0.3, borderRadius: 0.75 }}>
                       {a.shortId}
@@ -404,7 +400,7 @@ export default function InspectionReviewPage() {
 
       <Divider sx={{ mt: 4, borderColor: tint.mid }} />
       <Box sx={{ display: 'flex', justifyContent: 'space-between', py: 2 }}>
-        <Link component={RouterLink} to="/inspections" underline="hover" color="text.primary" sx={{ fontSize: 14 }}>
+        <Link component={RouterLink} to="/inspections" sx={{ fontSize: 14, color: 'primary.main' }}>
           ‹ Back to queue
         </Link>
         <Typography variant="body2" color="text.secondary">Review each AI detection before submitting your inspection decision.</Typography>

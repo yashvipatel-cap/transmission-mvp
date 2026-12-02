@@ -7,28 +7,39 @@ import ListItemText from '@mui/material/ListItemText';
 import Typography from '@mui/material/Typography';
 import ViewListIcon from '@mui/icons-material/ViewList';
 import BarChartIcon from '@mui/icons-material/BarChart';
+import MapIcon from '@mui/icons-material/Map';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { NavLink, Outlet } from 'react-router-dom';
-import { brand, tint } from '../colors';
+import { brand, pageBackground, tint, wash } from '../colors';
 import logoUrl from '../assets/logo-bchydro.svg';
 
 const NAV = [
+  { label: 'Overview map', to: '/', icon: <MapIcon fontSize="small" />, end: true },
   { label: 'Inspections', to: '/inspections', icon: <ViewListIcon fontSize="small" /> },
   { label: 'Reports', to: '/reports', icon: <BarChartIcon fontSize="small" /> },
 ];
 
 const WORKFLOW = ['Select a record', 'Review AI findings', 'Record a decision'];
 
+function SectionLabel({ children, sx }) {
+  return (
+    <Typography variant="overline" component="p" sx={{ color: 'text.secondary', m: 0, ...sx }}>
+      {children}
+    </Typography>
+  );
+}
+
 export default function MainLayout() {
   return (
-    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: '#F6F8FA' }}>
+    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
       <Box
         component="aside"
         sx={{
-          width: 232,
+          width: 248,
           flexShrink: 0,
           bgcolor: '#fff',
           borderRight: `1px solid ${tint.mid}`,
+          borderTop: `4px solid ${brand.spruce}`,
           display: 'flex',
           flexDirection: 'column',
           px: 2,
@@ -36,61 +47,86 @@ export default function MainLayout() {
           position: 'sticky',
           top: 0,
           height: '100vh',
+          boxSizing: 'border-box',
         }}
       >
-        <Box sx={{ mb: 4 }}>
-          <Box component="img" src={logoUrl} alt="BC Hydro" sx={{ height: 33, display: 'block', mb: 1 }} />
-          <Typography sx={{ fontSize: 11, letterSpacing: '0.14em', color: brand.stone }}>
-            TRANSMISSION
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            AI inspection platform
-          </Typography>
+        <Box sx={{ mb: 4, px: 1 }}>
+          <Box component="img" src={logoUrl} alt="BC Hydro" sx={{ height: 33, display: 'block', mb: 1.5 }} />
+          <Typography variant="h3" component="p" sx={{ color: brand.spruce, mb: 0.75 }}>Transmission</Typography>
+          <Typography variant="body2" color="text.secondary">AI inspection platform</Typography>
         </Box>
 
-        <Typography sx={{ fontSize: 11, letterSpacing: '0.14em', color: brand.stone, mb: 1 }}>
-          WORKSPACE
-        </Typography>
-        <List disablePadding>
+        <SectionLabel sx={{ px: 1, mb: 1 }}>Workspace</SectionLabel>
+        <List disablePadding component="nav" aria-label="Primary">
           {NAV.map((item) => (
             <ListItemButton
               key={item.to}
               component={NavLink}
               to={item.to}
+              end={item.end}
               sx={{
-                borderRadius: 1,
+                borderRadius: 1.5,
                 mb: 0.5,
+                py: 1,
                 color: 'text.primary',
-                '&.active': { bgcolor: tint.light, fontWeight: 700 },
+                position: 'relative',
+                '&:hover': { bgcolor: wash.tide },
+                '&.active': { bgcolor: wash.spruce, color: brand.spruce },
+                '&.active::before': {
+                  content: '""', position: 'absolute', left: 0, top: 8, bottom: 8, width: 4, borderRadius: 2, bgcolor: brand.sea,
+                },
                 '&.active .MuiListItemText-primary': { fontWeight: 700 },
               }}
             >
-              <ListItemIcon sx={{ minWidth: 32, color: 'inherit' }}>{item.icon}</ListItemIcon>
+              <ListItemIcon sx={{ minWidth: 34, color: 'inherit' }}>{item.icon}</ListItemIcon>
               <ListItemText primary={item.label} primaryTypographyProps={{ fontSize: 14 }} />
               <ChevronRightIcon fontSize="small" sx={{ color: brand.stone }} />
             </ListItemButton>
           ))}
         </List>
 
-        <Typography sx={{ fontSize: 11, letterSpacing: '0.14em', color: brand.stone, mt: 5, mb: 1.5 }}>
-          INSPECTION WORKFLOW
-        </Typography>
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.25 }}>
+        <SectionLabel sx={{ px: 1, mt: 4, mb: 1.5 }}>Inspection workflow</SectionLabel>
+        <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, px: 1, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
           {WORKFLOW.map((step, i) => (
-            <Typography key={step} variant="body2" color="text.secondary" sx={{ display: 'flex', gap: 1.5 }}>
-              <Box component="span" sx={{ color: brand.stone }}>{String(i + 1).padStart(2, '0')}</Box>
+            <Typography key={step} component="li" variant="body2" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+              <Box
+                component="span"
+                aria-hidden="true"
+                sx={{
+                  width: 22, height: 22, flexShrink: 0, borderRadius: '50%', bgcolor: wash.spruce, color: brand.spruce,
+                  fontSize: 12, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                }}
+              >
+                {i + 1}
+              </Box>
               {step}
             </Typography>
           ))}
         </Box>
 
         <Box sx={{ flexGrow: 1 }} />
-        <Divider sx={{ mb: 2, borderColor: tint.mid }} />
-        <Typography sx={{ fontWeight: 700, fontSize: 14 }}>Inspector workspace</Typography>
-        <Typography variant="body2" color="text.secondary">Signed in · Field operations</Typography>
+        <Divider sx={{ mb: 2 }} />
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, px: 1 }}>
+          <Box
+            aria-hidden="true"
+            sx={{
+              width: 36, height: 36, borderRadius: '50%', bgcolor: brand.spruce, color: '#fff', fontWeight: 700, fontSize: 13,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+            }}
+          >
+            IW
+          </Box>
+          <Box>
+            <Typography sx={{ fontWeight: 700, fontSize: 14, lineHeight: 1.3 }}>Inspector workspace</Typography>
+            <Typography variant="body2" color="text.secondary">Signed in · Field operations</Typography>
+          </Box>
+        </Box>
       </Box>
 
-      <Box component="main" sx={{ flexGrow: 1, minWidth: 0 }}>
+      <Box
+        component="main"
+        sx={{ flexGrow: 1, minWidth: 0, background: pageBackground, backgroundAttachment: 'fixed', backgroundColor: tint.page }}
+      >
         <Outlet />
       </Box>
     </Box>
