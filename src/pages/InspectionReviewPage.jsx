@@ -104,7 +104,7 @@ export default function InspectionReviewPage() {
     setAdded((prev) => prev.filter((a) => a.id !== id));
 
   const summary = useMemo(
-    () => `${inspection.priority} priority  ·  ${totalDetections} AI detections across ${images.length} images  ·  ${inspection.model}`,
+    () => `Worst condition: CAV ${inspection.worstCav}  ·  ${totalDetections} AI detections across ${images.length} images  ·  ${inspection.model}`,
     [inspection, totalDetections, images.length]
   );
 

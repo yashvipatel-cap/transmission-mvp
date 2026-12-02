@@ -21,7 +21,6 @@
         "Insulator string"
       ],
       "defectCount": 2,
-      "priority": "High",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
@@ -30,7 +29,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Arctic Arrow"
+      "source": "Arctic Arrow",
+      "worstCav": "E"
     },
     {
       "id": "INSP-02480",
@@ -44,7 +44,6 @@
         "Insulator string"
       ],
       "defectCount": 9,
-      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
@@ -53,7 +52,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Englobe"
+      "source": "Englobe",
+      "worstCav": "E"
     },
     {
       "id": "INSP-02479",
@@ -67,7 +67,6 @@
         "Insulator string"
       ],
       "defectCount": 6,
-      "priority": "High",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
@@ -76,7 +75,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Arctic Arrow"
+      "source": "Arctic Arrow",
+      "worstCav": "D"
     },
     {
       "id": "INSP-02478",
@@ -90,7 +90,6 @@
         "Insulator string"
       ],
       "defectCount": 3,
-      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
@@ -99,7 +98,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Englobe"
+      "source": "Englobe",
+      "worstCav": "B"
     },
     {
       "id": "INSP-02477",
@@ -113,7 +113,6 @@
         "Insulator string"
       ],
       "defectCount": 9,
-      "priority": "High",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
@@ -122,7 +121,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Arctic Arrow"
+      "source": "Arctic Arrow",
+      "worstCav": "A"
     },
     {
       "id": "INSP-02476",
@@ -136,7 +136,6 @@
         "Insulator string"
       ],
       "defectCount": 6,
-      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
@@ -145,7 +144,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Englobe"
+      "source": "Englobe",
+      "worstCav": "E"
     },
     {
       "id": "INSP-02475",
@@ -159,7 +159,6 @@
         "Insulator string"
       ],
       "defectCount": 3,
-      "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
@@ -168,7 +167,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Arctic Arrow"
+      "source": "Arctic Arrow",
+      "worstCav": "D"
     },
     {
       "id": "INSP-02474",
@@ -182,7 +182,6 @@
         "Insulator string"
       ],
       "defectCount": 9,
-      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
@@ -191,7 +190,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Englobe"
+      "source": "Englobe",
+      "worstCav": "C"
     },
     {
       "id": "INSP-02473",
@@ -205,7 +205,6 @@
         "Insulator string"
       ],
       "defectCount": 6,
-      "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
@@ -214,7 +213,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Arctic Arrow"
+      "source": "Arctic Arrow",
+      "worstCav": "B"
     },
     {
       "id": "INSP-02472",
@@ -228,7 +228,6 @@
         "Insulator string"
       ],
       "defectCount": 3,
-      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
@@ -237,7 +236,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Englobe"
+      "source": "Englobe",
+      "worstCav": "A"
     },
     {
       "id": "INSP-02471",
@@ -251,7 +251,6 @@
         "Insulator string"
       ],
       "defectCount": 9,
-      "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
@@ -260,7 +259,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Arctic Arrow"
+      "source": "Arctic Arrow",
+      "worstCav": "D"
     },
     {
       "id": "INSP-02470",
@@ -274,7 +274,6 @@
         "Insulator string"
       ],
       "defectCount": 7,
-      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
@@ -283,7 +282,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Englobe"
+      "source": "Englobe",
+      "worstCav": "C"
     },
     {
       "id": "INSP-02469",
@@ -297,7 +297,6 @@
         "Insulator string"
       ],
       "defectCount": 4,
-      "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
@@ -306,7 +305,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Arctic Arrow"
+      "source": "Arctic Arrow",
+      "worstCav": "B"
     },
     {
       "id": "INSP-02468",
@@ -320,7 +320,6 @@
         "Insulator string"
       ],
       "defectCount": 1,
-      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
@@ -329,7 +328,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Englobe"
+      "source": "Englobe",
+      "worstCav": "A"
     },
     {
       "id": "INSP-02467",
@@ -343,7 +343,6 @@
         "Insulator string"
       ],
       "defectCount": 7,
-      "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
@@ -352,7 +351,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Arctic Arrow"
+      "source": "Arctic Arrow",
+      "worstCav": "D"
     },
     {
       "id": "INSP-02466",
@@ -366,7 +366,6 @@
         "Insulator string"
       ],
       "defectCount": 4,
-      "priority": "Low",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
@@ -375,7 +374,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Englobe"
+      "source": "Englobe",
+      "worstCav": "C"
     },
     {
       "id": "INSP-02465",
@@ -389,7 +389,6 @@
         "Insulator string"
       ],
       "defectCount": 1,
-      "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
@@ -398,7 +397,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Arctic Arrow"
+      "source": "Arctic Arrow",
+      "worstCav": "B"
     },
     {
       "id": "INSP-02464",
@@ -412,7 +412,6 @@
         "Insulator string"
       ],
       "defectCount": 7,
-      "priority": "High",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
@@ -421,7 +420,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Englobe"
+      "source": "Englobe",
+      "worstCav": "A"
     },
     {
       "id": "INSP-02463",
@@ -435,7 +435,6 @@
         "Insulator string"
       ],
       "defectCount": 4,
-      "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
@@ -444,7 +443,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Arctic Arrow"
+      "source": "Arctic Arrow",
+      "worstCav": "D"
     },
     {
       "id": "INSP-02462",
@@ -458,7 +458,6 @@
         "Insulator string"
       ],
       "defectCount": 1,
-      "priority": "High",
       "status": "Awaiting review",
       "voltage": "230 kV",
       "gps": {
@@ -467,7 +466,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Englobe"
+      "source": "Englobe",
+      "worstCav": "C"
     },
     {
       "id": "INSP-02461",
@@ -481,7 +481,6 @@
         "Insulator string"
       ],
       "defectCount": 7,
-      "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
@@ -490,7 +489,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Arctic Arrow"
+      "source": "Arctic Arrow",
+      "worstCav": "B"
     },
     {
       "id": "INSP-02460",
@@ -504,7 +504,6 @@
         "Insulator string"
       ],
       "defectCount": 5,
-      "priority": "High",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
@@ -513,7 +512,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Englobe"
+      "source": "Englobe",
+      "worstCav": "A"
     },
     {
       "id": "INSP-02459",
@@ -527,7 +527,6 @@
         "Insulator string"
       ],
       "defectCount": 2,
-      "priority": "Medium",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
@@ -536,7 +535,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Arctic Arrow"
+      "source": "Arctic Arrow",
+      "worstCav": "D"
     },
     {
       "id": "INSP-02458",
@@ -550,7 +550,6 @@
         "Insulator string"
       ],
       "defectCount": 8,
-      "priority": "High",
       "status": "Awaiting review",
       "voltage": "500 kV",
       "gps": {
@@ -559,7 +558,8 @@
       },
       "unit": "MCT",
       "inspectionType": "Corrosion-Fndn",
-      "source": "Englobe"
+      "source": "Englobe",
+      "worstCav": "C"
     }
   ]
 }

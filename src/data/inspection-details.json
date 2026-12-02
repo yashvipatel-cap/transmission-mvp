@@ -2,7 +2,6 @@
   "INSP-02481": {
     "id": "INSP-02481",
     "status": "Awaiting review",
-    "priority": "High",
     "model": "Model v2.4",
     "survey": "FV-2026-11 · Drone imagery",
     "captured": "2026-11-17 08:24",
@@ -712,12 +711,12 @@
     "accessNote": "Access very poor even on ATV",
     "inspectedDate": "2026-11-17 08:24",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "A. Reeves"
+    "inspector": "A. Reeves",
+    "worstCav": "E"
   },
   "INSP-02480": {
     "id": "INSP-02480",
     "status": "Awaiting review",
-    "priority": "High",
     "model": "Model v2.4",
     "survey": "FV-2026-11 · Drone imagery",
     "captured": "2026-11-17 08:18",
@@ -1427,12 +1426,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-17 08:18",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "M. Tinholt"
+    "inspector": "M. Tinholt",
+    "worstCav": "E"
   },
   "INSP-02479": {
     "id": "INSP-02479",
     "status": "Awaiting review",
-    "priority": "Medium",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-17 07:56",
@@ -2133,12 +2132,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-17 07:56",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "A. Reeves"
+    "inspector": "A. Reeves",
+    "worstCav": "D"
   },
   "INSP-02478": {
     "id": "INSP-02478",
     "status": "Awaiting review",
-    "priority": "Medium",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-16 15:42",
@@ -2848,12 +2847,12 @@
     "accessNote": "Access very poor even on ATV",
     "inspectedDate": "2026-11-16 15:42",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "M. Tinholt"
+    "inspector": "M. Tinholt",
+    "worstCav": "B"
   },
   "INSP-02477": {
     "id": "INSP-02477",
     "status": "Awaiting review",
-    "priority": "Low",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-16 15:11",
@@ -3563,12 +3562,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-16 15:11",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "A. Reeves"
+    "inspector": "A. Reeves",
+    "worstCav": "A"
   },
   "INSP-02476": {
     "id": "INSP-02476",
     "status": "Awaiting review",
-    "priority": "Low",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-16 14:53",
@@ -4287,12 +4286,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-16 14:53",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "M. Tinholt"
+    "inspector": "M. Tinholt",
+    "worstCav": "E"
   },
   "INSP-02475": {
     "id": "INSP-02475",
     "status": "Awaiting review",
-    "priority": "Medium",
     "model": "Model v2.4",
     "survey": "FV-2026-11 · Drone imagery",
     "captured": "2026-11-16 18:12",
@@ -4993,12 +4992,12 @@
     "accessNote": "Access very poor even on ATV",
     "inspectedDate": "2026-11-16 18:12",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "A. Reeves"
+    "inspector": "A. Reeves",
+    "worstCav": "D"
   },
   "INSP-02474": {
     "id": "INSP-02474",
     "status": "Awaiting review",
-    "priority": "High",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-16 14:30",
@@ -5708,12 +5707,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-16 14:30",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "M. Tinholt"
+    "inspector": "M. Tinholt",
+    "worstCav": "C"
   },
   "INSP-02473": {
     "id": "INSP-02473",
     "status": "Awaiting review",
-    "priority": "High",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-16 10:48",
@@ -6414,12 +6413,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-16 10:48",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "A. Reeves"
+    "inspector": "A. Reeves",
+    "worstCav": "B"
   },
   "INSP-02472": {
     "id": "INSP-02472",
     "status": "Awaiting review",
-    "priority": "High",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-16 07:06",
@@ -7129,12 +7128,12 @@
     "accessNote": "Access very poor even on ATV",
     "inspectedDate": "2026-11-16 07:06",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "M. Tinholt"
+    "inspector": "M. Tinholt",
+    "worstCav": "A"
   },
   "INSP-02471": {
     "id": "INSP-02471",
     "status": "Awaiting review",
-    "priority": "Medium",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-16 03:24",
@@ -7835,12 +7834,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-16 03:24",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "A. Reeves"
+    "inspector": "A. Reeves",
+    "worstCav": "D"
   },
   "INSP-02470": {
     "id": "INSP-02470",
     "status": "Awaiting review",
-    "priority": "Medium",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-15 23:42",
@@ -8550,12 +8549,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-15 23:42",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "M. Tinholt"
+    "inspector": "M. Tinholt",
+    "worstCav": "C"
   },
   "INSP-02469": {
     "id": "INSP-02469",
     "status": "Awaiting review",
-    "priority": "Medium",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-15 20:00",
@@ -9256,12 +9255,12 @@
     "accessNote": "Access very poor even on ATV",
     "inspectedDate": "2026-11-15 20:00",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "A. Reeves"
+    "inspector": "A. Reeves",
+    "worstCav": "B"
   },
   "INSP-02468": {
     "id": "INSP-02468",
     "status": "Awaiting review",
-    "priority": "Medium",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-15 16:18",
@@ -9971,12 +9970,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-15 16:18",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "M. Tinholt"
+    "inspector": "M. Tinholt",
+    "worstCav": "A"
   },
   "INSP-02467": {
     "id": "INSP-02467",
     "status": "Awaiting review",
-    "priority": "Medium",
     "model": "Model v2.4",
     "survey": "FV-2026-11 · Drone imagery",
     "captured": "2026-11-15 12:36",
@@ -10686,12 +10685,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-15 12:36",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "A. Reeves"
+    "inspector": "A. Reeves",
+    "worstCav": "D"
   },
   "INSP-02466": {
     "id": "INSP-02466",
     "status": "Awaiting review",
-    "priority": "Medium",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-15 08:54",
@@ -11392,12 +11391,12 @@
     "accessNote": "Access very poor even on ATV",
     "inspectedDate": "2026-11-15 08:54",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "M. Tinholt"
+    "inspector": "M. Tinholt",
+    "worstCav": "C"
   },
   "INSP-02465": {
     "id": "INSP-02465",
     "status": "Awaiting review",
-    "priority": "Medium",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-15 05:12",
@@ -12098,12 +12097,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-15 05:12",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "A. Reeves"
+    "inspector": "A. Reeves",
+    "worstCav": "B"
   },
   "INSP-02464": {
     "id": "INSP-02464",
     "status": "Awaiting review",
-    "priority": "Medium",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-15 01:30",
@@ -12822,12 +12821,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-15 01:30",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "M. Tinholt"
+    "inspector": "M. Tinholt",
+    "worstCav": "A"
   },
   "INSP-02463": {
     "id": "INSP-02463",
     "status": "Awaiting review",
-    "priority": "Low",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-14 21:48",
@@ -13528,12 +13527,12 @@
     "accessNote": "Access very poor even on ATV",
     "inspectedDate": "2026-11-14 21:48",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "A. Reeves"
+    "inspector": "A. Reeves",
+    "worstCav": "D"
   },
   "INSP-02462": {
     "id": "INSP-02462",
     "status": "Awaiting review",
-    "priority": "High",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-14 18:06",
@@ -14243,12 +14242,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-14 18:06",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "M. Tinholt"
+    "inspector": "M. Tinholt",
+    "worstCav": "C"
   },
   "INSP-02461": {
     "id": "INSP-02461",
     "status": "Awaiting review",
-    "priority": "High",
     "model": "Model v2.4",
     "survey": "FV-2026-11 · Drone imagery",
     "captured": "2026-11-14 14:24",
@@ -14958,12 +14957,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-14 14:24",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "A. Reeves"
+    "inspector": "A. Reeves",
+    "worstCav": "B"
   },
   "INSP-02460": {
     "id": "INSP-02460",
     "status": "Awaiting review",
-    "priority": "Medium",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-14 10:42",
@@ -15664,12 +15663,12 @@
     "accessNote": "Access very poor even on ATV",
     "inspectedDate": "2026-11-14 10:42",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "M. Tinholt"
+    "inspector": "M. Tinholt",
+    "worstCav": "A"
   },
   "INSP-02459": {
     "id": "INSP-02459",
     "status": "Awaiting review",
-    "priority": "Medium",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-14 07:00",
@@ -16379,12 +16378,12 @@
     "accessNote": null,
     "inspectedDate": "2026-11-14 07:00",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "A. Reeves"
+    "inspector": "A. Reeves",
+    "worstCav": "D"
   },
   "INSP-02458": {
     "id": "INSP-02458",
     "status": "Awaiting review",
-    "priority": "High",
     "model": "Model v2.4",
     "survey": "SV-2026-11 · Drone imagery",
     "captured": "2026-11-14 03:18",
@@ -17103,6 +17102,7 @@
     "accessNote": null,
     "inspectedDate": "2026-11-14 03:18",
     "workDueDate": "Mar 30, 2027",
-    "inspector": "M. Tinholt"
+    "inspector": "M. Tinholt",
+    "worstCav": "C"
   }
 }
