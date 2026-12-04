@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
@@ -9,6 +9,8 @@ import { brand, cav, cavText, tint, wash } from '../colors';
 import PageHeader from '../components/PageHeader';
 import StatCard from '../components/StatCard';
 import Surface from '../components/Surface';
+import InspectionQueueList from '../components/InspectionQueueList';
+import QueueFilters, { useQueueFilters } from '../components/QueueFilters';
 import queueData from '../data/inspections.json';
 
 const { records } = queueData;
@@ -63,12 +65,16 @@ function CavBadge({ level, size }) {
 
 export default function LandingPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [selectedId, setSelectedId] = useState(null);
   const mapApi = useRef(null); // { highlight(id), show(id) } exposed by the Leaflet setup below
-  const [showMap, setShowMap] = useState(true);
+  const [showMap, setShowMap] = useState(!location.state?.showQueue); // back-to-queue links open with the map hidden
+  const [selectTick, setSelectTick] = useState(0); // bumps on every pin click so re-clicking re-scrolls
   const pendingShow = useRef(null); // structure to fly to once a hidden map is re-shown
   const callbacks = useRef({});
-  callbacks.current = { navigate, setSelectedId, selectedId };
+  const filters = useQueueFilters();
+  const shown = filters.filtered; // structures matching the filter bar; drives the map pins, list and queue table
+  callbacks.current = { navigate, setSelectedId, selectedId, setSelectTick, shown };
 
   const summary = useMemo(
     () => ({
@@ -85,26 +91,23 @@ export default function LandingPage() {
     if (mapApi.current) mapApi.current.highlight(selectedId);
   }, [selectedId]);
 
+  // Redraw the pins when the filters change.
+  useEffect(() => {
+    if (mapApi.current) mapApi.current.refresh();
+  }, [shown]);
+
+  // Bring the selected row into view inside the list (scrolls only the list, not the page).
+  useEffect(() => {
+    const row = selectedId && document.querySelector(`[data-record-id="${CSS.escape(String(selectedId))}"]`);
+    if (!row) return;
+    // Scrolls the list and, if needed, the page so the row ends up inside the visible window.
+    row.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [selectedId, selectTick]);
+
   const setupMap = (map) => {
     const layer = L.layerGroup().addTo(map);
     const pins = new Map(); // record id -> marker currently on the map
     let highlighted = null;
-
-    const popupFor = (r) => {
-      const el = L.DomUtil.create('div');
-      el.innerHTML = `<b>Structure ${esc(r.structure)}</b><br>
-        Circuit ${esc(r.circuit)} · ${esc(r.voltage)}<br>
-        ${esc(r.region)} · Worst CAV ${esc(r.worstCav)}<br>
-        ${r.gps.lat.toFixed(4)}° N, ${Math.abs(r.gps.lng).toFixed(4)}° W<br>`;
-      const link = L.DomUtil.create('a', '', el);
-      link.href = `/inspections/${r.id}`;
-      link.textContent = `Open inspection ${r.id}`;
-      L.DomEvent.on(link, 'click', (e) => {
-        L.DomEvent.preventDefault(e);
-        callbacks.current.navigate(`/inspections/${r.id}`);
-      });
-      return el;
-    };
 
     // Greedy grid-free clustering in screen space: structures closer than CLUSTER_RADIUS_PX merge.
     const render = () => {
@@ -112,7 +115,7 @@ export default function LandingPage() {
       pins.clear();
       const zoom = map.getZoom();
       const groups = [];
-      records.forEach((r) => {
+      callbacks.current.shown.forEach((r) => {
         const pt = map.project([r.gps.lat, r.gps.lng], zoom);
         const group =
           zoom < CLUSTER_OFF_ZOOM && groups.find((g) => g.center.distanceTo(pt) < CLUSTER_RADIUS_PX);
@@ -136,8 +139,10 @@ export default function LandingPage() {
             zIndexOffset: r.id === highlighted ? 1000 : 0,
           });
           marker.bindTooltip(esc(r.structure), { direction: 'top', offset: [0, -16] });
-          marker.bindPopup(popupFor(r));
-          marker.on('click', () => callbacks.current.setSelectedId(r.id));
+          marker.on('click', () => {
+            callbacks.current.setSelectedId(r.id);
+            callbacks.current.setSelectTick((t) => t + 1);
+          });
           marker.addTo(layer);
           pins.set(r.id, marker);
         } else {
@@ -161,6 +166,7 @@ export default function LandingPage() {
     render();
 
     mapApi.current = {
+      refresh: render,
       highlight(id) {
         highlighted = id;
         records.forEach((r) => {
@@ -212,20 +218,25 @@ export default function LandingPage() {
         <StatCard label="Worst CAV D or E" value={summary.critical} />
       </Box>
 
-      <Box sx={{ display: 'flex', gap: 3, flexDirection: { xs: 'column', lg: 'row' }, alignItems: 'stretch' }}>
-        <Box component="section" aria-labelledby="map-heading" sx={{ flex: '1 1 0', minWidth: 0 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: 2 }}>
-            <Typography id="map-heading" variant="h2" component="h2">Structure locations</Typography>
-            <Button
-              variant="outlined"
-              size="small"
-              onClick={() => setShowMap((v) => !v)}
-              aria-expanded={showMap}
-              aria-controls="landing-map"
-            >
-              {showMap ? 'Hide map' : 'Show map'}
-            </Button>
-          </Box>
+      <QueueFilters filters={filters} sx={{ mb: 3 }} />
+
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: 2 }}>
+        <Typography id="map-heading" variant="h2" component="h2">Structure locations</Typography>
+        <Button
+          variant="outlined"
+          size="small"
+          onClick={() => setShowMap((v) => !v)}
+          aria-expanded={showMap}
+          aria-controls="landing-map"
+          sx={{ minWidth: 112, flexShrink: 0 }}
+        >
+          {showMap ? 'Hide map' : 'Show map'}
+        </Button>
+      </Box>
+
+      {showMap ? (
+      <Box sx={{ display: 'flex', gap: 3, flexDirection: showMap ? { xs: 'column', lg: 'row' } : 'column', alignItems: 'stretch' }}>
+        <Box component="section" aria-labelledby="map-heading" sx={{ flex: showMap ? '1 1 0' : '0 0 auto', minWidth: 0 }}>
           {showMap && (
           <>
           <Surface id="landing-map" sx={{ height: MAP_HEIGHT, overflow: 'hidden' }}>
@@ -246,18 +257,24 @@ export default function LandingPage() {
           )}
         </Box>
 
-        <Box component="section" aria-labelledby="list-heading" sx={{ flex: { lg: '0 0 360px' }, minWidth: 0 }}>
+        <Box component="section" aria-labelledby="list-heading" sx={{ flex: showMap ? { lg: '0 0 360px' } : '1 1 auto', minWidth: 0 }}>
           <Typography id="list-heading" variant="h2" component="h2" sx={{ mb: 2 }}>
-            All structures ({records.length})
+            {shown.length === records.length ? `All structures (${records.length})` : `Structures (${shown.length} of ${records.length})`}
           </Typography>
           <Surface
             component="ul"
-            sx={{ listStyle: 'none', m: 0, p: 0, maxHeight: { xs: 360, lg: MAP_HEIGHT.md }, overflowY: 'auto', overflowX: 'hidden' }}
+            sx={{ position: 'relative', listStyle: 'none', m: 0, p: 0, maxHeight: showMap ? { xs: 360, lg: MAP_HEIGHT.md } : 'none', overflowY: 'auto', overflowX: 'hidden' }}
           >
-            {records.map((r) => (
+            {shown.length === 0 && (
+              <Box component="li" sx={{ px: 2, py: 2 }}>
+                <Typography variant="body2" color="text.secondary">No structures match the current filters.</Typography>
+              </Box>
+            )}
+            {shown.map((r) => (
               <Box
                 component="li"
                 key={r.id}
+                data-record-id={r.id}
                 sx={{
                   position: 'relative', display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 1.5, rowGap: 0.5, px: 2, py: 1.25,
                   borderBottom: `1px solid ${tint.mid}`, bgcolor: r.id === selectedId ? wash.tide : 'transparent',
@@ -288,6 +305,9 @@ export default function LandingPage() {
           </Surface>
         </Box>
       </Box>
+      ) : (
+        <InspectionQueueList filters={filters} />
+      )}
     </Box>
   );
 }

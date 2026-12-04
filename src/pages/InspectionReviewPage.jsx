@@ -111,7 +111,7 @@ export default function InspectionReviewPage() {
 
   const submit = () => {
     if (index < order.length - 1) goTo(index + 1);
-    else navigate('/inspections');
+    else navigate('/', { state: { showQueue: true } });
   };
 
   return (
@@ -133,7 +133,7 @@ export default function InspectionReviewPage() {
         }
       />
 
-      <Link component={RouterLink} to="/inspections" sx={{ display: 'inline-block', fontSize: 14, color: 'primary.main' }}>
+      <Link component={RouterLink} to="/" state={{ showQueue: true }} sx={{ display: 'inline-block', fontSize: 14, color: 'primary.main' }}>
         ‹ Back to queue
       </Link>
 
@@ -274,7 +274,7 @@ export default function InspectionReviewPage() {
             </Card>
           </Box>
 
-          <Link component={RouterLink} to="/inspections" sx={{ fontSize: 14, color: 'primary.main' }}>
+          <Link component={RouterLink} to="/" state={{ showQueue: true }} sx={{ fontSize: 14, color: 'primary.main' }}>
             ‹ Back to queue
           </Link>
         </Box>
@@ -400,7 +400,7 @@ export default function InspectionReviewPage() {
 
       <Divider sx={{ mt: 4, borderColor: tint.mid }} />
       <Box sx={{ display: 'flex', justifyContent: 'space-between', py: 2 }}>
-        <Link component={RouterLink} to="/inspections" sx={{ fontSize: 14, color: 'primary.main' }}>
+        <Link component={RouterLink} to="/" state={{ showQueue: true }} sx={{ fontSize: 14, color: 'primary.main' }}>
           ‹ Back to queue
         </Link>
         <Typography variant="body2" color="text.secondary">Review each AI detection before submitting your inspection decision.</Typography>
