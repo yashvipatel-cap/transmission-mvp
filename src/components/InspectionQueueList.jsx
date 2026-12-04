@@ -11,13 +11,11 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { cav, cavText, tint } from '../colors';
 import Surface from '../components/Surface';
-import QueueFilters, { useQueueFilters } from './QueueFilters';
+import  { useQueueFilters } from './QueueFilters';
 import queueData from '../data/inspections.json';
 import detailsData from '../data/inspection-details.json';
 
@@ -90,18 +88,6 @@ export default function InspectionQueueList({ filters: externalFilters }) {
     ? ['Structure / circuit', 'Unit', 'Circuit', 'Inspected', 'Work due', 'Inspection type', 'Source', 'Worst CAV', 'Status', '']
     : ['Photo', 'Structure / circuit', 'Region', 'AI detections', 'Worst CAV', 'Inspection type', 'Source', 'Status', ''];
 
-  const viewToggle = (
-    <ToggleButtonGroup
-      size="small"
-      exclusive
-      value={view}
-      onChange={(_, v) => { if (v) { setView(v); setPage(1); } }}
-      sx={{ bgcolor: '#fff', flexShrink: 0 }}
-    >
-      <ToggleButton value="assets" sx={{ px: 2 }}>By asset</ToggleButton>
-      <ToggleButton value="photos" sx={{ px: 2 }}>By photo</ToggleButton>
-    </ToggleButtonGroup>
-  );
 
   return (
     <>
@@ -110,13 +96,6 @@ export default function InspectionQueueList({ filters: externalFilters }) {
         <Tab label={`All records (${stats.totalRecords})`} />
         <Tab label={`Reviewed (${stats.reviewedTotal})`} />
       </Tabs>
-
-      {externalFilters ? (
-        <Box sx={{ mt: 2.5 }}>{viewToggle}</Box>
-      ) : (
-        <QueueFilters filters={filters} leading={viewToggle} sx={{ mt: 2.5 }} />
-      )}
-
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 3, mb: 2 }}>
         <Typography variant="h3" component="h2">
           {rows.length} {view === 'assets' ? 'records' : 'photos'} awaiting review

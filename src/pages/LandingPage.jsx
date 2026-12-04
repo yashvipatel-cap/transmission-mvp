@@ -218,7 +218,6 @@ export default function LandingPage() {
         <StatCard label="Worst CAV D or E" value={summary.critical} />
       </Box>
 
-      <QueueFilters filters={filters} sx={{ mb: 3 }} />
 
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: 2 }}>
         <Typography id="map-heading" variant="h2" component="h2">Structure locations</Typography>
@@ -233,6 +232,9 @@ export default function LandingPage() {
           {showMap ? 'Hide map' : 'Show map'}
         </Button>
       </Box>
+
+      <QueueFilters filters={filters} sx={{ mb: 3 }} />
+
 
       {showMap ? (
       <Box sx={{ display: 'flex', gap: 3, flexDirection: showMap ? { xs: 'column', lg: 'row' } : 'column', alignItems: 'stretch' }}>

@@ -5,7 +5,6 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Typography from '@mui/material/Typography';
-import ViewListIcon from '@mui/icons-material/ViewList';
 import BarChartIcon from '@mui/icons-material/BarChart';
 import MapIcon from '@mui/icons-material/Map';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
@@ -15,7 +14,6 @@ import logoUrl from '../assets/logo-bchydro.svg';
 
 const NAV = [
   { label: 'Overview map', to: '/', icon: <MapIcon fontSize="small" />, end: true },
-  { label: 'Inspections', to: '/inspections', icon: <ViewListIcon fontSize="small" /> },
   { label: 'Reports', to: '/reports', icon: <BarChartIcon fontSize="small" /> },
 ];
 
