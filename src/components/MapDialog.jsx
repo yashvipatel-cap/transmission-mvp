@@ -38,7 +38,7 @@ function pillIcon(d, i) {
       background:${shades[i % shades.length]};color:#fff;font-weight:700;font-size:12px;
       padding:5px 12px;border-radius:999px;white-space:nowrap;
       font-family:Arial,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);
-      transform:translate(-50%,-50%);">${d.id} · ${Math.round(d.score * 100)}%</div>`,
+      transform:translate(-50%,-50%);">${d.id} · ${d.score.toFixed(3)}</div>`,
     iconSize: [0, 0],
   });
 }
@@ -80,9 +80,9 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
       .addTo(map);
     detections.forEach((d, i) => {
       L.marker([gps.lat + dLat * (i + 1), gps.lng + dLat * (i % 2 === 0 ? -1 : 1)], {
-        icon: pillIcon(d, i), title: `${labelName(d.label)}, ${Math.round(d.score * 100)}%`, alt: labelName(d.label),
+        icon: pillIcon(d, i), title: `${labelName(d.label)}, AI score ${d.score.toFixed(3)}`, alt: labelName(d.label),
       })
-        .bindPopup(`<b>${esc(labelName(d.label))}</b><br>AI confidence ${Math.round(d.score * 100)}% · component detection`)
+        .bindPopup(`<b>${esc(labelName(d.label))}</b><br>AI score ${d.score.toFixed(3)} · ${esc(d.condition)} · CAV ${esc(d.cav)}`)
         .addTo(map);
     });
   };
@@ -134,7 +134,7 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
 
         <Box sx={{ flex: '0 0 330px', maxWidth: '100%' }}>
           <Typography sx={{ fontWeight: 700, fontSize: '1.05rem' }}>Detections ({detections.length})</Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>AI score = model confidence</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>AI score ranges from 0 to 1</Typography>
           {detections.map((d, i) => (
             <Box key={d.id} sx={{ border: `1px solid ${tint.mid}`, borderRadius: 1.5, p: 2, mb: 2 }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -144,8 +144,8 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
                 <Typography sx={{ fontWeight: 700 }}>{labelName(d.label)}</Typography>
               </Box>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', mt: 1.5 }}>
-                <Typography variant="body2" color="text.secondary">AI confidence</Typography>
-                <Typography sx={{ fontSize: 26 }}>{Math.round(d.score * 100)}%</Typography>
+                <Typography variant="body2" color="text.secondary">AI score</Typography>
+                <Typography sx={{ fontSize: 26 }}>{d.score.toFixed(3)}</Typography>
               </Box>
               <LinearProgress
                 variant="determinate"
@@ -153,7 +153,7 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
                 sx={{ height: 4, borderRadius: 2, bgcolor: tint.mid, '& .MuiLinearProgress-bar': { bgcolor: shades[i % shades.length] } }}
               />
               <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
-                Component detection · <b style={{ color: d.cav === 'E' || d.cav === 'D' ? '#FA4616' : '#046A38' }}>CAV {d.cav}</b> · {inspection.structure}
+                {d.condition} · <b style={{ color: d.cav === 'E' || d.cav === 'D' ? '#FA4616' : '#046A38' }}>CAV {d.cav}</b> · {inspection.structure}
               </Typography>
             </Box>
           ))}

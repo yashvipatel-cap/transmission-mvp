@@ -12,12 +12,13 @@ import TableRow from '@mui/material/TableRow';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { cav, cavText, tint } from '../colors';
-import Surface from '../components/Surface';
-import  { useQueueFilters } from './QueueFilters';
-import queueData from '../data/inspections.json';
-import detailsData from '../data/inspection-details.json';
+import Surface from './Surface';
+import { useQueueFilters } from './QueueFilters';
+import { queueData, detailsData } from '../data/insulator-data';
 
 const { stats } = queueData;
 const ROWS_PER_PAGE = 6;
@@ -100,7 +101,10 @@ export default function InspectionQueueList({ filters: externalFilters }) {
         <Typography variant="h3" component="h2">
           {rows.length} {view === 'assets' ? 'records' : 'photos'} awaiting review
         </Typography>
-        <Typography variant="body2" color="text.secondary">Sorted by: Worst CAV ⌄</Typography>
+        <ToggleButtonGroup size="small" exclusive value={view} onChange={(_, value) => { if (value) { setView(value); setPage(1); } }} aria-label="Queue view">
+          <ToggleButton value="assets">By asset</ToggleButton>
+          <ToggleButton value="photos">By photo</ToggleButton>
+        </ToggleButtonGroup>
       </Box>
 
       <Surface sx={{ overflow: 'auto' }}>

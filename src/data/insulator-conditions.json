@@ -1,0 +1,30 @@
+{
+  "source": "Insulator_cav.pdf — Transmission Maintenance Standard 80.30-01-02A, Revision 4, March 2026, printed pages 30–52",
+  "notes": [
+    "CAV is assigned by condition post-processing, not by model confidence.",
+    "B/C and C/D are severity-dependent ranges; a single grade requires additional assessment.",
+    "The supplied excerpt has no A-rated example. Healthy / no defect (A) is the project baseline, not an extracted PDF example.",
+    "Page 45 shows an unlabeled D-rated photograph; no specific condition can be inferred from its text.",
+    "Pages 51–52 identify COB/OB suspension insulators as a class defect and provide manufacturer-identification comparisons."
+  ],
+  "conditions": [
+    { "id": "healthy", "condition": "Healthy / no defect", "cav": "A", "pages": [], "origin": "Project baseline" },
+    { "id": "paint_spills", "condition": "Paint spills", "cav": "B", "pages": [30], "details": "Metallic paint could be conductive; record for future outage investigations." },
+    { "id": "lightning_corrosion", "condition": "Lightning damage and corrosion — melted surface, shell intact", "cav": "B/C", "pages": [31], "details": "Degree of rust determines B or C." },
+    { "id": "minor_rust", "condition": "Minor rust stains along drip line of DE bells", "cav": "B", "pages": [32] },
+    { "id": "corrosion_electrical_damage", "condition": "Corrosion and electrical damage — rust stains on caps, light flashover on porcelain", "cav": "C", "pages": [33] },
+    { "id": "electrical_tracking", "condition": "Electrical tracking — low-resistance surface path", "cav": "C", "pages": [34, 35] },
+    { "id": "surface_damage", "condition": "Visible surface damage — roughened glaze, possible internal damage", "cav": "C", "pages": [36] },
+    { "id": "flash_marks", "condition": "Electrical tracking — light flash marks and stains", "cav": "D", "pages": [37] },
+    { "id": "rusty_caps", "condition": "Corrosion — rusty caps", "cav": "D", "pages": [38] },
+    { "id": "corrosion_stained_shell", "condition": "Corrosion — rusty caps, dirt under skirts, permanent shell stains", "cav": "C/D", "pages": [39], "details": "Moderate to high damage; severity determines C or D." },
+    { "id": "cotter_key", "condition": "Crushed or misaligned cotter keys", "cav": "D", "pages": [40, 41, 42], "details": "Possible bell separation; may result from ice jump or original construction." },
+    { "id": "severe_corrosion", "condition": "Severe cap rusting and permanent porcelain stains", "cav": "D", "pages": [43] },
+    { "id": "rusty_pin_cement", "condition": "Rusty pin and cement damage", "cav": "D", "pages": [44] },
+    { "id": "glaze_damage", "condition": "Very poor glaze condition — suspected internal puncture", "cav": "D", "pages": [46] },
+    { "id": "radial_cracking", "condition": "Radial cracking", "cav": "E", "pages": [47], "details": "Cannot hold voltage; reduced mechanical strength." },
+    { "id": "broken_insulator", "condition": "Broken insulator — little or no shell", "cav": "E", "pages": [48, 49], "details": "Cannot withstand voltage." },
+    { "id": "cob_clamp_top", "condition": "Failed Canadian Ohio Brass clamp-top insulator / class defect", "cav": "E", "pages": [50], "details": "COB clamp-top insulators must be removed from the transmission system." },
+    { "id": "cob_ob_suspension", "condition": "COB/Ohio Brass suspension insulator class defect", "cav": "E", "pages": [51, 52], "details": "Includes flashed COB suspension insulators; identify by S-shaped cap curve and manufacturer symbol." }
+  ]
+}

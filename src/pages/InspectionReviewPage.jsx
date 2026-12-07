@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import Chip from '@mui/material/Chip';
+import MuiTooltip from '@mui/material/Tooltip';
+import conditionCatalog from '../data/insulator-conditions.json';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import Link from '@mui/material/Link';
@@ -17,11 +18,11 @@ import L from 'leaflet';
 import LeafletMap, { esc } from '../components/LeafletMap';
 import MapDialog, { FIRE_STATUS } from '../components/MapDialog';
 import InspectionImageViewer from '../components/InspectionImageViewer';
-import { brand, cav, cavText, tint, wash } from '../colors';
+import { brand, cav, tint, wash } from '../colors';
+import Chip from '@mui/material/Chip';
 import PageHeader from '../components/PageHeader';
 import Surface from '../components/Surface';
-import detailsData from '../data/inspection-details.json';
-import queueData from '../data/inspections.json';
+import { detailsData, queueData } from '../data/insulator-data';
 
 const photoCtx = require.context('../assets/photos', false, /\.jpg$/);
 
@@ -99,8 +100,10 @@ export default function InspectionReviewPage() {
     ]);
     setDrawMode(false);
   };
-  const setAddedLabel = (id, label) =>
-    setAdded((prev) => prev.map((a) => (a.id === id ? { ...a, label } : a)));
+  const setAddedCondition = (id, conditionId) => {
+    const condition = conditionCatalog.conditions.find((item) => item.id === conditionId);
+    setAdded((prev) => prev.map((a) => (a.id === id ? { ...a, conditionId, condition: condition.condition, cav: condition.cav } : a)));
+  };
   const removeAdded = (id) =>
     setAdded((prev) => prev.filter((a) => a.id !== id));
 
@@ -164,7 +167,7 @@ export default function InspectionReviewPage() {
               onDrawBox={handleDrawBox}
             />
             <Box sx={{ display: 'flex', gap: 1, mt: 2, alignItems: 'center' }}>
-              <IconButton size="small" onClick={() => changeImage(imageIdx - 1)} disabled={imageIdx === 0} sx={{ border: `1px solid ${brand.sand}`, bgcolor: '#fff' }} aria-label="Previous image">
+              <IconButton size="small" onClick={() => changeImage(imageIdx - 1)} disabled={imageIdx === 0} sx={{ border: `1px solid ${tint.mid}` }}>
                 <ChevronLeftIcon fontSize="small" />
               </IconButton>
               <Box sx={{ display: 'flex', gap: 1, overflowX: 'auto', pb: 0.5, flex: 1 }}>
@@ -201,7 +204,7 @@ export default function InspectionReviewPage() {
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 1.5 }}>
               <Typography variant="body2" color="text.secondary">
-                Select a detection box to inspect it, or a thumbnail to switch images. Use Fit image to zoom back out.
+                Select an insulator box to inspect its condition and CAV. Use Fit image to zoom back out.
               </Typography>
               <Button size="small" variant="outlined" onClick={() => setOverlays((v) => !v)} sx={{ flexShrink: 0, ml: 2 }}>
                 AI overlays: {overlays ? 'On' : 'Off'}
@@ -279,8 +282,37 @@ export default function InspectionReviewPage() {
           </Link>
         </Box>
 
-        <Box sx={{ flex: '0 0 380px', maxWidth: '100%', display: 'flex', flexDirection: 'column', gap: 3 }}>
-          <Card title={`AI findings (${allCount})`} sub={`Detections on image ${imageIdx + 1} of ${images.length}. Select a finding to focus the image.`}>
+        <Box sx={{ flex: { xs: '0 1 auto', lg: '0 0 380px' }, width: { xs: '100%', lg: 380 }, minWidth: 0, maxWidth: '100%', overflowWrap: 'anywhere', display: 'flex', flexDirection: 'column', gap: 3 }}>
+          <Card title={
+            <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75 }}>
+              AI findings ({allCount})
+              <MuiTooltip
+                arrow
+                enterTouchDelay={0}
+                slotProps={{ tooltip: { sx: { maxWidth: 560, bgcolor: '#fff', color: 'text.primary', p: 2, boxShadow: 6, border: `1px solid ${tint.mid}` } } }}
+                title={
+                  <Box>
+                    <Typography sx={{ fontWeight: 700, mb: 1 }}>Insulator condition → CAV</Typography>
+                    <Typography variant="body2" sx={{ mb: 1 }}>CAV comes from the condition, not the AI score. A is best; E is worst. Ranges require severity assessment.</Typography>
+                    <Box sx={{ maxHeight: 340, overflowY: 'auto' }}>
+                      <Box component="table" sx={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, '& th, & td': { p: 0.75, textAlign: 'left', borderBottom: `1px solid ${tint.mid}` }, '& th': { position: 'sticky', top: 0, bgcolor: '#fff' } }}>
+                        <thead><tr><th>Condition category</th><th>CAV</th></tr></thead>
+                        <tbody>
+                          {conditionCatalog.conditions.map((item) => (
+                            <tr key={item.id}><td>{item.condition}</td><td style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{item.cav}</td></tr>
+                          ))}
+                        </tbody>
+                      </Box>
+                    </Box>
+                  </Box>
+                }
+              >
+                <IconButton size="small" aria-label="Insulator condition and CAV reference" sx={{ p: 0.25 }}>
+                  <Box component="span" sx={{ width: 18, height: 18, border: '1.5px solid currentColor', borderRadius: '50%', fontSize: 12, lineHeight: '16px', fontWeight: 700 }}>?</Box>
+                </IconButton>
+              </MuiTooltip>
+            </Box>
+          } sub={`Detections on image ${imageIdx + 1} of ${images.length}. Select a finding to focus the image.`}>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, mt: 2 }}>
               {detections.map((det) => {
                 const st = decisions[detKey(det)] || {};
@@ -297,17 +329,12 @@ export default function InspectionReviewPage() {
                     <Box onClick={() => setSelectedId(det.id)} sx={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 1.5 }}>
                       <Typography color="text.secondary" sx={{ fontWeight: 700, fontSize: 14 }}>{det.id}</Typography>
                       <Box sx={{ flex: 1 }}>
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                          <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{labelName(det.label)}</Typography>
-                          <Chip
-                            label={`CAV ${det.cav}`}
-                            size="small"
-                            sx={{ height: 22, fontWeight: 700, fontSize: 12, bgcolor: cav[det.cav], color: cavText[det.cav] }}
-                          />
+                        <Typography sx={{ fontWeight: 700, fontSize: 14 }}>Insulator</Typography>
+                        <Box component="ul" sx={{ m: 0, mt: 0.75, pl: 2, fontSize: 13, lineHeight: 1.7 }}>
+                          <li><b>AI score:</b> {det.score.toFixed(3)}</li>
+                          <li><b>Condition category:</b> {det.condition}</li>
+                          <li><b>CAV score:</b> <Box component="span" sx={{ bgcolor: cav[det.cav], color: ['B', 'C'].includes(det.cav) ? '#3E3935' : '#fff', px: 0.75, borderRadius: 0.5, fontWeight: 700 }}>{det.cav}</Box></li>
                         </Box>
-                        <Typography variant="body2" color="text.secondary">
-                          {Math.round(det.score * 100)}% confidence
-                        </Typography>
                       </Box>
                       <ArrowForwardIcon fontSize="small" sx={{ color: brand.stone }} />
                     </Box>
@@ -350,7 +377,7 @@ export default function InspectionReviewPage() {
                       {a.shortId}
                     </Box>
                     <Box sx={{ flex: 1 }}>
-                      <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{a.label || 'Unclassified component'}</Typography>
+                      <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{a.condition ? 'Insulator' : 'Unclassified component'}</Typography>
                       <Typography variant="body2" color="text.secondary">Missed by model · added by inspector</Typography>
                     </Box>
                   </Box>
@@ -358,15 +385,20 @@ export default function InspectionReviewPage() {
                     size="small"
                     fullWidth
                     displayEmpty
-                    value={a.label || ''}
-                    onChange={(e) => setAddedLabel(a.id, e.target.value)}
-                    renderValue={(v) => v || 'Asset type *'}
-                    sx={{ mt: 1.25, bgcolor: '#fff' }}
+                    value={a.conditionId || ''}
+                    onChange={(e) => setAddedCondition(a.id, e.target.value)}
+                    renderValue={(v) => conditionCatalog.conditions.find((item) => item.id === v)?.condition || 'Condition category *'}
+                    inputProps={{ 'aria-label': 'Condition category' }}
+                    MenuProps={{ PaperProps: { sx: { maxWidth: { xs: 'calc(100vw - 32px)', lg: 340 }, '& .MuiMenuItem-root': { overflowWrap: 'anywhere' } } } }}
+                    sx={{ mt: 1.25, bgcolor: '#fff', minWidth: 0, '& .MuiSelect-select': { whiteSpace: 'normal', overflowWrap: 'anywhere' } }}
                   >
-                    {['Pole', 'Crossarm', 'Insulator string', 'Wishbone insulator', 'Other'].map((o) => (
-                      <MenuItem key={o} value={o}>{o}</MenuItem>
+                    {conditionCatalog.conditions.map((item) => (
+                      <MenuItem key={item.id} value={item.id} sx={{ whiteSpace: 'normal' }}>{item.condition} · CAV {item.cav}</MenuItem>
                     ))}
                   </Select>
+                  {a.cav && (
+                    <Typography variant="body2" sx={{ mt: 1 }}><b>CAV score:</b> {a.cav}</Typography>
+                  )}
                   <Button size="small" onClick={() => removeAdded(a.id)} sx={{ mt: 0.5, fontSize: 12, color: 'text.secondary' }}>
                     Remove
                   </Button>
@@ -382,7 +414,7 @@ export default function InspectionReviewPage() {
             >
               {drawMode ? 'Cancel — drawing a box…' : '+ Add missed component'}
             </Button>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>Review each AI detection before submitting your inspection decision.</Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>Mock condition predictions; source JSON provides component boxes and detection confidence only. CAV is assigned separately using the condition mapping.</Typography>
           </Card>
 
           <Card title="Inspection decision">

@@ -4,7 +4,7 @@ import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
-import queueData from '../data/inspections.json';
+import { queueData } from '../data/insulator-data';
 
 // Shared filter state for the landing page map, structure list and inspection queue table.
 export function useQueueFilters() {
