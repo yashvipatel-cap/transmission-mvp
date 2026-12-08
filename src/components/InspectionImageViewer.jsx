@@ -199,7 +199,7 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
         <Box
           sx={{
             position: 'absolute', left: 12, bottom: 10, zIndex: 3, pointerEvents: 'none',
-            fontFamily: telemetryFont, fontSize: 11, letterSpacing: '0.04em', color: '#F1F5F9',
+            fontFamily: telemetryFont, fontSize: 11, letterSpacing: '0.04em', color: '#fff',
             bgcolor: 'rgba(6,9,16,0.7)', px: 1, py: 0.5, borderRadius: 0.75,
           }}
         >

@@ -1,23 +1,108 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
-/* Dark basemap: invert the tile pane only — never markers/popups, or CAV colours would flip */
-.leaflet-tile-pane {
-  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(95%);
+/* Dark "AI telemetry" theme (default) */
+:root {
+  --bg-canvas: #090D16;
+  --bg-panel: #0F1623;
+  --bg-card: #151E2E;
+  --bg-hover: #1B263B;
+  --bg-stage: #060910;
+  --border-default: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --border-cyan: rgba(56, 189, 248, 0.45);
+  --accent-cyan: #06B6D4;
+  --accent-sky: #38BDF8;
+  --accent-cyan-soft: rgba(6, 182, 212, 0.14);
+  --kpi-glow: rgba(6, 182, 212, 0.14);
+  --emerald: #10B981;
+  --emerald-soft: rgba(16, 185, 129, 0.16);
+  --crimson: #EF4444;
+  --crimson-soft: rgba(239, 68, 68, 0.16);
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --accent-contrast: #05202A;
+  --wash-tide: rgba(56, 189, 248, 0.10);
+  --track: rgba(148, 163, 184, 0.2);
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --telemetry-font: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  --page-background:
+    radial-gradient(900px 420px at 100% 0%, rgba(6, 182, 212, 0.10), transparent 70%),
+    radial-gradient(800px 480px at 0% 100%, rgba(16, 185, 129, 0.07), transparent 70%),
+    linear-gradient(180deg, #0B1220 0, #090D16 560px);
+  /* CAV badges: text colour / tint / border per level */
+  --cav-a: #10B981; --cav-a-bg: rgba(16, 185, 129, 0.16);
+  --cav-b: #84CC16; --cav-b-bg: rgba(132, 204, 22, 0.16);
+  --cav-c: #F59E0B; --cav-c-bg: rgba(245, 158, 11, 0.16);
+  --cav-d: #F97316; --cav-d-bg: rgba(249, 115, 22, 0.16);
+  --cav-e: #EF4444; --cav-e-bg: rgba(239, 68, 68, 0.16);
+  /* Map pin fills: dark card + colored letter on light basemap */
+  --pin-a-bg: #151E2E; --pin-a-border: #10B981;
+  --pin-b-bg: #151E2E; --pin-b-border: #84CC16;
+  --pin-c-bg: #151E2E; --pin-c-border: #F59E0B;
+  --pin-d-bg: #151E2E; --pin-d-border: #F97316;
+  --pin-e-bg: #151E2E; --pin-e-border: #EF4444;
 }
-.leaflet-container {
-  background: #090D16;
+
+/* Classic light theme (original styling) */
+body[data-theme='light'] {
+  --bg-canvas: #F8F7F5;
+  --bg-panel: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-hover: #F4F2EF;
+  --bg-stage: #1A1817;
+  --border-default: #E9E5E0;
+  --border-strong: #CBC4BC;
+  --border-cyan: #004F6C;
+  --accent-cyan: #004F6C;
+  --accent-sky: #05A1C6;
+  --accent-cyan-soft: #E5EEF2;
+  --kpi-glow: transparent;
+  --emerald: #046A38;
+  --emerald-soft: #E7F0E9;
+  --crimson: #FA4616;
+  --crimson-soft: #FDE9E1;
+  --text-primary: #3E3935;
+  --text-secondary: #6F6862;
+  --accent-contrast: #FFFFFF;
+  --wash-tide: #EAF7FA;
+  --track: #E9E5E0;
+  --shadow: 0 1px 2px rgba(62, 57, 53, 0.06), 0 2px 8px rgba(62, 57, 53, 0.04);
+  --telemetry-font: Arial, sans-serif;
+  --page-background:
+    radial-gradient(900px 420px at 100% 0%, rgba(5, 161, 198, 0.16), transparent 70%),
+    radial-gradient(800px 480px at 0% 100%, rgba(188, 209, 155, 0.38), transparent 70%),
+    linear-gradient(180deg, #DDF1F6 0, #EEF6F6 260px, #F8F7F5 560px);
+  --cav-a: #3E3935; --cav-a-bg: #48A739;
+  --cav-b: #3E3935; --cav-b-bg: #BCD19B;
+  --cav-c: #3E3935; --cav-c-bg: #FCD299;
+  --cav-d: #3E3935; --cav-d-bg: #E8927C;
+  --cav-e: #FFFFFF; --cav-e-bg: #FA4616;
+  /* Map pins keep the original solid CAV fills */
+  --pin-a-bg: #48A739; --pin-a-border: #FFFFFF;
+  --pin-b-bg: #BCD19B; --pin-b-border: #FFFFFF;
+  --pin-c-bg: #FCD299; --pin-c-border: #FFFFFF;
+  --pin-d-bg: #E8927C; --pin-d-border: #FFFFFF;
+  --pin-e-bg: #FA4616; --pin-e-border: #FFFFFF;
 }
-.leaflet-tooltip {
+
+/* Standard OpenStreetMap tiles in both themes */
+body[data-theme='dark'] .leaflet-tooltip {
   background: #151E2E;
   color: #F1F5F9;
   border: 1px solid rgba(148, 163, 184, 0.35);
   box-shadow: none;
 }
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
+body[data-theme='dark'] .leaflet-popup-content-wrapper,
+body[data-theme='dark'] .leaflet-popup-tip {
   background: #151E2E;
   color: #F1F5F9;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+body[data-theme='light'] .leaflet-tooltip {
+  background: #FFFFFF;
+  color: #3E3935;
+  border: 1px solid #E9E5E0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
 body {

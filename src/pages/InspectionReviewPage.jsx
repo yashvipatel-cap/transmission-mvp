@@ -371,7 +371,7 @@ export default function InspectionReviewPage() {
                           <li>
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                               <b>AI score:</b>
-                              <Box component="span" sx={{ width: 48, height: 4, borderRadius: 2, bgcolor: 'rgba(148,163,184,0.2)', flexShrink: 0 }}>
+                              <Box component="span" sx={{ width: 48, height: 4, borderRadius: 2, bgcolor: 'var(--track)', flexShrink: 0 }}>
                                 <Box sx={{ width: `${Math.round(det.score * 100)}%`, height: '100%', borderRadius: 2, bgcolor: accent.cyan }} />
                               </Box>
                               <Box component="span" sx={{ fontFamily: telemetryFont, fontSize: 12 }}>{det.score.toFixed(3)}</Box>
@@ -397,7 +397,7 @@ export default function InspectionReviewPage() {
                             variant="outlined"
                             onClick={() => setFindingDecision(detKey(det), opt)}
                             sx={{
-                              flex: 1, py: 0.5, fontSize: 13, color: c, borderColor: active ? c : `${c}66`,
+                              flex: 1, py: 0.5, fontSize: 13, color: c, borderColor: active ? c : `color-mix(in srgb, ${c} 45%, transparent)`,
                               bgcolor: active ? (opt === 'Approve' ? accent.emeraldSoft : accent.crimsonSoft) : 'transparent',
                               '&:hover': { borderColor: c, bgcolor: opt === 'Approve' ? accent.emeraldSoft : accent.crimsonSoft },
                             }}

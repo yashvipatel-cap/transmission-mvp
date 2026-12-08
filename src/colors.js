@@ -1,4 +1,4 @@
-// BC Hydro brand palette (kept for logo-adjacent accents)
+// BC Hydro brand palette (theme-independent, kept for accents that don't theme)
 export const brand = {
   sea: '#05A1C6',
   ice: '#FFFFFF',
@@ -15,57 +15,53 @@ export const brand = {
   quartz: '#FCD299',
 };
 
-// AI telemetry surface hierarchy (dark-first)
+// All theme tokens resolve to CSS custom properties defined in index.css.
+// body[data-theme='light'] swaps the whole set back to the original palette.
+const v = (name) => `var(--${name})`;
+
 export const bg = {
-  canvas: '#090D16',      // app background — deep obsidian
-  panel: '#0F1623',       // sidebar, tables, primary panels
-  card: '#151E2E',        // elevated cards (KPI, finding cards, rows)
-  hover: '#1B263B',       // hover / active card state
-  stage: '#060910',       // image viewer canvas frame
+  canvas: v('bg-canvas'),
+  panel: v('bg-panel'),
+  card: v('bg-card'),
+  hover: v('bg-hover'),
+  stage: v('bg-stage'),
 };
 
 export const border = {
-  default: 'rgba(148, 163, 184, 0.14)',
-  strong: 'rgba(148, 163, 184, 0.28)',
-  cyan: 'rgba(56, 189, 248, 0.45)',
+  default: v('border-default'),
+  strong: v('border-strong'),
+  cyan: v('border-cyan'),
 };
 
 export const accent = {
-  cyan: '#06B6D4',
-  sky: '#38BDF8',
-  cyanSoft: 'rgba(6, 182, 212, 0.14)',
-  emerald: '#10B981',
-  emeraldSoft: 'rgba(16, 185, 129, 0.16)',
-  crimson: '#EF4444',
-  crimsonSoft: 'rgba(239, 68, 68, 0.16)',
+  cyan: v('accent-cyan'),
+  sky: v('accent-sky'),
+  cyanSoft: v('accent-cyan-soft'),
+  emerald: v('emerald'),
+  emeraldSoft: v('emerald-soft'),
+  crimson: v('crimson'),
+  crimsonSoft: v('crimson-soft'),
 };
 
-export const telemetryFont = '"JetBrains Mono", "SFMono-Regular", Consolas, monospace';
+export const telemetryFont = v('telemetry-font');
 export const numeric = { fontVariantNumeric: 'tabular-nums' };
 
-// Neutral surface tones — mapped to the dark palette
-export const tint = { page: bg.canvas, light: bg.card, mid: border.default };
+// Neutral surface tones — mapped to the themed surface tokens
+export const tint = { page: v('bg-canvas'), light: v('bg-card'), mid: v('border-default') };
 
-// Selected / wash surfaces — dark tints of the cyan accent
-export const wash = { tide: 'rgba(56, 189, 248, 0.10)', spruce: 'rgba(6, 182, 212, 0.14)', spruceDark: '#0E7490' };
+// Selected / wash surfaces
+export const wash = { tide: v('wash-tide'), spruce: v('accent-cyan-soft'), spruceDark: '#0E7490' };
 
-// App background canvas with faint cyan / emerald telemetry glows
-export const pageBackground = [
-  'radial-gradient(900px 420px at 100% 0%, rgba(6, 182, 212, 0.10), transparent 70%)',
-  'radial-gradient(800px 480px at 0% 100%, rgba(16, 185, 129, 0.07), transparent 70%)',
-  `linear-gradient(180deg, #0B1220 0, ${bg.canvas} 560px)`,
-].join(', ');
+export const pageBackground = 'var(--page-background)';
+export const shadow = 'var(--shadow)';
 
-// Soft elevation: top-edge highlight on elevated cards
-export const shadow = 'inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.4)';
-
-// CAV condition levels (dark-mode badges): A = no defect (best) .. E = immediate fix (worst)
+// CAV condition levels (themed badges): A = no defect (best) .. E = immediate fix (worst)
 export const cav = {
-  A: 'rgba(16, 185, 129, 0.16)',
-  B: 'rgba(132, 204, 22, 0.16)',
-  C: 'rgba(245, 158, 11, 0.16)',
-  D: 'rgba(249, 115, 22, 0.16)',
-  E: 'rgba(239, 68, 68, 0.16)',
+  A: v('cav-a-bg'),
+  B: v('cav-b-bg'),
+  C: v('cav-c-bg'),
+  D: v('cav-d-bg'),
+  E: v('cav-e-bg'),
 };
-export const cavText = { A: '#10B981', B: '#84CC16', C: '#F59E0B', D: '#F97316', E: '#EF4444' };
-export const cavBorder = { A: accent.emerald, B: '#84CC16', C: '#F59E0B', D: '#F97316', E: '#EF4444' };
+export const cavText = { A: v('cav-a'), B: v('cav-b'), C: v('cav-c'), D: v('cav-d'), E: v('cav-e') };
+export const cavBorder = { A: v('cav-a'), B: v('cav-b'), C: v('cav-c'), D: v('cav-d'), E: v('cav-e') };

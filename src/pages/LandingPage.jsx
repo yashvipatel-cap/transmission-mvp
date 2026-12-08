@@ -26,7 +26,7 @@ function pinIcon(level, selected) {
     className: '',
     iconSize: [0, 0],
     html: `<div style="transform:translate(-50%,-50%);width:${size}px;height:${size}px;border-radius:50%;
-      background:${cav[level]};color:${cavText[level]};border:${selected ? 3 : 2}px solid ${selected ? accent.sky : '#fff'};
+      background:var(--pin-${level.toLowerCase()}-bg);color:${cavText[level]};border:${selected ? 3 : 2}px solid ${selected ? accent.sky : `var(--pin-${level.toLowerCase()}-border)`};
       box-shadow:${selected ? `0 0 0 4px ${accent.cyanSoft},0 0 14px ${accent.cyanSoft}` : '0 1px 4px rgba(0,0,0,.5)'};display:flex;align-items:center;justify-content:center;
       font:700 13px Arial,sans-serif">${level}</div>`,
   });
@@ -39,7 +39,7 @@ function clusterIcon(count) {
     className: '',
     iconSize: [0, 0],
     html: `<div style="transform:translate(-50%,-50%);width:${size}px;height:${size}px;border-radius:50%;
-      background:#0F1623;color:${accent.sky};border:2px solid ${accent.cyan};box-shadow:0 0 0 4px ${accent.cyanSoft},0 0 12px rgba(56,189,248,.4);
+      background:var(--bg-panel);color:${accent.sky};border:2px solid ${accent.cyan};box-shadow:0 0 0 4px ${accent.cyanSoft},0 0 12px rgba(56,189,248,.4);
       box-sizing:border-box;display:flex;align-items:center;justify-content:center;
       font:700 15px Arial,sans-serif">${count}</div>`,
   });

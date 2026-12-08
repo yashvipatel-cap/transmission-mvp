@@ -9,7 +9,7 @@ export default function StatCard({ label, value, sub, glow, sx }) {
   return (
     <Surface sx={{ flex: '1 1 160px', p: 2.5, position: 'relative', overflow: 'hidden', ...sx }}>
       {glow && (
-        <Box sx={{ position: 'absolute', top: -40, left: -40, width: 160, height: 160, borderRadius: '50%', background: `radial-gradient(circle, ${accent.cyanSoft}, transparent 70%)` }} />
+        <Box sx={{ position: 'absolute', top: -40, left: -40, width: 160, height: 160, borderRadius: '50%', background: 'radial-gradient(circle, var(--kpi-glow), transparent 70%)' }} />
       )}
       <Box sx={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 3, bgcolor: accent.cyan }} />
       <Typography variant="body2" color="text.secondary">{label}</Typography>

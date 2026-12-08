@@ -45,7 +45,7 @@ export default function QueueFilters({ filters, onChange, leading, sx }) {
         placeholder="Search record, structure, or circuit…"
         value={search}
         onChange={wrap(setSearch)}
-        inputProps={{ 'aria-label': 'Search record, structure, or circuit' }}
+        slotProps={{ htmlInput: { 'aria-label': 'Search record, structure, or circuit' } }}
         sx={{ flex: '1.4 1 240px' }}
       />
       <Select size="small" value={circuit} onChange={wrap(setCircuit)} sx={{ flex: '1 1 150px' }} inputProps={{ 'aria-label': 'Circuit' }}>

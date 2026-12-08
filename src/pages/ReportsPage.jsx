@@ -12,7 +12,7 @@ import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
 import BarChartIcon from '@mui/icons-material/BarChart';
-import { brand, tint, wash } from '../colors';
+import { accent, tint, wash } from '../colors';
 import PageHeader from '../components/PageHeader';
 import StatCard from '../components/StatCard';
 import Surface from '../components/Surface';
@@ -50,7 +50,7 @@ function IllustrativeReport() {
             {report.inspectionsByWeek.map((w) => (
               <Box key={w.week} sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', height: '100%' }}>
                 <Typography variant="body2" sx={{ fontWeight: 700 }}>{w.count}</Typography>
-                <Box sx={{ width: '70%', height: `${(w.count / maxWeek) * 80}%`, bgcolor: brand.sea, borderRadius: '4px 4px 0 0', mt: 0.5 }} />
+                <Box sx={{ width: '70%', height: `${(w.count / maxWeek) * 80}%`, bgcolor: accent.sky, borderRadius: '4px 4px 0 0', mt: 0.5 }} />
                 <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{w.week}</Typography>
               </Box>
             ))}
@@ -65,7 +65,7 @@ function IllustrativeReport() {
               <Box key={d.type} sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                 <Typography variant="body2" sx={{ width: 130 }}>{d.type}</Typography>
                 <Box sx={{ flex: 1, bgcolor: tint.light, borderRadius: 1, height: 22 }}>
-                  <Box sx={{ width: `${(d.count / maxDefect) * 100}%`, bgcolor: brand.sea, height: '100%', borderRadius: 1 }} />
+                  <Box sx={{ width: `${(d.count / maxDefect) * 100}%`, bgcolor: accent.sky, height: '100%', borderRadius: 1 }} />
                 </Box>
                 <Typography variant="body2" sx={{ fontWeight: 700, width: 30, textAlign: 'right' }}>{d.count}</Typography>
               </Box>
@@ -107,14 +107,14 @@ function PowerBiEmbed() {
     <Surface sx={{ overflow: 'hidden', mt: 3 }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', px: 3, py: 1.5, borderBottom: `1px solid ${tint.mid}`, bgcolor: wash.spruce }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          <BarChartIcon fontSize="small" sx={{ color: brand.spruce }} />
+          <BarChartIcon fontSize="small" sx={{ color: accent.cyan }} />
           <Typography sx={{ fontWeight: 700, fontSize: 14 }}>
             Power BI &nbsp;/&nbsp; {report.reportTitle}
           </Typography>
         </Box>
         <Box sx={{ display: 'flex', gap: 1 }}>
           {['Refresh', 'Export ⌄', 'Full screen'].map((t) => (
-            <Button key={t} size="small" sx={{ color: brand.spruce }}>{t}</Button>
+            <Button key={t} size="small" sx={{ color: accent.cyan }}>{t}</Button>
           ))}
         </Box>
       </Box>

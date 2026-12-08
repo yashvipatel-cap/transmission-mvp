@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-
 const TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
@@ -21,7 +20,6 @@ export default function LeafletMap({ bounds, options, setup, resetKey, label, st
   const containerRef = useRef(null);
   const latest = useRef({});
   latest.current = { bounds, options, setup };
-
   useEffect(() => {
     const { bounds: b, options: o, setup: s } = latest.current;
     const map = L.map(containerRef.current, { ...o });

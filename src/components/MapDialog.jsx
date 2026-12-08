@@ -35,7 +35,7 @@ function pillIcon(d, i) {
   return L.divIcon({
     className: '',
     html: `<div style="
-      background:#0F1623;color:${shades[i % shades.length]};font-weight:700;font-size:12px;
+      background:var(--bg-panel);color:${shades[i % shades.length]};font-weight:700;font-size:12px;
       padding:5px 12px;border-radius:999px;white-space:nowrap;border:1px solid ${shades[i % shades.length]};
       font-family:'JetBrains Mono',Consolas,monospace;box-shadow:0 0 10px rgba(56,189,248,.35);
       transform:translate(-50%,-50%);">${d.id} · ${d.score.toFixed(3)}</div>`,
@@ -138,7 +138,7 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
           {detections.map((d, i) => (
             <Box key={d.id} sx={{ border: `1px solid ${border.default}`, borderRadius: 1.5, p: 2, mb: 2, bgcolor: bg.card }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                <Box sx={{ bgcolor: `${shades[i % shades.length]}24`, color: shades[i % shades.length], border: `1px solid ${shades[i % shades.length]}`, fontFamily: telemetryFont, fontSize: 13, fontWeight: 700, px: 1, py: 0.4, borderRadius: 0.75 }}>
+                <Box sx={{ bgcolor: `color-mix(in srgb, ${shades[i % shades.length]} 14%, transparent)`, color: shades[i % shades.length], border: `1px solid ${shades[i % shades.length]}`, fontFamily: telemetryFont, fontSize: 13, fontWeight: 700, px: 1, py: 0.4, borderRadius: 0.75 }}>
                   {d.id}
                 </Box>
                 <Typography sx={{ fontWeight: 700 }}>{labelName(d.label)}</Typography>
@@ -150,7 +150,7 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
               <LinearProgress
                 variant="determinate"
                 value={Math.round(d.score * 100)}
-                sx={{ height: 4, borderRadius: 2, bgcolor: 'rgba(148,163,184,0.2)', '& .MuiLinearProgress-bar': { bgcolor: shades[i % shades.length] } }}
+                sx={{ height: 4, borderRadius: 2, bgcolor: 'var(--track)', '& .MuiLinearProgress-bar': { bgcolor: shades[i % shades.length] } }}
               />
               <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
                 {d.condition} ·{' '}

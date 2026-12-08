@@ -4,12 +4,14 @@ import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
+import Switch from '@mui/material/Switch';
 import Typography from '@mui/material/Typography';
 import BarChartIcon from '@mui/icons-material/BarChart';
 import MapIcon from '@mui/icons-material/Map';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { NavLink, Outlet } from 'react-router-dom';
 import { accent, bg, border, pageBackground } from '../colors';
+import { useThemeMode } from '../theme-mode';
 import logoUrl from '../assets/logo-bchydro.svg';
 
 const NAV = [
@@ -28,6 +30,7 @@ function SectionLabel({ children, sx }) {
 }
 
 export default function MainLayout() {
+  const { mode, setMode } = useThemeMode();
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
       <Box
@@ -79,7 +82,7 @@ export default function MainLayout() {
               }}
             >
               <ListItemIcon sx={{ minWidth: 34, color: 'inherit' }}>{item.icon}</ListItemIcon>
-              <ListItemText primary={item.label} primaryTypographyProps={{ fontSize: 14 }} />
+              <ListItemText primary={item.label} slotProps={{ primary: { fontSize: 14 } }} />
               <ChevronRightIcon fontSize="small" sx={{ color: 'text.secondary' }} />
             </ListItemButton>
           ))}
@@ -105,6 +108,15 @@ export default function MainLayout() {
         </Box>
 
         <Box sx={{ flexGrow: 1 }} />
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 1, mb: 2 }}>
+          <Typography variant="body2" color="text.secondary">Dark telemetry</Typography>
+          <Switch
+            size="small"
+            checked={mode === 'dark'}
+            onChange={(e) => setMode(e.target.checked ? 'dark' : 'light')}
+            slotProps={{ input: { 'aria-label': 'Toggle dark telemetry theme' } }}
+          />
+        </Box>
         <Divider sx={{ mb: 2 }} />
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, px: 1 }}>
           <Box
