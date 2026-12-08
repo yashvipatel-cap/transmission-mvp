@@ -1,6 +1,7 @@
 {
   "stats": {
-    "awaitingReview": 24,
+    "awaitingReview": 20,
+    "escalatedReview": 4,
     "highPriority": 8,
     "reviewedToday": 16,
     "approvedToday": 12,
@@ -21,7 +22,7 @@
         "Insulator string"
       ],
       "defectCount": 2,
-      "status": "Awaiting review",
+      "status": "Escalated review",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.8354,
@@ -44,7 +45,7 @@
         "Insulator string"
       ],
       "defectCount": 9,
-      "status": "Awaiting review",
+      "status": "Escalated review",
       "voltage": "500 kV",
       "gps": {
         "lat": 49.8688,
@@ -136,7 +137,7 @@
         "Insulator string"
       ],
       "defectCount": 6,
-      "status": "Awaiting review",
+      "status": "Escalated review",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.1028,
@@ -274,7 +275,7 @@
         "Insulator string"
       ],
       "defectCount": 7,
-      "status": "Awaiting review",
+      "status": "Escalated review",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.7538,

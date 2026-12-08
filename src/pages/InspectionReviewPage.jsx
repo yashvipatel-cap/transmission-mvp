@@ -38,7 +38,7 @@ export const labelName = (l) =>
   ({ Wishbone: 'Wishbone insulator', String: 'Insulator string', Pole: 'Pole', Crossarm: 'Crossarm' })[l] || l;
 
 // Feedback options per the AI review spec (feedback_options.md)
-const FEEDBACK_OPTIONS = [
+export const FEEDBACK_OPTIONS = [
   { value: 'wrong_defect', label: 'Wrong defect level — box is on a component but the defect/CAV level is incorrect' },
   { value: 'misplaced_box', label: 'Bounding box misplaced — no component at this location' },
 ];

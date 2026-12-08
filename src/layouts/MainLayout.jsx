@@ -19,7 +19,7 @@ const NAV = [
   { label: 'Reports', to: '/reports', icon: <BarChartIcon fontSize="small" /> },
 ];
 
-const WORKFLOW = ['Select a record', 'Review AI findings', 'Record a decision'];
+const WORKFLOW = ['Select a record', 'Review AI findings', 'Record a decision', 'Escalated rejections reviewed'];
 
 function SectionLabel({ children, sx }) {
   return (

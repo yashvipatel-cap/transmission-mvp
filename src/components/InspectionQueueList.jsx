@@ -14,7 +14,7 @@ import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import { border, cav, cavBorder, cavText, riskLevel, telemetryFont } from '../colors';
+import { accent, border, cav, cavBorder, cavText, riskLevel, telemetryFont } from '../colors';
 import Surface from './Surface';
 import { useQueueFilters } from './QueueFilters';
 import { queueData } from '../data/insulator-data';
@@ -40,6 +40,16 @@ const HEAD = [
   ['captured', 'Inspected'], ['workDue', 'Work due'], ['inspectionType', 'Inspection type'],
   ['source', 'Source'], ['worstCav', 'Worst CAV'], ['risk', 'Worst risk'], ['status', 'Status'], [null, ''],
 ];
+
+const TABS = [
+  { key: 'awaiting', label: 'Awaiting review', match: (r) => r.status === 'Awaiting review', count: stats.awaitingReview },
+  { key: 'escalated', label: 'Escalated review', match: (r) => r.status === 'Escalated review', count: stats.escalatedReview ?? filteredCount(queueData.records, 'Escalated review') },
+  { key: 'all', label: 'All records', match: () => true, count: stats.totalRecords },
+  { key: 'reviewed', label: 'Reviewed', match: (r) => !['Awaiting review', 'Escalated review'].includes(r.status), count: stats.reviewedTotal },
+];
+function filteredCount(records, status) {
+  return records.filter((r) => r.status === status).length;
+}
 
 function formatDate(iso) {
   const d = new Date(iso);
@@ -85,30 +95,29 @@ export default function InspectionQueueList({ filters: externalFilters }) {
   const toggleSort = (key) =>
     setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'asc' }));
 
-  // One row per inspection record (TLDS-style fields), optionally sorted
+  // One row per inspection record (TLDS-style fields), tab-filtered then optionally sorted
   const rows = useMemo(() => {
-    if (!sort.key) return filtered;
+    const tabRows = filtered.filter(TABS[tab].match);
+    if (!sort.key) return tabRows;
     const val = SORTERS[sort.key];
-    return [...filtered].sort((a, b) => {
+    return [...tabRows].sort((a, b) => {
       const x = val(a);
       const y = val(b);
       const cmp = typeof x === 'number' ? x - y : String(x).localeCompare(String(y));
       return sort.dir === 'asc' ? cmp : -cmp;
     });
-  }, [filtered, sort]);
+  }, [filtered, sort, tab]);
   const pageRows = rows.slice((page - 1) * ROWS_PER_PAGE, page * ROWS_PER_PAGE);
 
 
   return (
     <>
-      <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ mt: 4, borderBottom: `1px solid ${border.default}` }}>
-        <Tab label={`Awaiting review (${stats.awaitingReview})`} />
-        <Tab label={`All records (${stats.totalRecords})`} />
-        <Tab label={`Reviewed (${stats.reviewedTotal})`} />
+      <Tabs value={tab} onChange={(_, v) => { setTab(v); setPage(1); }} sx={{ mt: 4, borderBottom: `1px solid ${border.default}` }}>
+        {TABS.map((t) => <Tab key={t.key} label={`${t.label} (${t.count})`} />)}
       </Tabs>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 3, mb: 2 }}>
         <Typography variant="h3" component="h2">
-          {rows.length} records awaiting review
+          {rows.length} records · {TABS[tab].label.toLowerCase()}
         </Typography>
       </Box>
 
@@ -128,8 +137,10 @@ export default function InspectionQueueList({ filters: externalFilters }) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {pageRows.map((r) => (
-                <TableRow key={r.id} hover onClick={() => navigate(`/inspections/${r.id}`)} sx={{ cursor: 'pointer', '& td': { py: 1.5 } }}>
+            {pageRows.map((r) => {
+              const target = r.status === 'Escalated review' ? `/reviews/${r.id}` : `/inspections/${r.id}`;
+              return (
+                <TableRow key={r.id} hover onClick={() => navigate(target)} sx={{ cursor: 'pointer', '& td': { py: 1.5 } }}>
                   <TableCell>
                     <Typography sx={{ fontWeight: 700, fontSize: 14, color: 'primary.main', fontFamily: telemetryFont }}>{r.structure} / {r.circuit}</Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ fontFamily: telemetryFont, fontSize: 12 }}>{r.id} · {r.defectCount} detections</Typography>
@@ -142,14 +153,19 @@ export default function InspectionQueueList({ filters: externalFilters }) {
                   <TableCell>{r.source}</TableCell>
                   <TableCell><CavChip level={r.worstCav} /></TableCell>
                   <TableCell><RiskChip risk={r.risk} /></TableCell>
-                  <TableCell>{r.status}</TableCell>
-                  <TableCell align="right">
-                    <Button variant="contained" endIcon={<ArrowForwardIcon />} onClick={(e) => { e.stopPropagation(); navigate(`/inspections/${r.id}`); }}>
-                      Review
+                  <TableCell sx={{ minWidth: 150 }}>
+                    {r.status === 'Escalated review' ? (
+                      <Chip size="small" label="Escalated review" sx={{ bgcolor: accent.crimsonSoft, color: accent.crimson, border: `1px solid color-mix(in srgb, ${accent.crimson} 45%, transparent)`, fontWeight: 700, fontSize: 12 }} />
+                    ) : r.status}
+                  </TableCell>
+                  <TableCell align="right" sx={{ minWidth: 160 }}>
+                    <Button variant="contained" endIcon={<ArrowForwardIcon />} onClick={(e) => { e.stopPropagation(); navigate(target); }} sx={{ minWidth: 140, justifyContent: 'space-between' }}>
+                      {r.status === 'Escalated review' ? 'Adjudicate' : 'Review'}
                     </Button>
                   </TableCell>
                 </TableRow>
-              ))}
+              );
+            })}
           </TableBody>
         </Table>
       </Surface>
