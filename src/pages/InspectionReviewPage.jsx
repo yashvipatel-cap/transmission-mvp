@@ -23,6 +23,7 @@ import { accent, bg, border, cav, cavBorder, cavText, riskLevel, telemetryFont }
 import { riskFor } from '../data/insulator-data';
 import PageHeader from '../components/PageHeader';
 import Surface from '../components/Surface';
+import ExportButton from '../components/ExportButton';
 import { detailsData, queueData } from '../data/insulator-data';
 
 const photoCtx = require.context('../assets/photos', false, /\.jpg$/);
@@ -526,6 +527,15 @@ export default function InspectionReviewPage() {
             <Box sx={{ display: 'flex', gap: 1.5, mt: 2 }}>
               <Button variant="outlined">Save draft</Button>
               <Button variant="contained" endIcon={<ArrowForwardIcon />} onClick={submit} sx={{ flex: 1 }}>Submit &amp; next</Button>
+            </Box>
+            <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 1.5 }}>
+              <ExportButton
+                label="Export findings"
+                tooltip={
+                  'Planned: downloads this inspection’s findings as CSV — image, finding id, AI score %, condition, ' +
+                  'CAV, risk score + level, and your approve/disapprove decision with feedback. Not wired yet.'
+                }
+              />
             </Box>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>Decision is saved with inspector and timestamp.</Typography>
           </Card>

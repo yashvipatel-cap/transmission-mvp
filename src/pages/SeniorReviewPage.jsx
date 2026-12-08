@@ -18,6 +18,7 @@ import InspectionImageViewer from '../components/InspectionImageViewer';
 import { accent, bg, border, cav, cavBorder, cavText, riskLevel, telemetryFont } from '../colors';
 import PageHeader from '../components/PageHeader';
 import Surface from '../components/Surface';
+import ExportButton from '../components/ExportButton';
 import { detailsData, queueData } from '../data/insulator-data';
 import { FEEDBACK_OPTIONS } from './InspectionReviewPage';
 
@@ -407,6 +408,15 @@ export default function SeniorReviewPage() {
             <Box sx={{ display: 'flex', gap: 1.5, mt: 2 }}>
               <Button variant="outlined">Save draft</Button>
               <Button variant="contained" endIcon={<ArrowForwardIcon />} onClick={submit} sx={{ flex: 1 }}>Submit &amp; next</Button>
+            </Box>
+            <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 1.5 }}>
+              <ExportButton
+                label="Export adjudication"
+                tooltip={
+                  'Planned: downloads the adjudication record as CSV — finding id, AI score %, condition, CAV, risk score + level, ' +
+                  'inspector rejection reason and note, and the uphold/overturn decision. Not wired yet.'
+                }
+              />
             </Box>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>Decision is saved with reviewer and timestamp.</Typography>
           </Card>

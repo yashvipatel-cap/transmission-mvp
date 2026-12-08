@@ -16,6 +16,7 @@ import Typography from '@mui/material/Typography';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { accent, border, cav, cavBorder, cavText, riskLevel, telemetryFont } from '../colors';
 import Surface from './Surface';
+import ExportButton from './ExportButton';
 import { useQueueFilters } from './QueueFilters';
 import { queueData } from '../data/insulator-data';
 
@@ -119,6 +120,14 @@ export default function InspectionQueueList({ filters: externalFilters }) {
         <Typography variant="h3" component="h2">
           {rows.length} records · {TABS[tab].label.toLowerCase()}
         </Typography>
+        <ExportButton
+          label="Export CSV"
+          tooltip={
+            'Planned: downloads the current table view as CSV — this tab, filters, and sort order applied. ' +
+            'Columns: structure, unit, circuit, inspected, work due, inspection type, source, worst CAV, worst risk, status. ' +
+            'Not wired yet — export would be server-side in production.'
+          }
+        />
       </Box>
 
       <Surface sx={{ overflow: 'auto' }}>
