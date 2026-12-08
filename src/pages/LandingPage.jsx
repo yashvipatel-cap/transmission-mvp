@@ -11,7 +11,7 @@ import StatCard from '../components/StatCard';
 import Surface from '../components/Surface';
 import InspectionQueueList from '../components/InspectionQueueList';
 import QueueFilters, { useQueueFilters } from '../components/QueueFilters';
-import queueData from '../data/inspections.json';
+import { queueData } from '../data/insulator-data';
 
 const { records } = queueData;
 const RISK_LEVELS = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6'];
