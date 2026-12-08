@@ -65,3 +65,13 @@ export const cav = {
 };
 export const cavText = { A: v('cav-a'), B: v('cav-b'), C: v('cav-c'), D: v('cav-d'), E: v('cav-e') };
 export const cavBorder = { A: v('cav-a'), B: v('cav-b'), C: v('cav-c'), D: v('cav-d'), E: v('cav-e') };
+
+// Risk Levels L1–L6 per 80.10-04-05 (theme-independent severity badges)
+export const riskLevel = {
+  L1: { name: 'Incident', action: 'Forced corrective · immediate', bg: '#991B1B', text: '#FFFFFF' },
+  L2: { name: 'Extreme risk', action: 'Expedited corrective · immediate', bg: '#EF4444', text: '#FFFFFF' },
+  L3: { name: 'High risk', action: 'Mandatory planned · FY end + 3 yrs', bg: '#F97316', text: '#FFFFFF' },
+  L4: { name: 'Elevated risk', action: 'Discretionary planned · FY end + 5 yrs', bg: '#F59E0B', text: '#3E3935' },
+  L5: { name: 'Moderate risk', action: 'Opportunity planned', bg: '#84CC16', text: '#3E3935' },
+  L6: { name: 'Low risk', action: 'Monitor', bg: '#10B981', text: '#FFFFFF' },
+};

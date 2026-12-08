@@ -9,25 +9,37 @@ import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
+import TableSortLabel from '@mui/material/TableSortLabel';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import { border, cav, cavBorder, cavText, telemetryFont } from '../colors';
+import { border, cav, cavBorder, cavText, riskLevel, telemetryFont } from '../colors';
 import Surface from './Surface';
 import { useQueueFilters } from './QueueFilters';
-import { queueData, detailsData } from '../data/insulator-data';
+import { queueData } from '../data/insulator-data';
 
 const { stats } = queueData;
 const ROWS_PER_PAGE = 6;
 const CAV_RANK = { A: 0, B: 1, C: 2, D: 3, E: 4 };
-const labelName = (l) =>
-  ({ Wishbone: 'Wishbone insulator', String: 'Insulator string', Pole: 'Pole', Crossarm: 'Crossarm' })[l] || l;
 
-const worstCavOf = (dets) =>
-  dets.reduce((w, d) => (CAV_RANK[d.cav] > CAV_RANK[w] ? d.cav : w), 'A');
+const SORTERS = {
+  structure: (r) => r.structure,
+  unit: (r) => r.unit,
+  circuit: (r) => r.circuit,
+  captured: (r) => r.captured,
+  workDue: () => '2027-03-30',
+  inspectionType: (r) => r.inspectionType,
+  source: (r) => r.source,
+  worstCav: (r) => CAV_RANK[r.worstCav],
+  risk: (r) => r.risk?.score ?? -1,
+  status: (r) => r.status,
+};
+const HEAD = [
+  ['structure', 'Structure / circuit'], ['unit', 'Unit'], ['circuit', 'Circuit'],
+  ['captured', 'Inspected'], ['workDue', 'Work due'], ['inspectionType', 'Inspection type'],
+  ['source', 'Source'], ['worstCav', 'Worst CAV'], ['risk', 'Worst risk'], ['status', 'Status'], [null, ''],
+];
 
 function formatDate(iso) {
   const d = new Date(iso);
@@ -45,49 +57,46 @@ function CavChip({ level }) {
   );
 }
 
+function RiskChip({ risk }) {
+  if (!risk) return null;
+  return (
+    <Chip
+      label={`${risk.score} · ${risk.level}`}
+      size="small"
+      title={`${risk.level} ${riskLevel[risk.level].name} — ${riskLevel[risk.level].action}`}
+      sx={{ bgcolor: riskLevel[risk.level].bg, color: riskLevel[risk.level].text, fontWeight: 700, borderRadius: 1, fontFamily: telemetryFont, fontSize: 12 }}
+    />
+  );
+}
+
 // Inspection queue tabs, filters, table and pagination. Shared by the landing page and the inspection queue page.
 // Pass `filters` (from useQueueFilters) when the parent renders the filter bar itself; otherwise the list owns its filters.
 export default function InspectionQueueList({ filters: externalFilters }) {
   const navigate = useNavigate();
   const [tab, setTab] = useState(0);
-  const [view, setView] = useState('assets');
   const [page, setPage] = useState(1);
+  const [sort, setSort] = useState({ key: null, dir: 'asc' });
   const ownFilters = useQueueFilters();
   const filters = externalFilters || ownFilters;
-  const { search, circuit, source, filtered } = filters;
+  const { search, circuit, source, cav, risk, status, filtered } = filters;
 
-  useEffect(() => { setPage(1); }, [search, circuit, source]);
+  useEffect(() => { setPage(1); }, [search, circuit, source, cav, risk, status]);
 
-  // Asset view: one row per inspection record (TLDS-style fields)
-  const assetRows = filtered;
+  const toggleSort = (key) =>
+    setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'asc' }));
 
-  // Photo view: one row per captured image
-  const photoRows = useMemo(() => {
-    const rows = [];
-    filtered.forEach((r) => {
-      const imgs = detailsData[r.id]?.images || [];
-      imgs.forEach((im, i) =>
-        rows.push({
-          key: `${r.id}:${im.file}`,
-          record: r,
-          file: im.file,
-          imgIndex: i + 1,
-          imgTotal: imgs.length,
-          detCount: im.detections.length,
-          worstCav: worstCavOf(im.detections),
-          topLabels: [...new Set(im.detections.map((x) => labelName(x.label)))].slice(0, 2),
-        })
-      );
+  // One row per inspection record (TLDS-style fields), optionally sorted
+  const rows = useMemo(() => {
+    if (!sort.key) return filtered;
+    const val = SORTERS[sort.key];
+    return [...filtered].sort((a, b) => {
+      const x = val(a);
+      const y = val(b);
+      const cmp = typeof x === 'number' ? x - y : String(x).localeCompare(String(y));
+      return sort.dir === 'asc' ? cmp : -cmp;
     });
-    return rows;
-  }, [filtered]);
-
-  const rows = view === 'assets' ? assetRows : photoRows;
+  }, [filtered, sort]);
   const pageRows = rows.slice((page - 1) * ROWS_PER_PAGE, page * ROWS_PER_PAGE);
-
-  const HEAD = view === 'assets'
-    ? ['Structure / circuit', 'Unit', 'Circuit', 'Inspected', 'Work due', 'Inspection type', 'Source', 'Worst CAV', 'Status', '']
-    : ['Photo', 'Structure / circuit', 'Region', 'AI detections', 'Worst CAV', 'Inspection type', 'Source', 'Status', ''];
 
 
   return (
@@ -99,26 +108,27 @@ export default function InspectionQueueList({ filters: externalFilters }) {
       </Tabs>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 3, mb: 2 }}>
         <Typography variant="h3" component="h2">
-          {rows.length} {view === 'assets' ? 'records' : 'photos'} awaiting review
+          {rows.length} records awaiting review
         </Typography>
-        <ToggleButtonGroup size="small" exclusive value={view} onChange={(_, value) => { if (value) { setView(value); setPage(1); } }} aria-label="Queue view">
-          <ToggleButton value="assets">By asset</ToggleButton>
-          <ToggleButton value="photos">By photo</ToggleButton>
-        </ToggleButtonGroup>
       </Box>
 
       <Surface sx={{ overflow: 'auto' }}>
         <Table size="small">
           <TableHead>
             <TableRow>
-              {HEAD.map((h) => (
-                <TableCell key={h} sx={{ whiteSpace: 'nowrap' }}>{h}</TableCell>
+              {HEAD.map(([key, h]) => (
+                <TableCell key={h} sx={{ whiteSpace: 'nowrap' }} sortDirection={sort.key === key ? sort.dir : false}>
+                  {key ? (
+                    <TableSortLabel active={sort.key === key} direction={sort.key === key ? sort.dir : 'asc'} onClick={() => toggleSort(key)}>
+                      {h}
+                    </TableSortLabel>
+                  ) : h}
+                </TableCell>
               ))}
             </TableRow>
           </TableHead>
           <TableBody>
-            {view === 'assets' &&
-              pageRows.map((r) => (
+            {pageRows.map((r) => (
                 <TableRow key={r.id} hover onClick={() => navigate(`/inspections/${r.id}`)} sx={{ cursor: 'pointer', '& td': { py: 1.5 } }}>
                   <TableCell>
                     <Typography sx={{ fontWeight: 700, fontSize: 14, color: 'primary.main', fontFamily: telemetryFont }}>{r.structure} / {r.circuit}</Typography>
@@ -131,33 +141,10 @@ export default function InspectionQueueList({ filters: externalFilters }) {
                   <TableCell>{r.inspectionType}</TableCell>
                   <TableCell>{r.source}</TableCell>
                   <TableCell><CavChip level={r.worstCav} /></TableCell>
+                  <TableCell><RiskChip risk={r.risk} /></TableCell>
                   <TableCell>{r.status}</TableCell>
                   <TableCell align="right">
                     <Button variant="contained" endIcon={<ArrowForwardIcon />} onClick={(e) => { e.stopPropagation(); navigate(`/inspections/${r.id}`); }}>
-                      Review
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            {view === 'photos' &&
-              pageRows.map((p) => (
-                <TableRow key={p.key} hover onClick={() => navigate(`/inspections/${p.record.id}`)} sx={{ cursor: 'pointer', '& td': { py: 1.5 } }}>
-                  <TableCell>
-                    <Typography sx={{ fontWeight: 700, fontSize: 13, fontFamily: telemetryFont }}>{p.file}</Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ fontFamily: telemetryFont, fontSize: 12 }}>Image {p.imgIndex} of {p.imgTotal} · {p.record.id}</Typography>
-                  </TableCell>
-                  <TableCell>{p.record.structure} / {p.record.circuit}</TableCell>
-                  <TableCell>{p.record.region}</TableCell>
-                  <TableCell>
-                    <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{p.detCount} detections</Typography>
-                    <Typography variant="body2" color="text.secondary">{p.topLabels.join(' · ')}</Typography>
-                  </TableCell>
-                  <TableCell><CavChip level={p.worstCav} /></TableCell>
-                  <TableCell>{p.record.inspectionType}</TableCell>
-                  <TableCell>{p.record.source}</TableCell>
-                  <TableCell>{p.record.status}</TableCell>
-                  <TableCell align="right">
-                    <Button variant="contained" endIcon={<ArrowForwardIcon />} onClick={(e) => { e.stopPropagation(); navigate(`/inspections/${p.record.id}`); }}>
                       Review
                     </Button>
                   </TableCell>

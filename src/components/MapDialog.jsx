@@ -8,7 +8,7 @@ import Button from '@mui/material/Button';
 import CloseIcon from '@mui/icons-material/Close';
 import L from 'leaflet';
 import LeafletMap, { esc } from './LeafletMap';
-import { accent, bg, border, cav, cavBorder, cavText, telemetryFont } from '../colors';
+import { accent, bg, border, cav, cavBorder, cavText, riskLevel, telemetryFont } from '../colors';
 
 const shades = [accent.cyan, '#F59E0B', accent.emerald];
 
@@ -38,7 +38,7 @@ function pillIcon(d, i) {
       background:var(--bg-panel);color:${shades[i % shades.length]};font-weight:700;font-size:12px;
       padding:5px 12px;border-radius:999px;white-space:nowrap;border:1px solid ${shades[i % shades.length]};
       font-family:'JetBrains Mono',Consolas,monospace;box-shadow:0 0 10px rgba(56,189,248,.35);
-      transform:translate(-50%,-50%);">${d.id} · ${d.score.toFixed(3)}</div>`,
+      transform:translate(-50%,-50%);">${d.id} · ${(d.score*100).toFixed(0)}%</div>`,
     iconSize: [0, 0],
   });
 }
@@ -80,9 +80,9 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
       .addTo(map);
     detections.forEach((d, i) => {
       L.marker([gps.lat + dLat * (i + 1), gps.lng + dLat * (i % 2 === 0 ? -1 : 1)], {
-        icon: pillIcon(d, i), title: `${labelName(d.label)}, AI score ${d.score.toFixed(3)}`, alt: labelName(d.label),
+        icon: pillIcon(d, i), title: `${labelName(d.label)}, AI score ${(d.score*100).toFixed(1)}%`, alt: labelName(d.label),
       })
-        .bindPopup(`<b>${esc(labelName(d.label))}</b><br>AI score ${d.score.toFixed(3)} · ${esc(d.condition)} · CAV ${esc(d.cav)}`)
+        .bindPopup(`<b>${esc(labelName(d.label))}</b><br>AI score ${(d.score*100).toFixed(1)}% · ${esc(d.condition)} · CAV ${esc(d.cav)}`)
         .addTo(map);
     });
   };
@@ -134,7 +134,7 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
 
         <Box sx={{ flex: '0 0 330px', maxWidth: '100%' }}>
           <Typography sx={{ fontWeight: 700, fontSize: '1.05rem' }}>Detections ({detections.length})</Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>AI score ranges from 0 to 1</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>AI score is the model's confidence, 0 to 100%</Typography>
           {detections.map((d, i) => (
             <Box key={d.id} sx={{ border: `1px solid ${border.default}`, borderRadius: 1.5, p: 2, mb: 2, bgcolor: bg.card }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -145,7 +145,7 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
               </Box>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', mt: 1.5 }}>
                 <Typography variant="body2" color="text.secondary">AI score</Typography>
-                <Typography sx={{ fontSize: 26, fontFamily: telemetryFont }}>{d.score.toFixed(3)}</Typography>
+                <Typography sx={{ fontSize: 26, fontFamily: telemetryFont }}>{(d.score*100).toFixed(1)}%</Typography>
               </Box>
               <LinearProgress
                 variant="determinate"
@@ -157,6 +157,15 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
                 <Box component="b" sx={{ color: cavText[d.cav], bgcolor: cav[d.cav], border: `1px solid ${cavBorder[d.cav]}`, px: 0.6, borderRadius: 0.5 }}>CAV {d.cav}</Box>
                 {' '}· {inspection.structure}
               </Typography>
+              {d.risk && (
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75, display: 'flex', alignItems: 'center', gap: 0.75 }}>
+                  Risk score
+                  <Box component="span" sx={{ fontFamily: telemetryFont, fontSize: 12 }}>{d.risk.score}</Box>
+                  <Box component="span" title={riskLevel[d.risk.level].action} sx={{ bgcolor: riskLevel[d.risk.level].bg, color: riskLevel[d.risk.level].text, px: 0.6, borderRadius: 0.5, fontWeight: 700, fontSize: 12 }}>
+                    {d.risk.level}
+                  </Box>
+                </Typography>
+              )}
             </Box>
           ))}
           <Typography variant="body2" color="text.secondary">AI detections require inspector validation.</Typography>
