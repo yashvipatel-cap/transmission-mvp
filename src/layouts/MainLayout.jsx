@@ -9,7 +9,7 @@ import BarChartIcon from '@mui/icons-material/BarChart';
 import MapIcon from '@mui/icons-material/Map';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { NavLink, Outlet } from 'react-router-dom';
-import { brand, pageBackground, tint, wash } from '../colors';
+import { accent, bg, border, pageBackground } from '../colors';
 import logoUrl from '../assets/logo-bchydro.svg';
 
 const NAV = [
@@ -35,9 +35,9 @@ export default function MainLayout() {
         sx={{
           width: 248,
           flexShrink: 0,
-          bgcolor: '#fff',
-          borderRight: `1px solid ${tint.mid}`,
-          borderTop: `4px solid ${brand.spruce}`,
+          bgcolor: bg.panel,
+          borderRight: `1px solid ${border.default}`,
+          borderTop: `3px solid ${accent.cyan}`,
           display: 'flex',
           flexDirection: 'column',
           px: 2,
@@ -49,8 +49,10 @@ export default function MainLayout() {
         }}
       >
         <Box sx={{ mb: 4, px: 1 }}>
-          <Box component="img" src={logoUrl} alt="BC Hydro" sx={{ height: 33, display: 'block', mb: 1.5 }} />
-          <Typography variant="h3" component="p" sx={{ color: brand.spruce, mb: 0.75 }}>Transmission</Typography>
+          <Box sx={{ bgcolor: '#fff', borderRadius: 1, px: 1, py: 0.75, display: 'inline-block', mb: 1.5 }}>
+            <Box component="img" src={logoUrl} alt="BC Hydro" sx={{ height: 28, display: 'block' }} />
+          </Box>
+          <Typography variant="h3" component="p" sx={{ mb: 0.75 }}>Transmission</Typography>
           <Typography variant="body2" color="text.secondary">AI inspection platform</Typography>
         </Box>
 
@@ -68,17 +70,17 @@ export default function MainLayout() {
                 py: 1,
                 color: 'text.primary',
                 position: 'relative',
-                '&:hover': { bgcolor: wash.tide },
-                '&.active': { bgcolor: wash.spruce, color: brand.spruce },
+                '&:hover': { bgcolor: bg.hover },
+                '&.active': { bgcolor: accent.cyanSoft, color: accent.sky },
                 '&.active::before': {
-                  content: '""', position: 'absolute', left: 0, top: 8, bottom: 8, width: 4, borderRadius: 2, bgcolor: brand.sea,
+                  content: '""', position: 'absolute', left: 0, top: 8, bottom: 8, width: 3, borderRadius: 2, bgcolor: accent.cyan,
                 },
                 '&.active .MuiListItemText-primary': { fontWeight: 700 },
               }}
             >
               <ListItemIcon sx={{ minWidth: 34, color: 'inherit' }}>{item.icon}</ListItemIcon>
               <ListItemText primary={item.label} primaryTypographyProps={{ fontSize: 14 }} />
-              <ChevronRightIcon fontSize="small" sx={{ color: brand.stone }} />
+              <ChevronRightIcon fontSize="small" sx={{ color: 'text.secondary' }} />
             </ListItemButton>
           ))}
         </List>
@@ -91,7 +93,7 @@ export default function MainLayout() {
                 component="span"
                 aria-hidden="true"
                 sx={{
-                  width: 22, height: 22, flexShrink: 0, borderRadius: '50%', bgcolor: wash.spruce, color: brand.spruce,
+                  width: 22, height: 22, flexShrink: 0, borderRadius: '50%', bgcolor: accent.cyanSoft, color: accent.sky,
                   fontSize: 12, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 }}
               >
@@ -108,7 +110,7 @@ export default function MainLayout() {
           <Box
             aria-hidden="true"
             sx={{
-              width: 36, height: 36, borderRadius: '50%', bgcolor: brand.spruce, color: '#fff', fontWeight: 700, fontSize: 13,
+              width: 36, height: 36, borderRadius: '50%', bgcolor: accent.cyanSoft, border: `1px solid ${border.cyan}`, color: accent.sky, fontWeight: 700, fontSize: 13,
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
             }}
           >
@@ -123,7 +125,7 @@ export default function MainLayout() {
 
       <Box
         component="main"
-        sx={{ flexGrow: 1, minWidth: 0, background: pageBackground, backgroundAttachment: 'fixed', backgroundColor: tint.page }}
+        sx={{ flexGrow: 1, minWidth: 0, background: pageBackground, backgroundAttachment: 'fixed', backgroundColor: bg.canvas }}
       >
         <Outlet />
       </Box>

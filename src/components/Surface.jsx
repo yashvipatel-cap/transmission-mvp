@@ -1,12 +1,12 @@
 import Box from '@mui/material/Box';
-import { tint, shadow } from '../colors';
+import { bg, border, shadow } from '../colors';
 
-// Shared white panel used for cards, tables and filter bars.
+// Shared elevated panel used for cards, tables and filter bars.
 export default function Surface({ sx, ...props }) {
   return (
     <Box
       {...props}
-      sx={{ bgcolor: '#fff', border: `1px solid ${tint.mid}`, borderRadius: 2, boxShadow: shadow, ...sx }}
+      sx={{ bgcolor: bg.card, border: `1px solid ${border.default}`, borderRadius: 2, boxShadow: shadow, ...sx }}
     />
   );
 }

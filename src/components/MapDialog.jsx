@@ -8,9 +8,9 @@ import Button from '@mui/material/Button';
 import CloseIcon from '@mui/icons-material/Close';
 import L from 'leaflet';
 import LeafletMap, { esc } from './LeafletMap';
-import { brand, tint } from '../colors';
+import { accent, bg, border, cav, cavBorder, cavText, telemetryFont } from '../colors';
 
-const shades = [brand.spruce, brand.sea, brand.arbutus];
+const shades = [accent.cyan, '#F59E0B', accent.emerald];
 
 export const FIRE_STATUS = {
   'Out of control': '#FA4616',
@@ -35,9 +35,9 @@ function pillIcon(d, i) {
   return L.divIcon({
     className: '',
     html: `<div style="
-      background:${shades[i % shades.length]};color:#fff;font-weight:700;font-size:12px;
-      padding:5px 12px;border-radius:999px;white-space:nowrap;
-      font-family:Arial,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);
+      background:#0F1623;color:${shades[i % shades.length]};font-weight:700;font-size:12px;
+      padding:5px 12px;border-radius:999px;white-space:nowrap;border:1px solid ${shades[i % shades.length]};
+      font-family:'JetBrains Mono',Consolas,monospace;box-shadow:0 0 10px rgba(56,189,248,.35);
       transform:translate(-50%,-50%);">${d.id} · ${d.score.toFixed(3)}</div>`,
     iconSize: [0, 0],
   });
@@ -48,8 +48,8 @@ const labelName = (l) =>
 
 const structureIcon = L.divIcon({
   className: '',
-  html: `<div style="width:14px;height:14px;border-radius:50%;background:${brand.spruce};
-    border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transform:translate(-50%,-50%)"></div>`,
+  html: `<div style="width:14px;height:14px;border-radius:50%;background:${accent.cyan};
+    border:3px solid #fff;box-shadow:0 0 0 4px ${accent.cyanSoft},0 0 12px rgba(56,189,248,.6);transform:translate(-50%,-50%)"></div>`,
   iconSize: [0, 0],
 });
 
@@ -97,16 +97,16 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
               {inspection.id} &nbsp;/&nbsp; Circuit {inspection.circuit.split(' ')[0]} &nbsp;/&nbsp; Structure {inspection.structure} &nbsp;/&nbsp; {inspection.region}
             </Typography>
           </Box>
-          <IconButton onClick={onClose} size="small" sx={{ border: `1px solid ${tint.mid}` }}>
+          <IconButton onClick={onClose} size="small" sx={{ border: `1px solid ${border.default}` }}>
             <CloseIcon fontSize="small" />
           </IconButton>
         </Box>
       </Box>
-      <Divider sx={{ borderColor: tint.mid }} />
+      <Divider sx={{ borderColor: border.default }} />
 
       <Box sx={{ display: 'flex', gap: 3, px: 3, py: 2.5, flexDirection: { xs: 'column', md: 'row' } }}>
         <Box sx={{ flex: '1 1 620px', minWidth: 0 }}>
-          <Box sx={{ height: 420, borderRadius: 1.5, overflow: 'hidden', border: `1px solid ${tint.mid}` }}>
+          <Box sx={{ height: 420, borderRadius: 1.5, overflow: 'hidden', border: `1px solid ${border.default}` }}>
             <LeafletMap
               label="Image location map"
               bounds={bounds}
@@ -114,7 +114,7 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
               resetKey={`${inspection.id}|${open}|${detections.length}`}
             />
           </Box>
-          <Typography sx={{ fontWeight: 700, mt: 2 }}>
+          <Typography sx={{ fontWeight: 700, mt: 2, fontFamily: telemetryFont, fontSize: 14 }}>
             {Math.abs(gps.lat).toFixed(4)}° N, {Math.abs(gps.lng).toFixed(4)}° W
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -136,24 +136,26 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
           <Typography sx={{ fontWeight: 700, fontSize: '1.05rem' }}>Detections ({detections.length})</Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>AI score ranges from 0 to 1</Typography>
           {detections.map((d, i) => (
-            <Box key={d.id} sx={{ border: `1px solid ${tint.mid}`, borderRadius: 1.5, p: 2, mb: 2 }}>
+            <Box key={d.id} sx={{ border: `1px solid ${border.default}`, borderRadius: 1.5, p: 2, mb: 2, bgcolor: bg.card }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                <Box sx={{ bgcolor: shades[i % shades.length], color: '#fff', fontSize: 13, fontWeight: 700, px: 1, py: 0.4, borderRadius: 0.75 }}>
+                <Box sx={{ bgcolor: `${shades[i % shades.length]}24`, color: shades[i % shades.length], border: `1px solid ${shades[i % shades.length]}`, fontFamily: telemetryFont, fontSize: 13, fontWeight: 700, px: 1, py: 0.4, borderRadius: 0.75 }}>
                   {d.id}
                 </Box>
                 <Typography sx={{ fontWeight: 700 }}>{labelName(d.label)}</Typography>
               </Box>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', mt: 1.5 }}>
                 <Typography variant="body2" color="text.secondary">AI score</Typography>
-                <Typography sx={{ fontSize: 26 }}>{d.score.toFixed(3)}</Typography>
+                <Typography sx={{ fontSize: 26, fontFamily: telemetryFont }}>{d.score.toFixed(3)}</Typography>
               </Box>
               <LinearProgress
                 variant="determinate"
                 value={Math.round(d.score * 100)}
-                sx={{ height: 4, borderRadius: 2, bgcolor: tint.mid, '& .MuiLinearProgress-bar': { bgcolor: shades[i % shades.length] } }}
+                sx={{ height: 4, borderRadius: 2, bgcolor: 'rgba(148,163,184,0.2)', '& .MuiLinearProgress-bar': { bgcolor: shades[i % shades.length] } }}
               />
               <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
-                {d.condition} · <b style={{ color: d.cav === 'E' || d.cav === 'D' ? '#FA4616' : '#046A38' }}>CAV {d.cav}</b> · {inspection.structure}
+                {d.condition} ·{' '}
+                <Box component="b" sx={{ color: cavText[d.cav], bgcolor: cav[d.cav], border: `1px solid ${cavBorder[d.cav]}`, px: 0.6, borderRadius: 0.5 }}>CAV {d.cav}</Box>
+                {' '}· {inspection.structure}
               </Typography>
             </Box>
           ))}
@@ -164,7 +166,7 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
               <Typography sx={{ fontWeight: 700, fontSize: '1.05rem', mt: 3 }}>Nearby wildfires ({wildfires.length})</Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>Within 60 km of {inspection.structure}</Typography>
               {wildfires.map((f) => (
-                <Box key={f.id} sx={{ border: `1px solid ${tint.mid}`, borderRadius: 1.5, p: 1.75, mb: 1.5, display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                <Box key={f.id} sx={{ border: `1px solid ${border.default}`, borderRadius: 1.5, p: 1.75, mb: 1.5, display: 'flex', alignItems: 'center', gap: 1.5, bgcolor: bg.card }}>
                   <Box component="span" sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: FIRE_STATUS[f.status], flexShrink: 0 }} />
                   <Box sx={{ flex: 1 }}>
                     <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{f.name}</Typography>
@@ -179,7 +181,7 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
         </Box>
       </Box>
 
-      <Divider sx={{ borderColor: tint.mid }} />
+      <Divider sx={{ borderColor: border.default }} />
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', px: 3, py: 2 }}>
         <Typography variant="body2" color="text.secondary">
           {inspection.images?.length} images · {inspection.model} · Example data

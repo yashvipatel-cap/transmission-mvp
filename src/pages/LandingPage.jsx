@@ -5,7 +5,7 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import L from 'leaflet';
 import LeafletMap, { esc } from '../components/LeafletMap';
-import { brand, cav, cavText, tint, wash } from '../colors';
+import { accent, bg, border, cav, cavText, telemetryFont, wash } from '../colors';
 import PageHeader from '../components/PageHeader';
 import StatCard from '../components/StatCard';
 import Surface from '../components/Surface';
@@ -26,8 +26,8 @@ function pinIcon(level, selected) {
     className: '',
     iconSize: [0, 0],
     html: `<div style="transform:translate(-50%,-50%);width:${size}px;height:${size}px;border-radius:50%;
-      background:${cav[level]};color:${cavText[level]};border:${selected ? 3 : 2}px solid ${selected ? brand.spruce : '#fff'};
-      box-shadow:0 1px 4px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;
+      background:${cav[level]};color:${cavText[level]};border:${selected ? 3 : 2}px solid ${selected ? accent.sky : '#fff'};
+      box-shadow:${selected ? `0 0 0 4px ${accent.cyanSoft},0 0 14px ${accent.cyanSoft}` : '0 1px 4px rgba(0,0,0,.5)'};display:flex;align-items:center;justify-content:center;
       font:700 13px Arial,sans-serif">${level}</div>`,
   });
 }
@@ -39,7 +39,7 @@ function clusterIcon(count) {
     className: '',
     iconSize: [0, 0],
     html: `<div style="transform:translate(-50%,-50%);width:${size}px;height:${size}px;border-radius:50%;
-      background:${brand.spruce};color:#fff;border:3px solid #fff;box-shadow:0 0 0 3px ${brand.sea}66,0 1px 4px rgba(0,0,0,.4);
+      background:#0F1623;color:${accent.sky};border:2px solid ${accent.cyan};box-shadow:0 0 0 4px ${accent.cyanSoft},0 0 12px rgba(56,189,248,.4);
       box-sizing:border-box;display:flex;align-items:center;justify-content:center;
       font:700 15px Arial,sans-serif">${count}</div>`,
   });
@@ -54,7 +54,7 @@ function CavBadge({ level, size }) {
       aria-hidden="true"
       sx={{
         width: size, height: size, flexShrink: 0, borderRadius: '50%', bgcolor: cav[level],
-        color: cavText[level], fontSize: 12, fontWeight: 700,
+        color: cavText[level], fontSize: 12, fontWeight: 700, border: `1px solid ${cavText[level]}`,
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
       }}
     >
@@ -215,7 +215,7 @@ export default function LandingPage() {
         <StatCard label="Structures on map" value={summary.structures} />
         <StatCard label="Circuits" value={summary.circuits} />
         <StatCard label="Regions" value={summary.regions} />
-        <StatCard label="Worst CAV D or E" value={summary.critical} />
+        <StatCard label="Worst CAV D or E" value={summary.critical} glow />
       </Box>
 
 
@@ -279,20 +279,20 @@ export default function LandingPage() {
                 data-record-id={r.id}
                 sx={{
                   position: 'relative', display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 1.5, rowGap: 0.5, px: 2, py: 1.25,
-                  borderBottom: `1px solid ${tint.mid}`, bgcolor: r.id === selectedId ? wash.tide : 'transparent',
-                  boxShadow: r.id === selectedId ? `inset 4px 0 0 ${brand.sea}` : 'none', transition: 'background-color .15s',
-                  '&:hover': { bgcolor: r.id === selectedId ? wash.tide : tint.light }, '&:last-of-type': { borderBottom: 0 },
+                  borderBottom: `1px solid ${border.default}`, bgcolor: r.id === selectedId ? wash.tide : 'transparent',
+                  boxShadow: r.id === selectedId ? `inset 3px 0 0 ${accent.sky}` : 'none', transition: 'background-color .15s',
+                  '&:hover': { bgcolor: r.id === selectedId ? wash.tide : bg.hover }, '&:last-of-type': { borderBottom: 0 },
                 }}
               >
                 <CavBadge level={r.worstCav} size={24} />
                 <Box sx={{ flex: '1 1 120px', minWidth: 0 }}>
-                  <Typography sx={{ fontWeight: 700, fontSize: 14 }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: 14, fontFamily: telemetryFont }}>
                     Structure {r.structure}
                     <Box component="span" sx={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
                       , worst CAV {r.worstCav}
                     </Box>
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" color="text.secondary" sx={{ fontFamily: telemetryFont, fontSize: 12 }}>
                     {r.circuit} · {r.gps.lat.toFixed(4)}, {r.gps.lng.toFixed(4)}
                   </Typography>
                 </Box>

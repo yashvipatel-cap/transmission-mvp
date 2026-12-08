@@ -3,12 +3,12 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
-import { brand } from '../colors';
+import { accent, bg, border, telemetryFont } from '../colors';
 
 const photoCtx = require.context('../assets/photos', false, /\.jpg$/);
 const photoUrl = (file) => photoCtx(`./${file}`);
 
-const shades = [brand.spruce, brand.sea, brand.arbutus, brand.hemlock, '#8A6116', '#6B4FA1'];
+const shades = [accent.cyan, accent.sky, '#F59E0B', accent.emerald, '#FBBF24', '#A78BFA'];
 
 // Transform model: the image is rendered inside a layer scaled from its
 // "fit" size. scale 1 = fit. tx/ty are in px.
@@ -153,7 +153,7 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
         <Button size="small" variant="outlined" onClick={() => zoomAtCenter(view.scale - 0.25)} disabled={view.scale <= 1} sx={{ minWidth: 40 }}>
           <RemoveIcon fontSize="small" />
         </Button>
-        <Button size="small" variant="outlined" sx={{ minWidth: 64 }} onClick={fit}>{pct}%</Button>
+        <Button size="small" variant="outlined" sx={{ minWidth: 64, fontFamily: telemetryFont }} onClick={fit}>{pct}%</Button>
         <Button size="small" variant="outlined" onClick={() => zoomAtCenter(view.scale + 0.25)} sx={{ minWidth: 40 }}>
           <AddIcon fontSize="small" />
         </Button>
@@ -169,7 +169,8 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
         onMouseLeave={endDrag}
         onWheel={onWheel}
         sx={{
-          bgcolor: '#1A1817',
+          bgcolor: bg.stage,
+          border: `1px solid ${border.default}`,
           borderRadius: 1.5,
           mt: 2,
           height: 440,
@@ -180,6 +181,30 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
           '&:fullscreen': { height: '100%' },
         }}
       >
+        {/* technical corner brackets */}
+        {[[0, 0], ['auto', 0], [0, 'auto'], ['auto', 'auto']].map(([l, r], i) => (
+          <Box
+            key={i}
+            aria-hidden="true"
+            sx={{
+              position: 'absolute', width: 22, height: 22, zIndex: 3, pointerEvents: 'none',
+              top: i < 2 ? 8 : 'auto', bottom: i < 2 ? 'auto' : 8, left: i % 2 === 0 ? 8 : 'auto', right: i % 2 === 0 ? 'auto' : 8,
+              borderTop: i < 2 ? `2px solid ${accent.sky}66` : 'none',
+              borderBottom: i < 2 ? 'none' : `2px solid ${accent.sky}66`,
+              borderLeft: i % 2 === 0 ? `2px solid ${accent.sky}66` : 'none',
+              borderRight: i % 2 === 0 ? 'none' : `2px solid ${accent.sky}66`,
+            }}
+          />
+        ))}
+        <Box
+          sx={{
+            position: 'absolute', left: 12, bottom: 10, zIndex: 3, pointerEvents: 'none',
+            fontFamily: telemetryFont, fontSize: 11, letterSpacing: '0.04em', color: '#F1F5F9',
+            bgcolor: 'rgba(6,9,16,0.7)', px: 1, py: 0.5, borderRadius: 0.75,
+          }}
+        >
+          {IMG_W} × {IMG_H} px · {pct}%
+        </Box>
         <Box
           sx={{
             position: 'absolute',
@@ -206,7 +231,7 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
             {detections.map((det, i) => {
               const c = shades[i % shades.length];
               const sel = det.id === selectedId;
-              const stroke = sel ? brand.arbutus : c;
+              const stroke = sel ? accent.sky : c;
               const pts = det.points.map((p) => p.join(',')).join(' ');
               const cx = det.points.reduce((a, p) => a + p[0], 0) / det.points.length;
               const cy = det.points.reduce((a, p) => a + p[1], 0) / det.points.length;
@@ -214,12 +239,12 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
                 <g key={det.id} onClick={(e) => { e.stopPropagation(); if (!drawMode) handleSelect(det); }} style={{ cursor: drawMode ? 'crosshair' : 'pointer' }}>
                   <polygon
                     points={pts}
-                    fill={sel ? 'rgba(250,70,22,0.12)' : 'rgba(5,161,198,0.10)'}
+                    fill={sel ? 'rgba(56,189,248,0.14)' : 'rgba(5,161,198,0.10)'}
                     stroke={stroke}
                     strokeWidth={sel ? 10 : 6}
                     strokeLinejoin="round"
                   />
-                  <circle cx={cx} cy={cy} r={34} fill={sel ? brand.arbutus : c} />
+                  <circle cx={cx} cy={cy} r={34} fill={sel ? accent.sky : c} />
                   <text x={cx} y={cy + 12} textAnchor="middle" fill="#fff" fontSize={34} fontWeight={700} fontFamily="Arial">
                     {det.id}
                   </text>
@@ -231,18 +256,18 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
               const cx = (x1 + x2) / 2;
               const cy = (y1 + y2) / 2;
               const sel = b.id === selectedId;
-              const c = brand.grass;
+              const c = accent.emerald;
               return (
                 <g key={b.id} onClick={(e) => { e.stopPropagation(); if (!drawMode) onSelect(b.id); }} style={{ cursor: 'pointer' }}>
                   <polygon
                     points={`${x1},${y1} ${x2},${y1} ${x2},${y2} ${x1},${y2}`}
-                    fill={sel ? 'rgba(72,167,57,0.15)' : 'rgba(72,167,57,0.08)'}
-                    stroke={sel ? brand.arbutus : c}
+                    fill={sel ? 'rgba(56,189,248,0.14)' : 'rgba(16,185,129,0.10)'}
+                    stroke={sel ? accent.sky : c}
                     strokeWidth={sel ? 9 : 6}
                     strokeDasharray="26 14"
                     strokeLinejoin="round"
                   />
-                  <circle cx={cx} cy={cy} r={40} fill={sel ? brand.arbutus : c} />
+                  <circle cx={cx} cy={cy} r={40} fill={sel ? accent.sky : c} />
                   <text x={cx} y={cy + 11} textAnchor="middle" fill="#fff" fontSize={30} fontWeight={700} fontFamily="Arial">
                     {b.shortId}
                   </text>
@@ -264,8 +289,8 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
               top: Math.min(draft.y1, draft.y2),
               width: Math.abs(draft.x2 - draft.x1),
               height: Math.abs(draft.y2 - draft.y1),
-              border: `2px dashed ${brand.grass}`,
-              bgcolor: 'rgba(72,167,57,0.12)',
+              border: `2px dashed ${accent.emerald}`,
+              bgcolor: 'rgba(16,185,129,0.12)',
               pointerEvents: 'none',
               zIndex: 2,
             }}

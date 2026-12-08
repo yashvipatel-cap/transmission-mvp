@@ -1,4 +1,4 @@
-// Brand palette from SKILL.md
+// BC Hydro brand palette (kept for logo-adjacent accents)
 export const brand = {
   sea: '#05A1C6',
   ice: '#FFFFFF',
@@ -15,30 +15,57 @@ export const brand = {
   quartz: '#FCD299',
 };
 
-// Neutral tints of Sand used for page, panel and placeholder backgrounds
-export const tint = { page: '#F8F7F5', light: '#F4F2EF', mid: '#E9E5E0' };
-
-// Tints of Tide / Spruce for hover, selected and header surfaces
-export const wash = { tide: '#EAF7FA', spruce: '#E5EEF2', spruceDark: '#003B52' };
-
-// Page background: Tide wash at the top fading to the Sand page tone, with faint Sea and Moss glows
-export const pageBackground = [
-  'radial-gradient(900px 420px at 100% 0%, rgba(5, 161, 198, 0.16), transparent 70%)',
-  'radial-gradient(800px 480px at 0% 100%, rgba(188, 209, 155, 0.38), transparent 70%)',
-  'linear-gradient(180deg, #DDF1F6 0, #EEF6F6 260px, #F8F7F5 560px)',
-].join(', ');
-
-// Soft elevation shared by every panel
-export const shadow = '0 1px 2px rgba(62, 57, 53, 0.06), 0 2px 8px rgba(62, 57, 53, 0.04)';
-
-// CAV condition levels: A = no defect (best) .. E = immediate fix (worst)
-export const cav = {
-  A: '#48A739',
-  B: '#BCD19B',
-  C: '#FCD299',
-  D: '#E8927C',
-  E: '#FA4616',
+// AI telemetry surface hierarchy (dark-first)
+export const bg = {
+  canvas: '#090D16',      // app background — deep obsidian
+  panel: '#0F1623',       // sidebar, tables, primary panels
+  card: '#151E2E',        // elevated cards (KPI, finding cards, rows)
+  hover: '#1B263B',       // hover / active card state
+  stage: '#060910',       // image viewer canvas frame
 };
 
-// Readable text colour on each CAV fill: Granite everywhere except E (white on Arbutus)
-export const cavText = { A: brand.granite, B: brand.granite, C: brand.granite, D: brand.granite, E: '#fff' };
+export const border = {
+  default: 'rgba(148, 163, 184, 0.14)',
+  strong: 'rgba(148, 163, 184, 0.28)',
+  cyan: 'rgba(56, 189, 248, 0.45)',
+};
+
+export const accent = {
+  cyan: '#06B6D4',
+  sky: '#38BDF8',
+  cyanSoft: 'rgba(6, 182, 212, 0.14)',
+  emerald: '#10B981',
+  emeraldSoft: 'rgba(16, 185, 129, 0.16)',
+  crimson: '#EF4444',
+  crimsonSoft: 'rgba(239, 68, 68, 0.16)',
+};
+
+export const telemetryFont = '"JetBrains Mono", "SFMono-Regular", Consolas, monospace';
+export const numeric = { fontVariantNumeric: 'tabular-nums' };
+
+// Neutral surface tones — mapped to the dark palette
+export const tint = { page: bg.canvas, light: bg.card, mid: border.default };
+
+// Selected / wash surfaces — dark tints of the cyan accent
+export const wash = { tide: 'rgba(56, 189, 248, 0.10)', spruce: 'rgba(6, 182, 212, 0.14)', spruceDark: '#0E7490' };
+
+// App background canvas with faint cyan / emerald telemetry glows
+export const pageBackground = [
+  'radial-gradient(900px 420px at 100% 0%, rgba(6, 182, 212, 0.10), transparent 70%)',
+  'radial-gradient(800px 480px at 0% 100%, rgba(16, 185, 129, 0.07), transparent 70%)',
+  `linear-gradient(180deg, #0B1220 0, ${bg.canvas} 560px)`,
+].join(', ');
+
+// Soft elevation: top-edge highlight on elevated cards
+export const shadow = 'inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.4)';
+
+// CAV condition levels (dark-mode badges): A = no defect (best) .. E = immediate fix (worst)
+export const cav = {
+  A: 'rgba(16, 185, 129, 0.16)',
+  B: 'rgba(132, 204, 22, 0.16)',
+  C: 'rgba(245, 158, 11, 0.16)',
+  D: 'rgba(249, 115, 22, 0.16)',
+  E: 'rgba(239, 68, 68, 0.16)',
+};
+export const cavText = { A: '#10B981', B: '#84CC16', C: '#F59E0B', D: '#F97316', E: '#EF4444' };
+export const cavBorder = { A: accent.emerald, B: '#84CC16', C: '#F59E0B', D: '#F97316', E: '#EF4444' };

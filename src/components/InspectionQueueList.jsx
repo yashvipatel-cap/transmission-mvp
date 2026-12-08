@@ -15,7 +15,7 @@ import Typography from '@mui/material/Typography';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import { cav, cavText, tint } from '../colors';
+import { border, cav, cavBorder, cavText, telemetryFont } from '../colors';
 import Surface from './Surface';
 import { useQueueFilters } from './QueueFilters';
 import { queueData, detailsData } from '../data/insulator-data';
@@ -40,7 +40,7 @@ function CavChip({ level }) {
     <Chip
       label={`CAV ${level}`}
       size="small"
-      sx={{ bgcolor: cav[level], color: cavText[level], fontWeight: 700, borderRadius: 1 }}
+      sx={{ bgcolor: cav[level], color: cavText[level], border: `1px solid ${cavBorder[level]}`, fontWeight: 700, borderRadius: 1 }}
     />
   );
 }
@@ -92,7 +92,7 @@ export default function InspectionQueueList({ filters: externalFilters }) {
 
   return (
     <>
-      <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ mt: 4, borderBottom: `1px solid ${tint.mid}` }}>
+      <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ mt: 4, borderBottom: `1px solid ${border.default}` }}>
         <Tab label={`Awaiting review (${stats.awaitingReview})`} />
         <Tab label={`All records (${stats.totalRecords})`} />
         <Tab label={`Reviewed (${stats.reviewedTotal})`} />
@@ -121,8 +121,8 @@ export default function InspectionQueueList({ filters: externalFilters }) {
               pageRows.map((r) => (
                 <TableRow key={r.id} hover onClick={() => navigate(`/inspections/${r.id}`)} sx={{ cursor: 'pointer', '& td': { py: 1.5 } }}>
                   <TableCell>
-                    <Typography sx={{ fontWeight: 700, fontSize: 14, color: 'primary.main' }}>{r.structure} / {r.circuit}</Typography>
-                    <Typography variant="body2" color="text.secondary">{r.id} · {r.defectCount} detections</Typography>
+                    <Typography sx={{ fontWeight: 700, fontSize: 14, color: 'primary.main', fontFamily: telemetryFont }}>{r.structure} / {r.circuit}</Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ fontFamily: telemetryFont, fontSize: 12 }}>{r.id} · {r.defectCount} detections</Typography>
                   </TableCell>
                   <TableCell>{r.unit}</TableCell>
                   <TableCell>{r.circuit}</TableCell>
@@ -143,8 +143,8 @@ export default function InspectionQueueList({ filters: externalFilters }) {
               pageRows.map((p) => (
                 <TableRow key={p.key} hover onClick={() => navigate(`/inspections/${p.record.id}`)} sx={{ cursor: 'pointer', '& td': { py: 1.5 } }}>
                   <TableCell>
-                    <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{p.file}</Typography>
-                    <Typography variant="body2" color="text.secondary">Image {p.imgIndex} of {p.imgTotal} · {p.record.id}</Typography>
+                    <Typography sx={{ fontWeight: 700, fontSize: 13, fontFamily: telemetryFont }}>{p.file}</Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ fontFamily: telemetryFont, fontSize: 12 }}>Image {p.imgIndex} of {p.imgTotal} · {p.record.id}</Typography>
                   </TableCell>
                   <TableCell>{p.record.structure} / {p.record.circuit}</TableCell>
                   <TableCell>{p.record.region}</TableCell>
