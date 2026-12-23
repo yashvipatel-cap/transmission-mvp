@@ -7,7 +7,9 @@
     "detections": [
       { "id": "01", "label": "Insulator", "score": 0.951, "conditionId": "healthy", "points": [[781.1,1146.9],[780.2,988.6],[709.7,989],[710.6,1147.3]] },
       { "id": "02", "label": "Insulator", "score": 0.939, "conditionId": "minor_rust", "points": [[1569.2,1451.7],[1563.2,1294.2],[1491.7,1296.9],[1497.6,1454.4]] },
-      { "id": "03", "label": "Insulator", "score": 0.935, "conditionId": "surface_damage", "points": [[639.5,1485.4],[677.3,1335.4],[610.3,1318.5],[572.5,1468.5]] }
+      { "id": "03", "label": "Insulator", "score": 0.935, "conditionId": "surface_damage", "points": [[639.5,1485.4],[677.3,1335.4],[610.3,1318.5],[572.5,1468.5]] },
+      { "id": "04", "label": "Crossarm", "score": 0.667, "conditionId": "xa_weathering", "points": [[1562.4,1243.6],[1579.5,1182.8],[710.4,938.7],[693.3,999.5]] },
+      { "id": "05", "label": "Crossarm", "score": 0.537, "conditionId": "xa_hardware", "points": [[1552.6,1268.9],[1548.6,1212.7],[537.1,1285.8],[541.1,1342]] }
     ]
   }
 ]

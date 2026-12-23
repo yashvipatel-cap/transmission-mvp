@@ -1,0 +1,16 @@
+{
+  "source": "Placeholder crossarm condition catalog for demonstration. No crossarm CAV standard is in the repo (only Insulator_cav.pdf); replace with the approved crossarm CAV table.",
+  "notes": [
+    "CAV is assigned by condition post-processing, not by model confidence.",
+    "Condition names and CAV grades below are illustrative mock values, not taken from a maintenance standard."
+  ],
+  "conditions": [
+    { "id": "xa_healthy", "condition": "Healthy / no defect", "cav": "A", "origin": "Project baseline" },
+    { "id": "xa_weathering", "condition": "Surface weathering / minor checking", "cav": "B", "origin": "Mock" },
+    { "id": "xa_hardware", "condition": "Loose or missing brace / hardware", "cav": "C", "origin": "Mock" },
+    { "id": "xa_woodpecker", "condition": "Woodpecker or insect damage", "cav": "C", "origin": "Mock" },
+    { "id": "xa_split", "condition": "Cracked or split crossarm", "cav": "D", "origin": "Mock" },
+    { "id": "xa_rot", "condition": "Rot / decay at bolt holes", "cav": "D", "origin": "Mock" },
+    { "id": "xa_broken", "condition": "Broken or failed crossarm", "cav": "E", "origin": "Mock" }
+  ]
+}

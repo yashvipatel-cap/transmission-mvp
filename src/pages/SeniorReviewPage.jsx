@@ -2,12 +2,10 @@ import { useMemo, useState } from 'react';
 import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import MuiTooltip from '@mui/material/Tooltip';
 import Divider from '@mui/material/Divider';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import HelpOutlineIcon from '@mui/icons-material/HelpOutlined';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
@@ -15,12 +13,12 @@ import L from 'leaflet';
 import LeafletMap, { esc } from '../components/LeafletMap';
 import MapDialog, { FIRE_STATUS } from '../components/MapDialog';
 import InspectionImageViewer from '../components/InspectionImageViewer';
-import { accent, bg, border, cav, cavBorder, cavText, riskLevel, telemetryFont } from '../colors';
+import { accent, bg, border, cav, cavBorder, cavText, telemetryFont } from '../colors';
 import PageHeader from '../components/PageHeader';
 import Surface from '../components/Surface';
 import ExportButton from '../components/ExportButton';
 import { detailsData, queueData } from '../data/insulator-data';
-import { FEEDBACK_OPTIONS } from './InspectionReviewPage';
+import { FEEDBACK_OPTIONS, labelName } from './InspectionReviewPage';
 
 const photoCtx = require.context('../assets/photos', false, /\.jpg$/);
 
@@ -303,7 +301,7 @@ export default function SeniorReviewPage() {
                     >
                       <Typography color="text.secondary" sx={{ fontWeight: 700, fontSize: 13, fontFamily: telemetryFont }}>{det.id}</Typography>
                       <Box sx={{ flex: 1, minWidth: 0 }}>
-                        <Typography sx={{ fontWeight: 700, fontSize: 14 }}>Insulator</Typography>
+                        <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{labelName(det.label)}</Typography>
                         <Box component="ul" sx={{ m: 0, mt: 0.75, pl: 2, fontSize: 13, lineHeight: 1.7 }}>
                           <li>
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
@@ -318,43 +316,6 @@ export default function SeniorReviewPage() {
                           <li>
                             <b>CAV score:</b>{' '}
                             <Box component="span" sx={{ bgcolor: cav[det.cav], color: cavText[det.cav], border: `1px solid ${cavBorder[det.cav]}`, px: 0.75, borderRadius: 0.5, fontWeight: 700, fontSize: 12 }}>{det.cav}</Box>
-                          </li>
-                          <li>
-                            <b>Risk score:</b>{' '}
-                            <MuiTooltip
-                              arrow
-                              title={
-                                <Box sx={{ fontSize: 12 }}>
-                                  <Box sx={{ fontWeight: 700, mb: 0.75 }}>How the risk score is calculated</Box>
-                                  <Box component="table" sx={{ borderCollapse: 'collapse', fontSize: 12, '& td': { py: 0.25, pr: 1.5 } }}>
-                                    <tbody>
-                                      <tr><td>Condition (CAVR)</td><td align="right">{det.risk.cavr}</td></tr>
-                                      <tr><td>Attribute adjustment (AR)</td><td align="right">{det.risk.ar >= 0 ? `+${det.risk.ar}` : det.risk.ar}</td></tr>
-                                      <tr><td>Fire risk (FR)</td><td align="right">{det.risk.fr} × 0.5 = +{det.risk.fr * 0.5}</td></tr>
-                                      <tr><td>Safety exposure (PR)</td><td align="right">{det.risk.pr} × 0.5 = +{det.risk.pr * 0.5}</td></tr>
-                                    </tbody>
-                                    <tfoot>
-                                      <tr>
-                                        <td colSpan={2}><hr style={{ border: 'none', borderTop: '1px solid rgba(148,163,184,0.35)', margin: '4px 0' }} /></td>
-                                      </tr>
-                                      <tr>
-                                        <td><b>Total</b></td>
-                                        <td align="right"><b>{det.risk.score} → {det.risk.level} {riskLevel[det.risk.level].name}</b></td>
-                                      </tr>
-                                    </tfoot>
-                                  </Box>
-                                </Box>
-                              }
-                              slotProps={{ tooltip: { sx: { maxWidth: 340 } } }}
-                            >
-                              <HelpOutlineIcon sx={{ fontSize: 14, color: 'text.secondary', cursor: 'help', verticalAlign: 'text-bottom' }} />
-                            </MuiTooltip>{' '}
-                            <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75 }}>
-                              <Box component="span" sx={{ fontFamily: telemetryFont, fontSize: 12 }}>{det.risk.score}</Box>
-                              <Box component="span" sx={{ bgcolor: riskLevel[det.risk.level].bg, color: riskLevel[det.risk.level].text, px: 0.75, borderRadius: 0.5, fontWeight: 700, fontSize: 12 }}>
-                                {det.risk.level} {riskLevel[det.risk.level].name}
-                              </Box>
-                            </Box>
                           </li>
                         </Box>
                       </Box>
@@ -413,7 +374,7 @@ export default function SeniorReviewPage() {
               <ExportButton
                 label="Export adjudication"
                 tooltip={
-                  'Planned: downloads the adjudication record as CSV — finding id, AI score %, condition, CAV, risk score + level, ' +
+                  'Planned: downloads the adjudication record as CSV — finding id, AI score %, condition, CAV, ' +
                   'inspector rejection reason and note, and the uphold/overturn decision. Not wired yet.'
                 }
               />

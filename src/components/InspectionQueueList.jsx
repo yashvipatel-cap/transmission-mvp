@@ -14,7 +14,7 @@ import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import { accent, border, cav, cavBorder, cavText, riskLevel, telemetryFont } from '../colors';
+import { accent, border, cav, cavBorder, cavText, telemetryFont } from '../colors';
 import Surface from './Surface';
 import ExportButton from './ExportButton';
 import { useQueueFilters } from './QueueFilters';
@@ -33,13 +33,12 @@ const SORTERS = {
   inspectionType: (r) => r.inspectionType,
   source: (r) => r.source,
   worstCav: (r) => CAV_RANK[r.worstCav],
-  risk: (r) => r.risk?.score ?? -1,
   status: (r) => r.status,
 };
 const HEAD = [
   ['structure', 'Structure / circuit'], ['unit', 'Unit'], ['circuit', 'Circuit'],
   ['captured', 'Inspected'], ['workDue', 'Work due'], ['inspectionType', 'Inspection type'],
-  ['source', 'Source'], ['worstCav', 'Worst CAV'], ['risk', 'Worst risk'], ['status', 'Status'], [null, ''],
+  ['source', 'Source'], ['worstCav', 'Worst CAV'],['status', 'Status'], [null, ''],
 ];
 
 const TABS = [
@@ -68,18 +67,6 @@ function CavChip({ level }) {
   );
 }
 
-function RiskChip({ risk }) {
-  if (!risk) return null;
-  return (
-    <Chip
-      label={`${risk.score} · ${risk.level}`}
-      size="small"
-      title={`${risk.level} ${riskLevel[risk.level].name} — ${riskLevel[risk.level].action}`}
-      sx={{ bgcolor: riskLevel[risk.level].bg, color: riskLevel[risk.level].text, fontWeight: 700, borderRadius: 1, fontFamily: telemetryFont, fontSize: 12 }}
-    />
-  );
-}
-
 // Inspection queue tabs, filters, table and pagination. Shared by the landing page and the inspection queue page.
 // Pass `filters` (from useQueueFilters) when the parent renders the filter bar itself; otherwise the list owns its filters.
 export default function InspectionQueueList({ filters: externalFilters }) {
@@ -89,9 +76,9 @@ export default function InspectionQueueList({ filters: externalFilters }) {
   const [sort, setSort] = useState({ key: null, dir: 'asc' });
   const ownFilters = useQueueFilters();
   const filters = externalFilters || ownFilters;
-  const { search, circuit, source, cav, risk, status, filtered } = filters;
+  const { search, circuit, source, cav, status, filtered } = filters;
 
-  useEffect(() => { setPage(1); }, [search, circuit, source, cav, risk, status]);
+  useEffect(() => { setPage(1); }, [search, circuit, source, cav, status]);
 
   const toggleSort = (key) =>
     setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'asc' }));
@@ -124,7 +111,7 @@ export default function InspectionQueueList({ filters: externalFilters }) {
           label="Export CSV"
           tooltip={
             'Planned: downloads the current table view as CSV — this tab, filters, and sort order applied. ' +
-            'Columns: structure, unit, circuit, inspected, work due, inspection type, source, worst CAV, worst risk, status. ' +
+            'Columns: structure, unit, circuit, inspected, work due, inspection type, source, worst CAV, status.' +
             'Not wired yet — export would be server-side in production.'
           }
         />
@@ -161,7 +148,6 @@ export default function InspectionQueueList({ filters: externalFilters }) {
                   <TableCell>{r.inspectionType}</TableCell>
                   <TableCell>{r.source}</TableCell>
                   <TableCell><CavChip level={r.worstCav} /></TableCell>
-                  <TableCell><RiskChip risk={r.risk} /></TableCell>
                   <TableCell sx={{ minWidth: 150 }}>
                     {r.status === 'Escalated review' ? (
                       <Chip size="small" label="Escalated review" sx={{ bgcolor: accent.crimsonSoft, color: accent.crimson, border: `1px solid color-mix(in srgb, ${accent.crimson} 45%, transparent)`, fontWeight: 700, fontSize: 12 }} />

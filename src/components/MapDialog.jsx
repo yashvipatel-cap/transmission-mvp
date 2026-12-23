@@ -8,7 +8,7 @@ import Button from '@mui/material/Button';
 import CloseIcon from '@mui/icons-material/Close';
 import L from 'leaflet';
 import LeafletMap, { esc } from './LeafletMap';
-import { accent, bg, border, cav, cavBorder, cavText, riskLevel, telemetryFont } from '../colors';
+import { accent, bg, border, cav, cavBorder, cavText, telemetryFont } from '../colors';
 
 const shades = [accent.cyan, '#F59E0B', accent.emerald];
 
@@ -157,15 +157,6 @@ export default function MapDialog({ open, onClose, inspection, detections = [] }
                 <Box component="b" sx={{ color: cavText[d.cav], bgcolor: cav[d.cav], border: `1px solid ${cavBorder[d.cav]}`, px: 0.6, borderRadius: 0.5 }}>CAV {d.cav}</Box>
                 {' '}· {inspection.structure}
               </Typography>
-              {d.risk && (
-                <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75, display: 'flex', alignItems: 'center', gap: 0.75 }}>
-                  Risk score
-                  <Box component="span" sx={{ fontFamily: telemetryFont, fontSize: 12 }}>{d.risk.score}</Box>
-                  <Box component="span" title={riskLevel[d.risk.level].action} sx={{ bgcolor: riskLevel[d.risk.level].bg, color: riskLevel[d.risk.level].text, px: 0.6, borderRadius: 0.5, fontWeight: 700, fontSize: 12 }}>
-                    {d.risk.level}
-                  </Box>
-                </Typography>
-              )}
             </Box>
           ))}
           <Typography variant="body2" color="text.secondary">AI detections require inspector validation.</Typography>

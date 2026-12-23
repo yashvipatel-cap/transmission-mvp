@@ -5,7 +5,7 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import L from 'leaflet';
 import LeafletMap, { esc } from '../components/LeafletMap';
-import { accent, bg, border, riskLevel, telemetryFont, wash } from '../colors';
+import { accent, bg, border, cav, cavBorder, cavText, telemetryFont, wash } from '../colors';
 import PageHeader from '../components/PageHeader';
 import StatCard from '../components/StatCard';
 import Surface from '../components/Surface';
@@ -14,22 +14,21 @@ import QueueFilters, { useQueueFilters } from '../components/QueueFilters';
 import { queueData } from '../data/insulator-data';
 
 const { records } = queueData;
-const RISK_LEVELS = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6'];
+const CAV_LEVELS = ['A', 'B', 'C', 'D', 'E'];
 const MAP_HEIGHT = { xs: 360, md: 560 };
 const CLUSTER_RADIUS_PX = 60;
 const CLUSTER_OFF_ZOOM = 15; // at this zoom every structure is shown on its own
 
-// Risk level inside each pin so the severity is never conveyed by colour alone.
-function pinIcon(risk, selected) {
+// Worst CAV letter inside each pin so the severity is never conveyed by colour alone.
+function pinIcon(level, selected) {
   const size = selected ? 38 : 32;
-  const meta = riskLevel[risk.level];
   return L.divIcon({
     className: '',
     iconSize: [0, 0],
     html: `<div style="transform:translate(-50%,-50%);width:${size}px;height:${size}px;border-radius:50%;
-      background:${meta.bg};color:${meta.text};border:${selected ? 3 : 2}px solid ${selected ? accent.sky : '#fff'};
+      background:${cav[level]};color:${cavText[level]};border:${selected ? 3 : 2}px solid ${selected ? accent.sky : cavBorder[level]};
       box-shadow:${selected ? `0 0 0 4px ${accent.cyanSoft},0 0 14px ${accent.cyanSoft}` : '0 1px 4px rgba(0,0,0,.5)'};display:flex;align-items:center;justify-content:center;
-      font:700 11px 'JetBrains Mono',Arial,sans-serif">${risk.level}</div>`,
+      font:700 13px 'JetBrains Mono',Arial,sans-serif">${level}</div>`,
   });
 }
 
@@ -48,20 +47,19 @@ function clusterIcon(count) {
 
 const allBounds = L.latLngBounds(records.map((r) => [r.gps.lat, r.gps.lng])).pad(0.1);
 
-function RiskBadge({ level, size, label }) {
-  const meta = riskLevel[level];
+function CavBadge({ level, size }) {
   return (
     <Box
       component="span"
       aria-hidden="true"
-      title={`${level} ${meta.name}`}
+      title={`CAV ${level}`}
       sx={{
-        width: label ? 'auto' : size, height: size, px: label ? 0.8 : 0, flexShrink: 0, borderRadius: label ? 1 : '50%', bgcolor: meta.bg,
-        color: meta.text, fontSize: label ? 11 : 10, fontWeight: 700, fontFamily: telemetryFont,
+        width: size, height: size, flexShrink: 0, borderRadius: '50%', bgcolor: cav[level],
+        color: cavText[level], border: `1px solid ${cavBorder[level]}`, fontSize: 11, fontWeight: 700, fontFamily: telemetryFont,
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
       }}
     >
-      {label || level}
+      {level}
     </Box>
   );
 }
@@ -136,9 +134,9 @@ export default function LandingPage() {
         if (g.items.length === 1) {
           const r = g.items[0];
           const marker = L.marker([r.gps.lat, r.gps.lng], {
-            icon: pinIcon(r.risk, r.id === highlighted),
-            title: `Structure ${r.structure}, circuit ${r.circuit}, risk score ${r.risk.score} (${r.risk.level} ${riskLevel[r.risk.level].name})`,
-            alt: `Structure ${r.structure}, risk ${r.risk.level}`,
+            icon: pinIcon(r.worstCav, r.id === highlighted),
+            title: `Structure ${r.structure}, circuit ${r.circuit}, worst CAV ${r.worstCav}`,
+            alt: `Structure ${r.structure}, CAV ${r.worstCav}`,
             zIndexOffset: r.id === highlighted ? 1000 : 0,
           });
           marker.bindTooltip(esc(r.structure), { direction: 'top', offset: [0, -16] });
@@ -175,7 +173,7 @@ export default function LandingPage() {
         records.forEach((r) => {
           const marker = pins.get(r.id);
           if (marker) {
-            marker.setIcon(pinIcon(r.risk, r.id === id));
+            marker.setIcon(pinIcon(r.worstCav, r.id === id));
             marker.setZIndexOffset(r.id === id ? 1000 : 0);
           }
         });
@@ -211,7 +209,7 @@ export default function LandingPage() {
       <PageHeader
         tag={false}
         title="Transmission network overview"
-        subtitle="Every inspected structure, plotted at its image GPS location. Numbered circles group nearby structures; select one to zoom in. Individual pins show the defect risk level (80.10-04-05) found at that structure."
+        subtitle="Every inspected structure, plotted at its image GPS location. Numbered circles group nearby structures; select one to zoom in. Individual pins show the worst condition assessment value (CAV) found at that structure."
       />
 
       <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', mb: 3 }}>
@@ -249,11 +247,11 @@ export default function LandingPage() {
           </Surface>
 
           <Box sx={{ display: 'flex', gap: 2.5, mt: 2, flexWrap: 'wrap' }} aria-label="Map legend" role="group">
-            {RISK_LEVELS.map((l) => (
+            {CAV_LEVELS.map((l) => (
               <Box key={l} sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-                <RiskBadge level={l} size={22} />
+                <CavBadge level={l} size={22} />
                 <Typography variant="body2" color="text.secondary">
-                  {riskLevel[l].name}{l === 'L1' ? ' (immediate)' : l === 'L6' ? ' (monitor)' : ''}
+                  CAV {l}{l === 'A' ? ' (best)' : l === 'E' ? ' (worst)' : ''}
                 </Typography>
               </Box>
             ))}
@@ -287,24 +285,17 @@ export default function LandingPage() {
                   '&:hover': { bgcolor: r.id === selectedId ? wash.tide : bg.hover }, '&:last-of-type': { borderBottom: 0 },
                 }}
               >
-                <RiskBadge level={r.risk.level} size={24} />
+                <CavBadge level={r.worstCav} size={24} />
                 <Box sx={{ flex: '1 1 120px', minWidth: 0 }}>
                   <Typography sx={{ fontWeight: 700, fontSize: 14, fontFamily: telemetryFont }}>
                     Structure {r.structure}
                     <Box component="span" sx={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
-                      , risk score {r.risk.score} ({r.risk.level} {riskLevel[r.risk.level].name})
+                      , worst CAV {r.worstCav}
                     </Box>
                   </Typography>
                   <Typography variant="body2" color="text.secondary" sx={{ fontFamily: telemetryFont, fontSize: 12 }}>
                     {r.circuit} · {r.gps.lat.toFixed(4)}, {r.gps.lng.toFixed(4)}
                   </Typography>
-                </Box>
-                <Box
-                  component="span"
-                  title={`${r.risk.level} ${riskLevel[r.risk.level].name} — ${riskLevel[r.risk.level].action}`}
-                  sx={{ fontFamily: telemetryFont, fontSize: 12, fontWeight: 700, color: 'text.secondary', flexShrink: 0 }}
-                >
-                  {r.risk.score}
                 </Box>
                 <Button size="small" onClick={() => showOnMap(r.id)} aria-label={`Show structure ${r.structure} on map`}>
                   Show

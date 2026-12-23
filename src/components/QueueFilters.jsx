@@ -12,7 +12,6 @@ export function useQueueFilters() {
   const [circuit, setCircuit] = useState('All');
   const [source, setSource] = useState('All');
   const [cav, setCav] = useState('All');
-  const [risk, setRisk] = useState('All');
   const [status, setStatus] = useState('All');
 
   const circuits = useMemo(() => [...new Set(queueData.records.map((r) => r.circuit))], []);
@@ -28,28 +27,27 @@ export function useQueueFilters() {
       (circuit === 'All' || r.circuit === circuit) &&
       (source === 'All' || r.source === source) &&
       (cav === 'All' || r.worstCav === cav) &&
-      (risk === 'All' || r.risk?.level === risk) &&
       (status === 'All' || r.status === status)
     );
   };
 
   const filtered = useMemo(
     () => queueData.records.filter(matches),
-    [search, circuit, source, cav, risk, status] // eslint-disable-line react-hooks/exhaustive-deps
+    [search, circuit, source, cav, status] // eslint-disable-line react-hooks/exhaustive-deps
   );
 
-  const reset = () => { setSearch(''); setCircuit('All'); setSource('All'); setCav('All'); setRisk('All'); setStatus('All'); };
+  const reset = () => { setSearch(''); setCircuit('All'); setSource('All'); setCav('All'); setStatus('All'); };
 
   return {
     search, setSearch, circuit, setCircuit, source, setSource,
-    cav, setCav, risk, setRisk, status, setStatus,
+    cav, setCav, status, setStatus,
     circuits, sources, statuses, filtered, reset,
   };
 }
 
 // The filter bar. `leading` renders extra controls (e.g. the By asset / By photo toggle) before the search box.
 export default function QueueFilters({ filters, onChange, leading, sx }) {
-  const { search, setSearch, circuit, setCircuit, source, setSource, cav, setCav, risk, setRisk, status, setStatus, circuits, sources, statuses, reset } = filters;
+  const { search, setSearch, circuit, setCircuit, source, setSource, cav, setCav, status, setStatus, circuits, sources, statuses, reset } = filters;
   const wrap = (fn) => (e) => { fn(e.target.value); onChange?.(); };
 
   return (
@@ -74,10 +72,6 @@ export default function QueueFilters({ filters, onChange, leading, sx }) {
       <Select size="small" value={cav} onChange={wrap(setCav)} sx={{ flex: '1 1 130px' }} inputProps={{ 'aria-label': 'Worst CAV' }}>
         <MenuItem value="All">CAV: All</MenuItem>
         {['A', 'B', 'C', 'D', 'E'].map((c) => <MenuItem key={c} value={c}>{`CAV: ${c}`}</MenuItem>)}
-      </Select>
-      <Select size="small" value={risk} onChange={wrap(setRisk)} sx={{ flex: '1 1 150px' }} inputProps={{ 'aria-label': 'Risk level' }}>
-        <MenuItem value="All">Risk: All</MenuItem>
-        {['L1', 'L2', 'L3', 'L4', 'L5', 'L6'].map((l) => <MenuItem key={l} value={l}>{`Risk: ${l}`}</MenuItem>)}
       </Select>
       <Select size="small" value={status} onChange={wrap(setStatus)} sx={{ flex: '1 1 170px' }} inputProps={{ 'aria-label': 'Status' }}>
         <MenuItem value="All">Status: All</MenuItem>
