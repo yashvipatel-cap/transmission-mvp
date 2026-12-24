@@ -116,7 +116,10 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
       return;
     }
     if (!drag.current) return;
-    setView((v) => clamp(v.scale, e.clientX - drag.current.x, e.clientY - drag.current.y));
+    // Read the drag origin now: the updater below can run after mouse-up has cleared drag.current.
+    const nx = e.clientX - drag.current.x;
+    const ny = e.clientY - drag.current.y;
+    setView((v) => clamp(v.scale, nx, ny));
   };
   const endDrag = () => {
     if (drawing.current && draft) {
