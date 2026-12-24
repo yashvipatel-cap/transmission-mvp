@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -89,6 +89,25 @@ function ReviewBody({ inspectionId }) {
   const totalDetections = images.reduce((a, im) => a + im.detections.length, 0);
 
   const goTo = (i) => navigate(`/inspections/${order[i]}`);
+
+  // When a finding is selected (e.g. by clicking its box on the image), bring its card into view in the findings list.
+  const listRef = useRef(null);
+  const [selectTick, setSelectTick] = useState(0); // bumps on every click on the image so re-clicking re-scrolls
+  const selectOnImage = (id) => { setSelectedId(id); setSelectTick((t) => t + 1); };
+  useEffect(() => {
+    const list = listRef.current;
+    if (!selectedId || !list) return;
+    const el = list.querySelector(`[data-finding-id="${CSS.escape(String(selectedId))}"]`);
+    if (!el) return;
+    if (list.scrollHeight > list.clientHeight + 1) {
+      const lr = list.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      if (er.top < lr.top || er.height > lr.height) list.scrollTop += er.top - lr.top - 4;
+      else if (er.bottom > lr.bottom) list.scrollTop += er.bottom - lr.bottom + 4;
+    } else {
+      el.scrollIntoView({ block: 'nearest' }); // stacked layout: the page itself scrolls
+    }
+  }, [selectedId, selectTick]);
 
   const changeImage = (i) => {
     setImageIdx(Math.max(0, Math.min(images.length - 1, i)));
@@ -236,7 +255,7 @@ function ReviewBody({ inspectionId }) {
               image={image}
               detections={overlays ? detections : []}
               selectedId={selectedId}
-              onSelect={setSelectedId}
+              onSelect={selectOnImage}
               drawMode={drawMode}
               addedBoxes={addedOnImage}
               onDrawBox={handleDrawBox}
@@ -409,7 +428,7 @@ function ReviewBody({ inspectionId }) {
               </MuiTooltip>
             </Box>
           } sub={`Detections on image ${imageIdx + 1} of ${images.length}. Select a finding to focus the image.`}>
-            <Box sx={{ flex: '1 1 auto', minHeight: 0, overflowY: { lg: 'auto' }, mt: 2, pr: { lg: 0.5 }, mr: { lg: -0.5 } }}>
+            <Box ref={listRef} sx={{ flex: '1 1 auto', minHeight: 0, overflowY: { lg: 'auto' }, mt: 2, pr: { lg: 0.5 }, mr: { lg: -0.5 } }}>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
               {detections.map((det) => {
                 const st = decisions[detKey(det)] || {};
@@ -417,6 +436,7 @@ function ReviewBody({ inspectionId }) {
                 return (
                   <Box
                     key={det.id}
+                    data-finding-id={det.id}
                     sx={{
                       position: 'relative', overflow: 'hidden',
                       border: `1px solid ${det.id === selectedId ? border.cyan : border.default}`,
@@ -507,7 +527,7 @@ function ReviewBody({ inspectionId }) {
                 );
               })}
               {addedOnImage.map((a) => (
-                <Box key={a.id} sx={{ border: `1px dashed ${accent.emerald}`, borderRadius: 1.5, p: 1.75, bgcolor: accent.emeraldSoft }}>
+                <Box key={a.id} data-finding-id={a.id} sx={{ border: `1px dashed ${accent.emerald}`, borderRadius: 1.5, p: 1.75, bgcolor: accent.emeraldSoft }}>
                   <Box onClick={() => setSelectedId(a.id)} sx={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 1.5 }}>
                     <Box sx={{ bgcolor: accent.emerald, color: '#04121A', fontSize: 12, fontWeight: 700, px: 0.8, py: 0.3, borderRadius: 0.75, fontFamily: telemetryFont }}>
                       {a.shortId}
