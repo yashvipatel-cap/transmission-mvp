@@ -298,7 +298,7 @@ function ReviewBody({ inspectionId }) {
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 1.5 }}>
               <Typography variant="body2" color="text.secondary">
-                Select an insulator or crossarm box to inspect its condition and CAV. Use Fit image to zoom back out.
+                Select an insulator or crossarm box to inspect its condition and CAV; click the selected box again to hide or show it. Use Fit image to zoom back out.
               </Typography>
               <Button
                 size="small"

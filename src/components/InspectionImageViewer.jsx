@@ -34,8 +34,6 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
   }, []);
 
   const fitScale = Math.min(size.w / IMG_W, size.h / IMG_H) || 1;
-  const dispW = IMG_W * fitScale * view.scale;
-  const dispH = IMG_H * fitScale * view.scale;
 
   const clamp = useCallback(
     (s, tx, ty) => {
@@ -138,14 +136,62 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
     drawing.current = null;
     drag.current = null;
   };
-  const onWheel = (e) => {
-    e.preventDefault();
-    zoomAtCenter(view.scale * (e.deltaY < 0 ? 1.15 : 0.87));
-  };
+  // Wheel zoom around the cursor. Attached natively (non-passive) so preventDefault stops the page scrolling.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return undefined;
+    const handler = (e) => {
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      const px = e.clientX - r.left;
+      const py = e.clientY - r.top;
+      const factor = Math.exp(-e.deltaY * 0.0015);
+      setView((v) => {
+        const s = Math.min(8, Math.max(1, v.scale * factor));
+        const tx = px - ((px - v.tx) / v.scale) * s;
+        const ty = py - ((py - v.ty) / v.scale) * s;
+        return clamp(s, tx, ty);
+      });
+    };
+    el.addEventListener('wheel', handler, { passive: false });
+    return () => el.removeEventListener('wheel', handler);
+  }, [clamp]);
 
+  // First click on a box focuses and zooms to it. Clicking the already-selected box again toggles it
+  // between visible and hidden, so the inspector can see the component underneath.
+  const [hidden, setHidden] = useState(() => new Set());
+  const toggleHidden = (id) =>
+    setHidden((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   const handleSelect = (det) => {
+    if (det.id === selectedId) {
+      toggleHidden(det.id);
+      return;
+    }
+    setHidden((prev) => {
+      if (!prev.has(det.id)) return prev;
+      const next = new Set(prev);
+      next.delete(det.id);
+      return next;
+    });
     onSelect(det.id);
     zoomToDetection(det);
+  };
+  const handleSelectAdded = (id) => {
+    if (id === selectedId) toggleHidden(id);
+    else {
+      setHidden((prev) => {
+        if (!prev.has(id)) return prev;
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+      onSelect(id);
+    }
   };
 
   const pct = Math.round(view.scale * 100);
@@ -170,7 +216,6 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
         onMouseMove={onMouseMove}
         onMouseUp={endDrag}
         onMouseLeave={endDrag}
-        onWheel={onWheel}
         sx={{
           bgcolor: bg.stage,
           border: `1px solid ${border.default}`,
@@ -213,10 +258,13 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
             position: 'absolute',
             left: 0,
             top: 0,
-            width: dispW,
-            height: dispH,
-            transform: `translate(${view.tx}px, ${view.ty}px)`,
-            transition: drag.current ? 'none' : 'transform .25s ease',
+            // Fixed fit-size box scaled by one transform, so size and position animate together (no jump).
+            width: IMG_W * fitScale,
+            height: IMG_H * fitScale,
+            transformOrigin: '0 0',
+            transform: `translate(${view.tx}px, ${view.ty}px) scale(${view.scale})`,
+            transition: drag.current ? 'none' : 'transform .16s ease-out',
+            willChange: 'transform',
           }}
         >
           <Box
@@ -238,19 +286,25 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
               const pts = det.points.map((p) => p.join(',')).join(' ');
               const cx = det.points.reduce((a, p) => a + p[0], 0) / det.points.length;
               const cy = det.points.reduce((a, p) => a + p[1], 0) / det.points.length;
+              const isHidden = hidden.has(det.id);
               return (
                 <g key={det.id} onClick={(e) => { e.stopPropagation(); if (!drawMode) handleSelect(det); }} style={{ cursor: drawMode ? 'crosshair' : 'pointer' }}>
+                  {/* A hidden box keeps an invisible hit area so a click on the same spot brings it back. */}
                   <polygon
                     points={pts}
-                    fill={sel ? 'rgba(56,189,248,0.14)' : 'rgba(5,161,198,0.10)'}
-                    stroke={stroke}
+                    fill={isHidden ? 'transparent' : sel ? 'rgba(56,189,248,0.14)' : 'rgba(5,161,198,0.10)'}
+                    stroke={isHidden ? 'none' : stroke}
                     strokeWidth={sel ? 10 : 6}
                     strokeLinejoin="round"
                   />
-                  <circle cx={cx} cy={cy} r={34} fill={sel ? accent.sky : c} />
-                  <text x={cx} y={cy + 12} textAnchor="middle" fill="#fff" fontSize={34} fontWeight={700} fontFamily="Arial">
-                    {det.id}
-                  </text>
+                  {!isHidden && (
+                    <>
+                      <circle cx={cx} cy={cy} r={34} fill={sel ? accent.sky : c} />
+                      <text x={cx} y={cy + 12} textAnchor="middle" fill="#fff" fontSize={34} fontWeight={700} fontFamily="Arial">
+                        {det.id}
+                      </text>
+                    </>
+                  )}
                 </g>
               );
             })}
@@ -260,20 +314,25 @@ export default function InspectionImageViewer({ image, detections, selectedId, o
               const cy = (y1 + y2) / 2;
               const sel = b.id === selectedId;
               const c = accent.emerald;
+              const isHidden = hidden.has(b.id);
               return (
-                <g key={b.id} onClick={(e) => { e.stopPropagation(); if (!drawMode) onSelect(b.id); }} style={{ cursor: 'pointer' }}>
+                <g key={b.id} onClick={(e) => { e.stopPropagation(); if (!drawMode) handleSelectAdded(b.id); }} style={{ cursor: 'pointer' }}>
                   <polygon
                     points={`${x1},${y1} ${x2},${y1} ${x2},${y2} ${x1},${y2}`}
-                    fill={sel ? 'rgba(56,189,248,0.14)' : 'rgba(16,185,129,0.10)'}
-                    stroke={sel ? accent.sky : c}
+                    fill={isHidden ? 'transparent' : sel ? 'rgba(56,189,248,0.14)' : 'rgba(16,185,129,0.10)'}
+                    stroke={isHidden ? 'none' : sel ? accent.sky : c}
                     strokeWidth={sel ? 9 : 6}
                     strokeDasharray="26 14"
                     strokeLinejoin="round"
                   />
-                  <circle cx={cx} cy={cy} r={40} fill={sel ? accent.sky : c} />
-                  <text x={cx} y={cy + 11} textAnchor="middle" fill="#fff" fontSize={30} fontWeight={700} fontFamily="Arial">
-                    {b.shortId}
-                  </text>
+                  {!isHidden && (
+                    <>
+                      <circle cx={cx} cy={cy} r={40} fill={sel ? accent.sky : c} />
+                      <text x={cx} y={cy + 11} textAnchor="middle" fill="#fff" fontSize={30} fontWeight={700} fontFamily="Arial">
+                        {b.shortId}
+                      </text>
+                    </>
+                  )}
                 </g>
               );
             })}
