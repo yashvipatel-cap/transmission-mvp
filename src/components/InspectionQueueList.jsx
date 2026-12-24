@@ -18,9 +18,9 @@ import { accent, border, cav, cavBorder, cavText, telemetryFont } from '../color
 import Surface from './Surface';
 import ExportButton from './ExportButton';
 import { useQueueFilters } from './QueueFilters';
-import { queueData } from '../data/insulator-data';
+import { STATUS, useRecords } from '../data/review-store';
+import { useRole } from '../role';
 
-const { stats } = queueData;
 const ROWS_PER_PAGE = 6;
 const CAV_RANK = { A: 0, B: 1, C: 2, D: 3, E: 4 };
 
@@ -42,14 +42,10 @@ const HEAD = [
 ];
 
 const TABS = [
-  { key: 'awaiting', label: 'Awaiting review', match: (r) => r.status === 'Awaiting review', count: stats.awaitingReview },
-  { key: 'escalated', label: 'Escalated review', match: (r) => r.status === 'Escalated review', count: stats.escalatedReview ?? filteredCount(queueData.records, 'Escalated review') },
-  { key: 'all', label: 'All records', match: () => true, count: stats.totalRecords },
-  { key: 'reviewed', label: 'Reviewed', match: (r) => !['Awaiting review', 'Escalated review'].includes(r.status), count: stats.reviewedTotal },
+  { key: 'submitted', label: 'Submitted', match: (r) => r.status === STATUS.SUBMITTED },
+  { key: 'approved', label: 'Approved', match: (r) => r.status === STATUS.APPROVED },
+  { key: 'all', label: 'All records', match: () => true },
 ];
-function filteredCount(records, status) {
-  return records.filter((r) => r.status === status).length;
-}
 
 function formatDate(iso) {
   const d = new Date(iso);
@@ -74,6 +70,8 @@ export default function InspectionQueueList({ filters: externalFilters }) {
   const [tab, setTab] = useState(0);
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState({ key: null, dir: 'asc' });
+  const { role } = useRole();
+  const allRecords = useRecords();
   const ownFilters = useQueueFilters();
   const filters = externalFilters || ownFilters;
   const { search, circuit, source, cav, status, filtered } = filters;
@@ -101,7 +99,7 @@ export default function InspectionQueueList({ filters: externalFilters }) {
   return (
     <>
       <Tabs value={tab} onChange={(_, v) => { setTab(v); setPage(1); }} sx={{ mt: 4, borderBottom: `1px solid ${border.default}` }}>
-        {TABS.map((t) => <Tab key={t.key} label={`${t.label} (${t.count})`} />)}
+        {TABS.map((t) => <Tab key={t.key} label={`${t.label} (${allRecords.filter(t.match).length})`} />)}
       </Tabs>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 3, mb: 2 }}>
         <Typography variant="h3" component="h2">
@@ -134,7 +132,9 @@ export default function InspectionQueueList({ filters: externalFilters }) {
           </TableHead>
           <TableBody>
             {pageRows.map((r) => {
-              const target = r.status === 'Escalated review' ? `/reviews/${r.id}` : `/inspections/${r.id}`;
+              const target = `/inspections/${r.id}`;
+              const approved = r.status === STATUS.APPROVED;
+              const action = !approved ? 'Review' : role === 'super' ? 'Audit' : 'View';
               return (
                 <TableRow key={r.id} hover onClick={() => navigate(target)} sx={{ cursor: 'pointer', '& td': { py: 1.5 } }}>
                   <TableCell>
@@ -149,13 +149,13 @@ export default function InspectionQueueList({ filters: externalFilters }) {
                   <TableCell>{r.source}</TableCell>
                   <TableCell><CavChip level={r.worstCav} /></TableCell>
                   <TableCell sx={{ minWidth: 150 }}>
-                    {r.status === 'Escalated review' ? (
-                      <Chip size="small" label="Escalated review" sx={{ bgcolor: accent.crimsonSoft, color: accent.crimson, border: `1px solid color-mix(in srgb, ${accent.crimson} 45%, transparent)`, fontWeight: 700, fontSize: 12 }} />
+                    {approved ? (
+                      <Chip size="small" label="Approved" title="Approved by the inspector" sx={{ bgcolor: accent.emeraldSoft, color: accent.emerald, border: `1px solid color-mix(in srgb, ${accent.emerald} 45%, transparent)`, fontWeight: 700, fontSize: 12 }} />
                     ) : r.status}
                   </TableCell>
                   <TableCell align="right" sx={{ minWidth: 160 }}>
                     <Button variant="contained" endIcon={<ArrowForwardIcon />} onClick={(e) => { e.stopPropagation(); navigate(target); }} sx={{ minWidth: 140, justifyContent: 'space-between' }}>
-                      {r.status === 'Escalated review' ? 'Adjudicate' : 'Review'}
+                      {action}
                     </Button>
                   </TableCell>
                 </TableRow>

@@ -4,7 +4,7 @@ import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
-import { queueData } from '../data/insulator-data';
+import { STATUSES, useRecords } from '../data/review-store';
 
 // Shared filter state for the landing page map, structure list and inspection queue table.
 export function useQueueFilters() {
@@ -14,9 +14,10 @@ export function useQueueFilters() {
   const [cav, setCav] = useState('All');
   const [status, setStatus] = useState('All');
 
-  const circuits = useMemo(() => [...new Set(queueData.records.map((r) => r.circuit))], []);
-  const sources = useMemo(() => [...new Set(queueData.records.map((r) => r.source))], []);
-  const statuses = useMemo(() => [...new Set(queueData.records.map((r) => r.status))], []);
+  const records = useRecords();
+  const circuits = useMemo(() => [...new Set(records.map((r) => r.circuit))], [records]);
+  const sources = useMemo(() => [...new Set(records.map((r) => r.source))], [records]);
+  const statuses = STATUSES;
 
   const matches = (r) => {
     const q = search.toLowerCase();
@@ -32,8 +33,8 @@ export function useQueueFilters() {
   };
 
   const filtered = useMemo(
-    () => queueData.records.filter(matches),
-    [search, circuit, source, cav, status] // eslint-disable-line react-hooks/exhaustive-deps
+    () => records.filter(matches),
+    [records, search, circuit, source, cav, status] // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const reset = () => { setSearch(''); setCircuit('All'); setSource('All'); setCav('All'); setStatus('All'); };
@@ -76,7 +77,6 @@ export default function QueueFilters({ filters, onChange, leading, sx }) {
       <Select size="small" value={status} onChange={wrap(setStatus)} sx={{ flex: '1 1 170px' }} inputProps={{ 'aria-label': 'Status' }}>
         <MenuItem value="All">Status: All</MenuItem>
         {statuses.map((s) => <MenuItem key={s} value={s}>{`Status: ${s}`}</MenuItem>)}
-        {!statuses.includes('Reviewed') && <MenuItem value="Reviewed">Status: Reviewed</MenuItem>}
       </Select>
       <Select size="small" value="30" sx={{ flex: '1 1 150px' }} inputProps={{ 'aria-label': 'Captured' }}>
         <MenuItem value="30">Captured: Last 30 days</MenuItem>

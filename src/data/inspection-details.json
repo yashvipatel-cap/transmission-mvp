@@ -1,7 +1,7 @@
 {
   "INSP-02481": {
     "id": "INSP-02481",
-    "status": "Escalated review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "FV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-17 08:24",
@@ -726,7 +726,7 @@
   },
   "INSP-02480": {
     "id": "INSP-02480",
-    "status": "Escalated review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "FV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-17 08:18",
@@ -1459,7 +1459,7 @@
   },
   "INSP-02479": {
     "id": "INSP-02479",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-17 07:56",
@@ -2165,7 +2165,7 @@
   },
   "INSP-02478": {
     "id": "INSP-02478",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-16 15:42",
@@ -2880,7 +2880,7 @@
   },
   "INSP-02477": {
     "id": "INSP-02477",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-16 15:11",
@@ -3595,7 +3595,7 @@
   },
   "INSP-02476": {
     "id": "INSP-02476",
-    "status": "Escalated review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-16 14:53",
@@ -4329,7 +4329,7 @@
   },
   "INSP-02475": {
     "id": "INSP-02475",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "FV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-16 18:12",
@@ -5035,7 +5035,7 @@
   },
   "INSP-02474": {
     "id": "INSP-02474",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-16 14:30",
@@ -5750,7 +5750,7 @@
   },
   "INSP-02473": {
     "id": "INSP-02473",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-16 10:48",
@@ -6456,7 +6456,7 @@
   },
   "INSP-02472": {
     "id": "INSP-02472",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-16 07:06",
@@ -7171,7 +7171,7 @@
   },
   "INSP-02471": {
     "id": "INSP-02471",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-16 03:24",
@@ -7877,7 +7877,7 @@
   },
   "INSP-02470": {
     "id": "INSP-02470",
-    "status": "Escalated review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-15 23:42",
@@ -8602,7 +8602,7 @@
   },
   "INSP-02469": {
     "id": "INSP-02469",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-15 20:00",
@@ -9308,7 +9308,7 @@
   },
   "INSP-02468": {
     "id": "INSP-02468",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-15 16:18",
@@ -10023,7 +10023,7 @@
   },
   "INSP-02467": {
     "id": "INSP-02467",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "FV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-15 12:36",
@@ -10738,7 +10738,7 @@
   },
   "INSP-02466": {
     "id": "INSP-02466",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-15 08:54",
@@ -11444,7 +11444,7 @@
   },
   "INSP-02465": {
     "id": "INSP-02465",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-15 05:12",
@@ -12150,7 +12150,7 @@
   },
   "INSP-02464": {
     "id": "INSP-02464",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-15 01:30",
@@ -12874,7 +12874,7 @@
   },
   "INSP-02463": {
     "id": "INSP-02463",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-14 21:48",
@@ -13580,7 +13580,7 @@
   },
   "INSP-02462": {
     "id": "INSP-02462",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-14 18:06",
@@ -14295,7 +14295,7 @@
   },
   "INSP-02461": {
     "id": "INSP-02461",
-    "status": "Awaiting review",
+    "status": "Submitted",
     "model": "Model v2.4",
     "survey": "FV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-14 14:24",
@@ -15010,7 +15010,7 @@
   },
   "INSP-02460": {
     "id": "INSP-02460",
-    "status": "Awaiting review",
+    "status": "Approved",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-14 10:42",
@@ -15716,7 +15716,7 @@
   },
   "INSP-02459": {
     "id": "INSP-02459",
-    "status": "Awaiting review",
+    "status": "Approved",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-14 07:00",
@@ -16431,7 +16431,7 @@
   },
   "INSP-02458": {
     "id": "INSP-02458",
-    "status": "Awaiting review",
+    "status": "Approved",
     "model": "Model v2.4",
     "survey": "SV-2026-11 \u00b7 Drone imagery",
     "captured": "2026-11-14 03:18",

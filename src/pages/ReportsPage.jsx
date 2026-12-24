@@ -37,9 +37,9 @@ function IllustrativeReport() {
 
       <Box sx={{ display: 'flex', gap: 2, mt: 3, flexWrap: 'wrap' }}>
         <StatCard label="Total inspections" value={m.totalInspections} sub="Current reporting period" />
-        <StatCard label="Awaiting review" value={m.awaitingReview} sub={`${m.awaitingHighPriority} high priority`} />
-        <StatCard label="Review completion" value={`${m.reviewCompletion}%`} sub={m.reviewedCount} />
-        <StatCard label="Approved findings" value={m.approvedFindings} sub={`${m.disapprovedInspections} inspections disapproved`} />
+        <StatCard label="Submitted" value={m.awaitingReview} sub={`${m.awaitingHighPriority} high priority · awaiting inspector`} />
+        <StatCard label="Approved" value={`${m.reviewCompletion}%`} sub={m.reviewedCount} />
+        <StatCard label="Approved findings" value={m.approvedFindings} sub={`${m.disapprovedInspections} findings rejected`} />
       </Box>
 
       <Box sx={{ display: 'flex', gap: 2, mt: 2, flexWrap: 'wrap' }}>
@@ -79,7 +79,7 @@ function IllustrativeReport() {
         <Table size="small">
           <TableHead>
             <TableRow>
-              {['Region', 'Inspections', 'Awaiting review', 'Approved', 'Disapproved'].map((h, i) => (
+              {['Region', 'Inspections', 'Submitted', 'Approved', 'Findings rejected'].map((h, i) => (
                 <TableCell key={h} align={i === 0 ? 'left' : 'right'} >{h}</TableCell>
               ))}
             </TableRow>
@@ -135,7 +135,7 @@ function PowerBiEmbed() {
         <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ minHeight: 44, '& .MuiTab-root': { minHeight: 44 } }}>
           <Tab label="Overview" />
           <Tab label="Defect analysis" />
-          <Tab label="Inspector activity" />
+          <Tab label="Review status" />
         </Tabs>
         <Typography variant="body2" color="text.secondary" sx={{ pr: 2 }}>Page 1 of 3</Typography>
       </Box>
@@ -158,7 +158,7 @@ export default function ReportsPage() {
           ['Date range', ['Last 30 days', 'Last 7 days', 'Last 90 days']],
           ['Region', ['All regions', 'Fraser Valley', 'Vancouver Island', 'Northern Interior']],
           ['Circuit', ['All circuits', '5L41', '2L29', '5L12']],
-          ['Decision', ['All decisions', 'Approved', 'Disapproved', 'Awaiting review']],
+          ['Status', ['All statuses', 'Submitted', 'Approved']],
         ].map(([label, opts]) => (
           <Box key={label} sx={{ flex: '1 1 160px' }}>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 0.75 }}>{label}</Typography>

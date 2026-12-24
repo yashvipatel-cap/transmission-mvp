@@ -4,12 +4,16 @@ import CssBaseline from '@mui/material/CssBaseline';
 import { BrowserRouter } from 'react-router-dom';
 import { themeDark, themeLight } from './theme';
 import { ThemeModeContext } from './theme-mode';
+import { RoleContext, ROLES } from './role';
 import AppRoutes from './routes/AppRoutes';
 
 const STORAGE_KEY = 'bchydro-theme';
+const ROLE_KEY = 'tx-role';
 
 export default function App() {
   const [mode, setMode] = useState(() => localStorage.getItem(STORAGE_KEY) || 'dark');
+  const [role, setRole] = useState(() => (ROLES[localStorage.getItem(ROLE_KEY)] ? localStorage.getItem(ROLE_KEY) : 'inspector'));
+  const roleCtx = useMemo(() => ({ role, setRole: (r) => { localStorage.setItem(ROLE_KEY, r); setRole(r); } }), [role]);
 
   useEffect(() => {
     document.body.dataset.theme = mode;
@@ -23,9 +27,11 @@ export default function App() {
     <ThemeModeContext.Provider value={ctx}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <BrowserRouter>
-          <AppRoutes />
-        </BrowserRouter>
+        <RoleContext.Provider value={roleCtx}>
+          <BrowserRouter>
+            <AppRoutes />
+          </BrowserRouter>
+        </RoleContext.Provider>
       </ThemeProvider>
     </ThemeModeContext.Provider>
   );

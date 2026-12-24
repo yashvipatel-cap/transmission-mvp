@@ -11,7 +11,10 @@ import MapIcon from '@mui/icons-material/Map';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { NavLink, Outlet } from 'react-router-dom';
 import { accent, bg, border, pageBackground } from '../colors';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 import { useThemeMode } from '../theme-mode';
+import { ROLES, useRole } from '../role';
 import logoUrl from '../assets/logo-bchydro.svg';
 
 const NAV = [
@@ -19,7 +22,7 @@ const NAV = [
   { label: 'Reports', to: '/reports', icon: <BarChartIcon fontSize="small" /> },
 ];
 
-const WORKFLOW = ['Select a record', 'Review AI findings', 'Record a decision', 'Escalated rejections reviewed'];
+const WORKFLOW = ['AI findings submitted', 'Inspector reviews and edits', 'Inspector approves'];
 
 function SectionLabel({ children, sx }) {
   return (
@@ -31,6 +34,7 @@ function SectionLabel({ children, sx }) {
 
 export default function MainLayout() {
   const { mode, setMode } = useThemeMode();
+  const { role, setRole } = useRole();
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
       <Box
@@ -118,6 +122,13 @@ export default function MainLayout() {
           />
         </Box>
         <Divider sx={{ mb: 2 }} />
+        <Box sx={{ px: 1, mb: 2 }}>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 0.75 }}>Working as (demo role switch)</Typography>
+          <Select size="small" fullWidth value={role} onChange={(e) => setRole(e.target.value)} inputProps={{ 'aria-label': 'Role' }}>
+            {Object.entries(ROLES).map(([key, r]) => <MenuItem key={key} value={key}>{r.label}</MenuItem>)}
+          </Select>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75, fontSize: 12 }}>{ROLES[role].blurb}</Typography>
+        </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, px: 1 }}>
           <Box
             aria-hidden="true"
@@ -126,10 +137,10 @@ export default function MainLayout() {
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
             }}
           >
-            IW
+            {role === 'super' ? 'SR' : 'IW'}
           </Box>
           <Box>
-            <Typography sx={{ fontWeight: 700, fontSize: 14, lineHeight: 1.3 }}>Inspector workspace</Typography>
+            <Typography sx={{ fontWeight: 700, fontSize: 14, lineHeight: 1.3 }}>{role === 'super' ? 'Super reviewer workspace' : 'Inspector workspace'}</Typography>
             <Typography variant="body2" color="text.secondary">Signed in · Field operations</Typography>
           </Box>
         </Box>

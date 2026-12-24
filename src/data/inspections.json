@@ -22,7 +22,7 @@
         "Insulator string"
       ],
       "defectCount": 2,
-      "status": "Escalated review",
+      "status": "Submitted",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.8354,
@@ -45,7 +45,7 @@
         "Insulator string"
       ],
       "defectCount": 9,
-      "status": "Escalated review",
+      "status": "Submitted",
       "voltage": "500 kV",
       "gps": {
         "lat": 49.8688,
@@ -68,7 +68,7 @@
         "Insulator string"
       ],
       "defectCount": 6,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.8123,
@@ -91,7 +91,7 @@
         "Insulator string"
       ],
       "defectCount": 3,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.7258,
@@ -114,7 +114,7 @@
         "Insulator string"
       ],
       "defectCount": 9,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.0693,
@@ -137,7 +137,7 @@
         "Insulator string"
       ],
       "defectCount": 6,
-      "status": "Escalated review",
+      "status": "Submitted",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.1028,
@@ -160,7 +160,7 @@
         "Insulator string"
       ],
       "defectCount": 3,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "500 kV",
       "gps": {
         "lat": 49.9163,
@@ -183,7 +183,7 @@
         "Insulator string"
       ],
       "defectCount": 9,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.0498,
@@ -206,7 +206,7 @@
         "Insulator string"
       ],
       "defectCount": 6,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.7733,
@@ -229,7 +229,7 @@
         "Insulator string"
       ],
       "defectCount": 3,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.8068,
@@ -252,7 +252,7 @@
         "Insulator string"
       ],
       "defectCount": 9,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.7203,
@@ -275,7 +275,7 @@
         "Insulator string"
       ],
       "defectCount": 7,
-      "status": "Escalated review",
+      "status": "Submitted",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.7538,
@@ -298,7 +298,7 @@
         "Insulator string"
       ],
       "defectCount": 4,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.0973,
@@ -321,7 +321,7 @@
         "Insulator string"
       ],
       "defectCount": 1,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.8207,
@@ -344,7 +344,7 @@
         "Insulator string"
       ],
       "defectCount": 7,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "500 kV",
       "gps": {
         "lat": 49.8242,
@@ -367,7 +367,7 @@
         "Insulator string"
       ],
       "defectCount": 4,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.0777,
@@ -390,7 +390,7 @@
         "Insulator string"
       ],
       "defectCount": 1,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.8012,
@@ -413,7 +413,7 @@
         "Insulator string"
       ],
       "defectCount": 7,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.1447,
@@ -436,7 +436,7 @@
         "Insulator string"
       ],
       "defectCount": 4,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.0582,
@@ -459,7 +459,7 @@
         "Insulator string"
       ],
       "defectCount": 1,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "230 kV",
       "gps": {
         "lat": 49.7817,
@@ -482,7 +482,7 @@
         "Insulator string"
       ],
       "defectCount": 7,
-      "status": "Awaiting review",
+      "status": "Submitted",
       "voltage": "500 kV",
       "gps": {
         "lat": 49.9052,
@@ -505,7 +505,7 @@
         "Insulator string"
       ],
       "defectCount": 5,
-      "status": "Awaiting review",
+      "status": "Approved",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.0387,
@@ -528,7 +528,7 @@
         "Insulator string"
       ],
       "defectCount": 2,
-      "status": "Awaiting review",
+      "status": "Approved",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.0722,
@@ -551,7 +551,7 @@
         "Insulator string"
       ],
       "defectCount": 8,
-      "status": "Awaiting review",
+      "status": "Approved",
       "voltage": "500 kV",
       "gps": {
         "lat": 51.1057,

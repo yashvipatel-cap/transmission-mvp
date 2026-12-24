@@ -10,6 +10,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import Typography from '@mui/material/Typography';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import CheckIcon from '@mui/icons-material/Check';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
@@ -21,7 +22,9 @@ import { accent, bg, border, cav, cavBorder, cavText, telemetryFont } from '../c
 import PageHeader from '../components/PageHeader';
 import Surface from '../components/Surface';
 import ExportButton from '../components/ExportButton';
-import { ASSET_TYPES, allConditions, detailsData, queueData } from '../data/insulator-data';
+import { ASSET_TYPES, allConditions, detailsData } from '../data/insulator-data';
+import { STATUS, saveReview, useRecords, useReviews } from '../data/review-store';
+import { ROLES, useRole } from '../role';
 
 const photoCtx = require.context('../assets/photos', false, /\.jpg$/);
 
@@ -35,10 +38,11 @@ const miniStructureIcon = L.divIcon({
 export const labelName = (l) =>
   ({ Insulator: 'Insulator', Wishbone: 'Wishbone insulator', String: 'Insulator string', Pole: 'Pole', Crossarm: 'Crossarm' })[l] || l;
 
-// Feedback options per the AI review spec (feedback_options.md)
-export const FEEDBACK_OPTIONS = [
-  { value: 'wrong_defect', label: 'Wrong defect level — box is on a component but the defect/CAV level is incorrect' },
-  { value: 'misplaced_box', label: 'Bounding box misplaced — no component at this location' },
+// The three inspector actions per finding (maps to the AI feedback spec: correct / wrong defect / wrong box).
+const FINDING_ACTIONS = [
+  { value: 'Confirm', label: 'Confirm', title: 'Totally agree with this finding', color: accent.emerald, soft: accent.emeraldSoft, onColor: '#04121A', grow: 1 },
+  { value: 'Edit', label: 'Edit', title: 'The finding is real, but the condition and CAV are not fully accurate', color: accent.sky, soft: accent.cyanSoft, onColor: '#04121A', grow: 0.75 },
+  { value: 'Reject', label: 'Not a finding', title: 'The finding does not exist or the bounding box is wrong', color: accent.crimson, soft: accent.crimsonSoft, onColor: '#FFFFFF', grow: 1.5 },
 ];
 
 function Card({ title, sub, children, sx }) {
@@ -51,18 +55,31 @@ function Card({ title, sub, children, sx }) {
   );
 }
 
+// Keyed by inspection so each record starts from its own saved review.
 export default function InspectionReviewPage() {
   const { inspectionId } = useParams();
+  return <ReviewBody key={inspectionId} inspectionId={inspectionId} />;
+}
+
+function ReviewBody({ inspectionId }) {
   const navigate = useNavigate();
+  const { role } = useRole();
+  const records = useRecords();
+  const savedReviews = useReviews();
   const inspection = detailsData[inspectionId] || Object.values(detailsData)[0];
-  const order = queueData.records.map((r) => r.id);
+  const order = records.map((r) => r.id);
   const index = Math.max(0, order.indexOf(inspection.id));
+  const status = records.find((r) => r.id === inspection.id)?.status || inspection.status;
+  const approved = status === STATUS.APPROVED;
+  // One and done: once approved, only a super reviewer can change the result (audit / override).
+  const locked = approved && role !== 'super';
+  const saved = savedReviews[inspection.id];
 
   const [imageIdx, setImageIdx] = useState(0);
   const [selectedId, setSelectedId] = useState(null);
-  const [decisions, setDecisions] = useState({});
+  const [decisions, setDecisions] = useState(saved?.decisions || {});
   const [drawMode, setDrawMode] = useState(false);
-  const [added, setAdded] = useState([]);
+  const [added, setAdded] = useState(saved?.added || []);
   const [mapOpen, setMapOpen] = useState(false);
   const [overlays, setOverlays] = useState(true);
 
@@ -80,8 +97,14 @@ export default function InspectionReviewPage() {
 
   const setFindingDecision = (detId, value) =>
     setDecisions((prev) => ({ ...prev, [detId]: { ...prev[detId], decision: value } }));
-  const setFindingFeedback = (detId, value) =>
-    setDecisions((prev) => ({ ...prev, [detId]: { ...prev[detId], feedback: value } }));
+  // Inspector edit of the AI's condition; the CAV follows the chosen condition.
+  const setFindingCondition = (detId, value) =>
+    setDecisions((prev) => ({ ...prev, [detId]: { ...prev[detId], conditionId: value || undefined } }));
+  const effective = (det) => {
+    const d = decisions[`${image.file}:${det.id}`];
+    const edited = d?.decision === 'Edit' && allConditions.find((c) => c.id === d.conditionId);
+    return edited ? { condition: edited.condition, cav: edited.cav, edited: true } : { condition: det.condition, cav: det.cav, edited: false };
+  };
 
   const reviewedCount = images.reduce(
     (a, im) => a + im.detections.filter((det) => decisions[`${im.file}:${det.id}`]?.decision).length,
@@ -114,8 +137,22 @@ export default function InspectionReviewPage() {
     [inspection, totalDetections, images.length]
   );
 
-  const submit = () => {
-    if (index < order.length - 1) goTo(index + 1);
+  // An inspector must decide every finding before approving. Already-approved records count as confirmed,
+  // so a super reviewer can override a single finding without re-deciding the rest.
+  const editMissing = images.some((im) =>
+    im.detections.some((det) => {
+      const d = decisions[`${im.file}:${det.id}`];
+      return d?.decision === 'Edit' && !d.conditionId;
+    })
+  );
+  const incomplete = (!approved && reviewedCount < totalDetections) || editMissing || added.some((a) => !a.conditionId);
+
+  // Approve = confirm the review; the inspection moves to Approved. There is no draft state.
+  // A super reviewer override saves the same way and replaces the previous result.
+  const approve = () => {
+    saveReview(inspection.id, { status: STATUS.APPROVED, decisions, added });
+    const next = order.slice(index + 1).find((id) => records.find((r) => r.id === id)?.status === STATUS.SUBMITTED);
+    if (next) navigate(`/inspections/${next}`);
     else navigate('/', { state: { showQueue: true } });
   };
 
@@ -160,7 +197,7 @@ export default function InspectionReviewPage() {
                 '@keyframes statusPulse': { '0%,100%': { opacity: 1, boxShadow: '0 0 0 0 rgba(6,182,212,0.5)' }, '50%': { opacity: 0.5, boxShadow: '0 0 0 4px rgba(6,182,212,0.15)' } },
               }}
             />
-            {inspection.status.toUpperCase()}
+            {status.toUpperCase()}
           </Box>
           <Typography variant="body2" color="text.secondary" sx={{ fontFamily: telemetryFont, fontSize: 12 }}>{summary}</Typography>
         </Box>
@@ -169,7 +206,20 @@ export default function InspectionReviewPage() {
         </Typography>
       </Box>
 
-      <Box sx={{ display: 'flex', gap: 3, mt: 3, alignItems: 'flex-start', flexDirection: { xs: 'column', lg: 'row' } }}>
+      {approved && (
+        <Box role="status" sx={{ mt: 2, px: 2.5, py: 1.5, borderRadius: 2, bgcolor: accent.emeraldSoft, border: `1px solid color-mix(in srgb, ${accent.emerald} 45%, transparent)` }}>
+          <Typography sx={{ fontWeight: 700, fontSize: 14 }}>
+            Approved{locked ? ' — locked' : ''}
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            {locked
+              ? 'This inspection has been reviewed once and is final for the inspector. A super reviewer can audit or override it.'
+              : `${ROLES.super.label} mode: you can audit this result and override it. Saving replaces the previous review.`}
+          </Typography>
+        </Box>
+      )}
+
+      <Box sx={{ display: 'flex', gap: 3, mt: 3, alignItems: { xs: 'flex-start', lg: 'stretch' }, flexDirection: { xs: 'column', lg: 'row' } }}>
         <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
           <Card
             title="Inspection images"
@@ -248,6 +298,7 @@ export default function InspectionReviewPage() {
             </Box>
           </Card>
 
+
           <Box sx={{ display: 'flex', gap: 3, flexDirection: { xs: 'column', md: 'row' } }}>
             <Card title="Image location" sub="GIS extracted from image metadata" sx={{ flex: 1 }}>
               <Box
@@ -318,8 +369,14 @@ export default function InspectionReviewPage() {
           </Link>
         </Box>
 
-        <Box sx={{ flex: { xs: '0 1 auto', lg: '0 0 380px' }, width: { xs: '100%', lg: 380 }, minWidth: 0, maxWidth: '100%', overflowWrap: 'anywhere', display: 'flex', flexDirection: 'column', gap: 3 }}>
-          <Card title={
+        {/* On wide screens this column is exactly as tall as the left column (the inner box is absolutely positioned),
+            so the findings list runs down to the bottom of the page and scrolls only if it needs more room. */}
+        <Box sx={{ flex: { xs: '0 1 auto', lg: '0 0 380px' }, width: { xs: '100%', lg: 380 }, minWidth: 0, maxWidth: '100%', position: 'relative' }}>
+        <Box sx={{
+          overflowWrap: 'anywhere', display: 'flex', flexDirection: 'column', gap: 3,
+          position: { xs: 'static', lg: 'absolute' }, inset: { lg: 0 },
+        }}>
+          <Card sx={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: '1 1 auto' }} title={
             <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75 }}>
               AI findings ({allCount})
               <MuiTooltip
@@ -352,9 +409,11 @@ export default function InspectionReviewPage() {
               </MuiTooltip>
             </Box>
           } sub={`Detections on image ${imageIdx + 1} of ${images.length}. Select a finding to focus the image.`}>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, mt: 2 }}>
+            <Box sx={{ flex: '1 1 auto', minHeight: 0, overflowY: { lg: 'auto' }, mt: 2, pr: { lg: 0.5 }, mr: { lg: -0.5 } }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
               {detections.map((det) => {
                 const st = decisions[detKey(det)] || {};
+                const eff = effective(det);
                 return (
                   <Box
                     key={det.id}
@@ -383,50 +442,66 @@ export default function InspectionReviewPage() {
                               <Box component="span" sx={{ fontFamily: telemetryFont, fontSize: 12 }}>{(det.score * 100).toFixed(1)}%</Box>
                             </Box>
                           </li>
-                          <li><b>Condition category:</b> {det.condition}</li>
+                          <li><b>Condition category:</b> {eff.condition}{eff.edited && <Box component="span" sx={{ color: accent.sky, fontWeight: 700 }}> (edited)</Box>}</li>
                           <li>
                             <b>CAV score:</b>{' '}
-                            <Box component="span" sx={{ bgcolor: cav[det.cav], color: cavText[det.cav], border: `1px solid ${cavBorder[det.cav]}`, px: 0.75, borderRadius: 0.5, fontWeight: 700, fontSize: 12 }}>{det.cav}</Box>
+                            <Box component="span" sx={{ bgcolor: cav[eff.cav], color: cavText[eff.cav], border: `1px solid ${cavBorder[eff.cav]}`, px: 0.75, borderRadius: 0.5, fontWeight: 700, fontSize: 12 }}>{eff.cav}</Box>
                           </li>
                         </Box>
                       </Box>
                       <ArrowForwardIcon fontSize="small" sx={{ color: 'text.secondary' }} />
                     </Box>
                     <Box sx={{ display: 'flex', gap: 1, mt: 1.25 }}>
-                      {['Approve', 'Disapprove'].map((opt) => {
-                        const c = opt === 'Approve' ? accent.emerald : accent.crimson;
-                        const active = st.decision === opt;
+                      {FINDING_ACTIONS.map(({ value, label, title, color, soft, onColor, grow }) => {
+                        const active = st.decision === value;
                         return (
                           <Button
-                            key={opt}
+                            key={value}
                             size="small"
-                            variant="outlined"
-                            onClick={() => setFindingDecision(detKey(det), opt)}
-                            sx={{
-                              flex: 1, py: 0.5, fontSize: 13, color: c, borderColor: active ? c : `color-mix(in srgb, ${c} 45%, transparent)`,
-                              bgcolor: active ? (opt === 'Approve' ? accent.emeraldSoft : accent.crimsonSoft) : 'transparent',
-                              '&:hover': { borderColor: c, bgcolor: opt === 'Approve' ? accent.emeraldSoft : accent.crimsonSoft },
+                            variant={active ? 'contained' : 'outlined'}
+                            disabled={locked}
+                            title={title}
+                            aria-pressed={active}
+                            onClick={() => setFindingDecision(detKey(det), value)}
+                            startIcon={active ? <CheckIcon sx={{ fontSize: 14 }} /> : null}
+                            sx={active ? {
+                              // Selected: solid fill so the choice is obvious at a glance. Stays on one line like the unselected buttons.
+                              flex: `${grow} 1 0`, minWidth: 0, whiteSpace: 'nowrap', py: 0.5, px: 0.5, fontSize: 12.5, fontWeight: 700, bgcolor: color, color: onColor, boxShadow: 'none',
+                              '& .MuiButton-startIcon': { mr: 0.25, ml: 0 },
+                              border: `1px solid ${color}`, '&:hover': { bgcolor: color, boxShadow: 'none' },
+                              '&.Mui-disabled': { bgcolor: color, color: onColor, opacity: 0.85 },
+                            } : {
+                              flex: `${grow} 1 0`, minWidth: 0, whiteSpace: 'nowrap', py: 0.5, px: 0.5, fontSize: 12.5, color, opacity: st.decision ? 0.6 : 1,
+                              borderColor: `color-mix(in srgb, ${color} 45%, transparent)`, '&:hover': { borderColor: color, bgcolor: soft, opacity: 1 },
                             }}
                           >
-                            {opt}
+                            {label}
                           </Button>
                         );
                       })}
                     </Box>
-                    {st.decision === 'Disapprove' && (
+                    {st.decision === 'Edit' && (
                       <Select
                         size="small"
                         fullWidth
                         displayEmpty
-                        value={st.feedback || ''}
-                        onChange={(e) => setFindingFeedback(detKey(det), e.target.value)}
-                        renderValue={(v) => v ? FEEDBACK_OPTIONS.find((o) => o.value === v)?.label : 'Feedback on this finding…'}
-                        sx={{ mt: 1, bgcolor: bg.panel }}
+                        disabled={locked}
+                        value={st.conditionId || ''}
+                        onChange={(e) => setFindingCondition(detKey(det), e.target.value)}
+                        renderValue={(v) => allConditions.find((item) => item.id === v)?.condition || 'Correct condition category *'}
+                        inputProps={{ 'aria-label': `Correct condition for finding ${det.id}` }}
+                        MenuProps={{ PaperProps: { sx: { maxWidth: { xs: 'calc(100vw - 32px)', lg: 340 }, '& .MuiMenuItem-root': { overflowWrap: 'anywhere' } } } }}
+                        sx={{ mt: 1, bgcolor: bg.panel, minWidth: 0, '& .MuiSelect-select': { whiteSpace: 'normal', overflowWrap: 'anywhere' } }}
                       >
-                        {FEEDBACK_OPTIONS.map((o) => (
-                          <MenuItem key={o.value} value={o.value}>{o.label}</MenuItem>
+                        {(ASSET_TYPES[det.label]?.catalog.conditions || []).map((item) => (
+                          <MenuItem key={item.id} value={item.id} sx={{ whiteSpace: 'normal' }}>{item.condition} · CAV {item.cav}</MenuItem>
                         ))}
                       </Select>
+                    )}
+                    {st.decision === 'Reject' && (
+                      <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                        Marked as not a finding: no component here, or the box is wrong. It will not be part of the approved result.
+                      </Typography>
                     )}
                   </Box>
                 );
@@ -445,6 +520,7 @@ export default function InspectionReviewPage() {
                   <Select
                     size="small"
                     fullWidth
+                    disabled={locked}
                     value={a.label}
                     onChange={(e) => setAddedType(a.id, e.target.value)}
                     inputProps={{ 'aria-label': 'Component type' }}
@@ -458,6 +534,7 @@ export default function InspectionReviewPage() {
                     size="small"
                     fullWidth
                     displayEmpty
+                    disabled={locked}
                     value={a.conditionId || ''}
                     onChange={(e) => setAddedCondition(a.id, e.target.value)}
                     renderValue={(v) => allConditions.find((item) => item.id === v)?.condition || 'Condition category *'}
@@ -474,7 +551,7 @@ export default function InspectionReviewPage() {
                       <b>CAV score:</b> {a.cav}
                     </Typography>
                   )}
-                  <Button size="small" onClick={() => removeAdded(a.id)} sx={{ mt: 0.5, fontSize: 12, color: 'text.secondary' }}>
+                  <Button size="small" disabled={locked} onClick={() => removeAdded(a.id)} sx={{ mt: 0.5, fontSize: 12, color: 'text.secondary' }}>
                     Remove
                   </Button>
                 </Box>
@@ -482,6 +559,7 @@ export default function InspectionReviewPage() {
             </Box>
             <Button
               fullWidth
+              disabled={locked}
               variant={drawMode ? 'contained' : 'outlined'}
               color={drawMode ? 'primary' : 'inherit'}
               onClick={() => setDrawMode((v) => !v)}
@@ -490,27 +568,38 @@ export default function InspectionReviewPage() {
               {drawMode ? 'Cancel — drawing a box…' : '+ Add missed component'}
             </Button>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>Mock condition predictions; source JSON provides component boxes and AI scores only. CAV is assigned separately using the condition mapping. Crossarm conditions are placeholders pending an approved crossarm CAV table.</Typography>
+            </Box>
           </Card>
 
-          <Card title="Inspection decision">
+          <Card title="Inspection decision" sx={{ flexShrink: 0 }}>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-              {reviewedCount} of {totalDetections} findings reviewed across {images.length} images.
+              {reviewedCount} of {totalDetections} findings reviewed
+              {!locked && incomplete ? ' — act on every finding to enable approval.' : '.'}
             </Typography>
-            <Box sx={{ display: 'flex', gap: 1.5, mt: 2 }}>
-              <Button variant="outlined">Save draft</Button>
-              <Button variant="contained" endIcon={<ArrowForwardIcon />} onClick={submit} sx={{ flex: 1 }}>Submit &amp; next</Button>
+            {locked ? (
+              <Typography variant="body2" sx={{ mt: 2, fontWeight: 700 }}>No further inspector action: this inspection is approved.</Typography>
+            ) : (
+              <Box sx={{ display: 'flex', gap: 1.5, mt: 2 }}>
+                <Button variant="outlined" onClick={() => navigate('/', { state: { showQueue: true } })}>Cancel</Button>
+                <Button variant="contained" endIcon={<ArrowForwardIcon />} onClick={approve} disabled={incomplete} sx={{ flex: 1 }}>
+                  {approved ? 'Save override' : 'Approve'}
+                </Button>
+              </Box>
+            )}
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1, mt: 1.5 }}>
+              <Typography variant="body2" color="text.secondary" sx={{ fontSize: 12, minWidth: 0 }}>The latest review replaces any previous result.</Typography>
+              <Box sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}>
+                <ExportButton
+                  label="Export"
+                  tooltip={
+                    'Planned: downloads this inspection’s findings as CSV — image, finding id, AI score %, condition, ' +
+                    'CAV, and your confirm / edit / not-a-finding decision. Not wired yet.'
+                  }
+                />
+              </Box>
             </Box>
-            <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 1.5 }}>
-              <ExportButton
-                label="Export findings"
-                tooltip={
-                  'Planned: downloads this inspection’s findings as CSV — image, finding id, AI score %, condition, ' +
-                  'CAV, and your approve/disapprove decision with feedback. Not wired yet.'
-                }
-              />
-            </Box>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>Decision is saved with inspector and timestamp.</Typography>
           </Card>
+        </Box>
         </Box>
       </Box>
 
@@ -519,7 +608,7 @@ export default function InspectionReviewPage() {
         <Link component={RouterLink} to="/" state={{ showQueue: true }} sx={{ fontSize: 14, color: 'primary.main' }}>
           ‹ Back to queue
         </Link>
-        <Typography variant="body2" color="text.secondary">Review each AI detection before submitting your inspection decision.</Typography>
+        <Typography variant="body2" color="text.secondary">Review each AI detection, edit where needed, then approve once.</Typography>
       </Box>
 
       <MapDialog open={mapOpen} onClose={() => setMapOpen(false)} inspection={inspection} detections={detections} />
